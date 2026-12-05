@@ -1,4 +1,4 @@
-// Die Elternsperre vor dem Eltern-Blick (js/quer/elternsperre.js, docs/elternbereich.md#elternsperre).
+// Die Elternsperre vor dem Eltern-Blick (js/quer/elternsperre.js, docs/eltern.md#elternsperre).
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { sperrAufgabe, geloest, istOffen, OFFEN_MS } from '../js/quer/elternsperre.js';

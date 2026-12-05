@@ -1,6 +1,6 @@
-// „Hilfe & Infos“ unten im Eltern-Blick (docs/elternbereich.md#hilfe--infos): die Kurzanleitung für Eltern in
+// „Hilfe & Infos“ unten im Eltern-Blick (docs/eltern.md#hilfe--infos): die Kurzanleitung für Eltern in
 // Abschnitten zum Aufklappen. Feste Texte, keine Daten des Kindes. Wer hier etwas ändert, prüft, ob es noch zu
-// dem passt, was das Spiel tut (docs/elternbereich.md, docs/lernmodell.md).
+// dem passt, was das Spiel tut (docs/eltern.md, docs/lernmodell.md).
 
 const punkte = (liste) => `<ul>${liste.map(([fett, text]) => `<li><b>${fett}</b> ${text}</li>`).join('')}</ul>`;
 

@@ -46,7 +46,7 @@ export function speichere(daten, lager = globalThis.localStorage) {
   }
 }
 
-// ---------- Neubau (docs/technik.md#speicher): eigener Schlüssel. Beim allerersten Start übernimmt die
+// ---------- Neubau (docs/architektur.md#daten-und-speicher): eigener Schlüssel. Beim allerersten Start übernimmt die
 // Vorschule ihren Teil aus dem gemeinsamen Stand der alten Eulentour (ALT_GEMEINSAM), die Vorschule und Schule
 // in einer Seite hatte. Der Browser trennt den Speicher nach Domain, nicht nach Pfad, darum liest die Seite unter
 // /eulentour-vs/ denselben Speicher wie die alte unter /eulentour/.

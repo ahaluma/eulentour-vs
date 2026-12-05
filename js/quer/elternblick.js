@@ -1,4 +1,4 @@
-// Der Eltern-Blick (docs/elternbereich.md): eine Seitenleiste in drei Ebenen. Oben je Kind eine Karte mit dem
+// Der Eltern-Blick (docs/eltern.md): eine Seitenleiste in drei Ebenen. Oben je Kind eine Karte mit dem
 // Wichtigsten (ein Satz zum Lernstand, ein Vorschlag für den Alltag), darunter Anlegen und „Selbst spielen“, ganz
 // unten ruhig „Hilfe & Infos“ zum Aufklappen. Ein Tipp auf eine Karte öffnet die Seite des Kindes mit drei Reitern:
 // Lernstand, Profil und Daten. So sehen Eltern beim Öffnen nur ihre Kinder, alles andere liegt einen Tipp tiefer.

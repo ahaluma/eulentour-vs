@@ -1,4 +1,4 @@
-// Die Startseite (docs/elternbereich.md#startseite): nur die Kinder dieses Geräts und „Eltern“. Ein Tipp auf ein
+// Die Startseite (docs/eltern.md#startseite): nur die Kinder dieses Geräts und „Eltern“. Ein Tipp auf ein
 // Kind startet sein Spiel. Alles andere, auch das Anlegen, liegt hinter „Eltern“. Dazu das Formular zum Anlegen und der Start für Eltern, die selbst spielen.
 import { TIERE, WAHL } from '../besetzung.js';
 import { FIG } from './figuren.js';

@@ -1,4 +1,4 @@
-// Eltern-Blick, „Sicherung und Konto“ unter Hilfe & Infos und Reiter „Daten“ eines Kindes (docs/elternbereich.md#daten-sichern-und-löschen):
+// Eltern-Blick, „Sicherung und Konto“ unter Hilfe & Infos und Reiter „Daten“ eines Kindes (docs/eltern.md#daten-sichern-und-löschen):
 // dauerhaft speichern, Sicherung als Datei, Konto löschen; je Kind Lernstand zurücksetzen und Kind entfernen. Jede Löschung und das
 // Laden einer Sicherung fragen einmal nach. Während ein Tag läuft, gibt es nur „Sicherung herunterladen“,
 // damit dem laufenden Spiel nichts unter den Füßen wegkommt.

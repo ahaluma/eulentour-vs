@@ -5,14 +5,14 @@ Wie der Code aufgebaut ist und wie die Teile zusammenspielen. Für das Modell da
 ## Technik in Kürze
 
 - Statisches HTML, CSS und JavaScript als ES-Module, ohne Build-Schritt, ohne Framework, ohne Abhängigkeiten. Node.js ab 22 nur für Tests und Werkzeuge.
-- Läuft auf jedem statischen Webserver. `index.html` lädt `css/quer.css`, `css/schule.css` und `js/los.js`, das `starte()` aus `js/quer/rahmen.js` aufruft.
-- Web-App mit `eulentour.webmanifest` (Vollbild; das Querformat hält der Rahmen fest, Elternseiten und Heft der Schule stehen hochkant) und Service Worker `sw.js` für das Spiel ohne Netz.
+- Läuft auf jedem statischen Webserver. `index.html` lädt `css/quer.css` und `js/los.js`, das `starte()` aus `js/quer/rahmen.js` aufruft.
+- Web-App mit `eulentour.webmanifest` (Vollbild; das Querformat hält der Rahmen fest, Elternseiten stehen hochkant) und Service Worker `sw.js` für das Spiel ohne Netz.
 - Bilder sind SVG, als Text im Code erzeugt. Schriften liegen in `schrift/`. Ton kommt aus der Web Speech API des Geräts.
 
 ## Verzeichnisse
 
 ```
-index.html, css/quer.css, css/schule.css, sw.js, eulentour.webmanifest, symbol/, schrift/
+index.html, css/quer.css, sw.js, eulentour.webmanifest, symbol/, schrift/
 inhalt/            Daten: Fähigkeiten, Fragen, Wörter, die Welt (welt.js); modell/ das Datenmodell
                    (docs/datenmodell.md); orte/ sind Daten des ersten Prototyps
 js/                Rechenkern und Tag, rein: steuerung, ankerprobe, zustandsbaum, lernstand, einstufung,
@@ -21,7 +21,6 @@ js/                Rechenkern und Tag, rein: steuerung, ankerprobe, zustandsbaum
                    uebersicht; dazu speicher (localStorage) und los (Einstieg der Seite)
 js/skript/         Ablauf eines Besuchs, Besetzung einer Stelle, Sätze, Grüße, Redeanteil, Prüfer, rein
 js/stationen/      je Platz ein Ordner mit Rahmen, Skripten, Szene-Hilfen und Sätzen; erstklasse*.js, raetsel.js
-js/schule/         die Schule (Modus „Klasse 3“): Aufgaben, Noten, Klasse, Spiele rein; schule.js und einstieg.js mit DOM
 js/quer/           alles mit DOM: Bühne, Eingabe, Blasen, Sprecher, Figuren, Dinge, Kulissen, Rahmen, Tageslauf
 werkzeuge/         Inhaltsprüfung, Simulationen, Redeanteile, Beispielbericht, Symbol
 test/              node --test; hilfen.mjs enthält die Attrappe der Bühne
@@ -127,24 +126,24 @@ Die Bühne meldet einen Abbruch über `buehne.raus` (`'weg'` oder `'pause'`); de
 
 | Schlüssel | Inhalt |
 | --- | --- |
-| `eulentour-v3` | alles, was das Spiel heute liest und schreibt |
-| `eulentour`, `eulentour-alt` | Stand des ersten Prototyps und eine Sicherungskopie; werden vom Spiel nicht mehr gelesen |
+| `eulentour-vs` | alles, was die Vorschule heute liest und schreibt |
+| `eulentour-v3` | der gemeinsame Stand der alten Eulentour mit Vorschule und Schule in einer Seite; wird nur einmal gelesen (unten) |
+| `eulentour`, `eulentour-alt` | Stand des ersten Prototyps und eine Sicherungskopie; werden nicht mehr gelesen |
 
 Laden verzeiht: Was `ladeNeubau` nicht versteht, gilt als „kein Stand“, und das Spiel beginnt leer. Ist kein Speicher da (privater Modus), läuft das Spiel weiter und merkt sich nichts.
+
+**Übernahme aus der alten Eulentour.** Bis Dezember 2026 lagen Vorschule und Schule in einer Seite unter `ahaluma.github.io/eulentour/` und teilten sich `eulentour-v3`. Heute gibt es zwei Seiten: diese Vorschule (`eulentour-vs`) und die [Eulentour Schule](https://ahaluma.github.io/eulentour-gs/) (`eulentour-gs`). Der Browser trennt den `localStorage` nach Domain, nicht nach Pfad, also sehen alle drei Adressen denselben Speicher. Gibt es `eulentour-vs` noch nicht, liest `ladeNeubau` einmal `eulentour-v3`, nimmt jedes Kind mit Lernstand der Eulenwelt (auch Schulkinder, die bei der Eule gespielt haben, ohne ihr Notenheft) und den Spielstand der Eltern, und speichert das gleich unter `eulentour-vs`. `eulentour-v3` bleibt dabei unverändert, damit die Schule ihren Teil holen kann. „Konto löschen“ nimmt danach auch den Teil der Vorschule aus `eulentour-v3` und lässt `eulentour-vs` leer stehen, damit die Übernahme nicht noch einmal läuft.
 
 ### Gerätedaten
 
 ```js
 { version: 3,
-  profile: [                       // bis zu sechs Kinder (js/kinder.js)
-    { stand, minuten },            // ein Kind der Eulenwelt
-    { schule, stand?, minuten } ], // ein Schulkind (docs/schule.md); stand ist seine Vorschule bei der Eule
+  profile: [{ stand, minuten }],   // bis zu sechs Kinder (js/kinder.js)
   eltern: { stand } | null,        // Spielstand im Elternmodus, getrennt von den Kindern
-  elternSchule: { … } | null,      // Notenheft der Eltern in der Schule (docs/schule.md), getrennt von den Kindern
   einstellungen: { minuten: 10, untertitel: false, zeitlimit: true, lautstaerke: 1 } }
 ```
 
-Ein Stand aus der Zeit mit einem Kind je Gerät, mit dem Schulkind unter `schule`, wird beim Laden ein Kind in `profile`. `einstellungen.minuten` ist nur noch der Vorschlag beim Anlegen.
+`einstellungen.minuten` ist nur noch der Vorschlag beim Anlegen.
 
 ### Der Lernstand, Version 3
 
@@ -176,20 +175,19 @@ Einen alten Stand migriert das Spiel nicht: Ein Stand mit anderer Version gilt a
 
 ## Ohne Netz
 
-`sw.js` legt beim ersten Besuch alle Dateien des Spiels in einen Vorrat (`VORRAT = 'eulentour-<Nummer>'`). Mit Netz kommt jede Datei frisch und erneuert den Vorrat; ohne Netz oder nach drei Sekunden Warten kommt sie aus dem Vorrat. `test/ohne-netz.test.mjs` prüft, dass die Dateiliste vollständig ist. Wer eine Datei hinzufügt oder entfernt, trägt sie in `DATEIEN` ein und zählt die Nummer des Vorrats hoch.
+`sw.js` legt beim ersten Besuch alle Dateien des Spiels in einen Vorrat (`VORRAT = 'eulentour-vs-<Nummer>'`). Mit Netz kommt jede Datei frisch und erneuert den Vorrat; ohne Netz oder nach drei Sekunden Warten kommt sie aus dem Vorrat. `test/ohne-netz.test.mjs` prüft, dass die Dateiliste vollständig ist. Wer eine Datei hinzufügt oder entfernt, trägt sie in `DATEIEN` ein und zählt die Nummer des Vorrats hoch. Vorschule und Schule liegen auf derselben Domain und teilen sich den Speicher der Vorräte; darum räumt der Service Worker beim Aktivieren nur Vorräte mit dem eigenen Vorsatz `eulentour-vs-` weg.
 
 ## Suchmaschinen
 
-Das Spiel liegt auf GitHub Pages unter `https://ahaluma.github.io/eulentour/`. Damit Suchmaschinen es finden und richtig beschreiben, trägt `index.html` einen Titel mit dem, was das Spiel ist, eine Beschreibung, `lang="de"`, eine kanonische Adresse, Open-Graph-Angaben für die Vorschau beim Teilen und strukturierte Daten (`WebApplication`, kostenlos, für Kinder von 3 bis 6). Weil die Seite erst mit JavaScript etwas zeigt, steht in `<noscript>` ein kurzer Text über das Spiel. Die kanonische Adresse ist immer die Startseite, damit die Schalter unten (`?quer=…`) nicht als eigene Seiten gelten.
+Das Spiel liegt auf GitHub Pages unter `https://ahaluma.github.io/eulentour-vs/`. Damit Suchmaschinen es finden und richtig beschreiben, trägt `index.html` einen Titel mit dem, was das Spiel ist, eine Beschreibung, `lang="de"`, eine kanonische Adresse, Open-Graph-Angaben für die Vorschau beim Teilen und strukturierte Daten (`WebApplication`, kostenlos, für Kinder von 3 bis 6). Weil die Seite erst mit JavaScript etwas zeigt, steht in `<noscript>` ein kurzer Text über das Spiel. Die kanonische Adresse ist immer die Startseite, damit die Schalter unten (`?quer=…`) nicht als eigene Seiten gelten.
 
-`sitemap.xml` nennt nur die Startseite. `robots.txt` erlaubt alles; Suchmaschinen lesen sie aber nur an der Wurzel der Domain, unter `/eulentour/` wirkt sie erst mit einer eigenen Domain. Beide sind keine Dateien des Spiels und stehen deshalb nicht in `DATEIEN` in `sw.js`. Zieht das Spiel um, ändern sich die Adressen in `index.html`, `robots.txt` und `sitemap.xml` mit.
+`sitemap.xml` nennt nur die Startseite. `robots.txt` erlaubt alles; Suchmaschinen lesen sie aber nur an der Wurzel der Domain, unter `/eulentour-vs/` wirkt sie erst mit einer eigenen Domain. Beide sind keine Dateien des Spiels und stehen deshalb nicht in `DATEIEN` in `sw.js`. Zieht das Spiel um, ändern sich die Adressen in `index.html`, `robots.txt` und `sitemap.xml` mit.
 
 ## Schalter in der Adresse
 
 | Schalter | Wirkung |
 | --- | --- |
 | `?quer=<ID>` | einen Besuch einzeln spielen: `picknick`, `T1`, `T2`, `W1`, `S1`–`S4`, `H1`–`H3`, `B1`, `B2`, `P1`, `P2a`–`P2d` |
-| `?quer=schule` | eine Stunde in der Schule ([Schule](schule.md)); ohne Schulkind mit einem Probestand, der nicht bleibt |
 | `?quer=buehne` | Schaukasten: jede Figur, Geste, jedes Ding und je Figur ein Probesatz (`&zeige=dinge`, `&tiere=2`) |
 | `?stelle=<Schritt>&frage=<Variante>` | genau diese Stelle gehört dem Spieler, etwa `?quer=T1&stelle=T1.landen&frage=Z16·Vo` |
 | `?gaeste=<n>`, `?gast=<tier>` | so viele Gäste, oder dieser Gast; `?gaeste=0` ohne Gast |
@@ -200,7 +198,7 @@ Das Spiel liegt auf GitHub Pages unter `https://ahaluma.github.io/eulentour/`. D
 | `?stumm` | ohne Sprachausgabe, Sätze stehen zum Lesen da |
 | `?ohnevorrat` | ohne Service Worker |
 
-Mit `?schnell`, `?quer=buehne`, `?quer=schule` oder `?stelle` hängt der Rahmen als `globalThis.eulentour` an der Seite, damit ein Bot ihn steuern kann.
+Mit `?schnell`, `?quer=buehne` oder `?stelle` hängt der Rahmen als `globalThis.eulentour` an der Seite, damit ein Bot ihn steuern kann.
 
 ## Altlasten
 

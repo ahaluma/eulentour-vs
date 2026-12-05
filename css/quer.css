@@ -106,7 +106,7 @@ body{background:var(--himmel);color:var(--tinte);font:17px/1.45 Nunito,ui-rounde
 .kind.eltern .bild svg{height:78%}
 .zureule{margin:10px 0 0;text-align:center}
 .tafel .leer{text-align:center;margin:4px 0 8px;font-weight:700;color:#6b5a45}
-/* Kind oder Schulkind hinzufügen: Abbrechen links, Hinzufügen rechts. */
+/* Kind hinzufügen: Abbrechen links, Hinzufügen rechts. */
 .tafel.anlegen{width:min(620px,100%)}
 .tafel.anlegen .knoepfe{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:6px}
 .tafel.anlegen .knoepfe .gross,.tafel.anlegen .knoepfe .klein{margin:10px 0 0}

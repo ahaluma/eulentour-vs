@@ -1,4 +1,4 @@
-// Die Elternsperre (docs/elternbereich.md#elternsperre): Vor dem Eltern-Blick steht eine geschriebene
+// Die Elternsperre (docs/eltern.md#elternsperre): Vor dem Eltern-Blick steht eine geschriebene
 // Rechenaufgabe, die kleine Kinder nicht lesen und lösen, Erwachsene aber sofort. Wer sie gelöst hat, kommt einige
 // Minuten ohne neue Aufgabe wieder hinein. Die Aufgabe ist geschrieben, nicht gesprochen.
 

@@ -1,4 +1,4 @@
-// Eltern-Blick, Daten: Konto löschen und Sicherung als Datei (docs/elternbereich.md#daten-sichern-und-löschen).
+// Eltern-Blick, Daten: Konto löschen und Sicherung als Datei (docs/eltern.md#daten-sichern-und-löschen).
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import * as L from '../js/lernstand.js';

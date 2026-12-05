@@ -1,5 +1,5 @@
 // Mehrere Kinder je Gerät, der eigene Speicher und die Übernahme aus der alten Eulentour (js/kinder.js,
-// js/speicher.js, docs/technik.md#speicher).
+// js/speicher.js, docs/architektur.md#daten-und-speicher).
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import * as L from '../js/lernstand.js';

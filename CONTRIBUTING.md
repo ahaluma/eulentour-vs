@@ -25,7 +25,7 @@ Die Begründung steht in [Architektur](docs/architektur.md#schichten). Kurz:
 5. IDs von Fähigkeiten, Plätzen, Vorhaben und Schritten ändern sich nie: Der Lernstand der Kinder hängt an ihnen. Eine neue Fähigkeit bekommt eine neue ID.
 6. Zeit und Zufall kommen immer von außen, damit Tests und Simulationen gleich ablaufen.
 7. Ändert sich das Schema des Lernstands, steigt `VERSION_NEUBAU` in `js/lernstand.js`, und `docs/architektur.md` beschreibt das neue Schema.
-8. Wer eine Datei hinzufügt, umbenennt oder entfernt, die der Browser lädt, trägt sie in `DATEIEN` in `sw.js` ein und zählt `VORRAT` hoch.
+8. Wer eine Datei hinzufügt, umbenennt oder entfernt, die der Browser lädt, trägt sie in `DATEIEN` in `sw.js` ein und zählt die Nummer in `VORRAT` hoch (`eulentour-vs-<Nummer>`; der Vorsatz bleibt, siehe [Architektur](docs/architektur.md#ohne-netz)).
 
 ## Regeln für Sätze
 
