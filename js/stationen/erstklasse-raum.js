@@ -1,6 +1,7 @@
 // Der Stoff der ersten Klasse, Teil Raum und Form (docs/lernmodell.md): Symmetrie (E7), Körper
 // (E8) und Wege (E9). Wie in erstklasse.js spielt eine Station eine Szene nur, wenn die Auswahl der Welt dem
 // Spieler den Schritt heute gibt. k ist der Besuch aus js/skript/ablauf.js. Diese Datei fasst kein DOM an.
+import { wort, istDeutsch } from '../wortschatz.js';
 import { sagt, alleSchauen, schautAuf, frage, gastOder } from './teich/szene.js';
 import { rolle, wertung } from './erstklasse.js';
 
@@ -108,6 +109,8 @@ export const FORM = {
   kugel: { form: 'eine Kugel', Der: 'Die Kugel' }, wuerfel: { form: 'ein Würfel', Der: 'Der Würfel' },
   zylinder: { form: 'ein Zylinder', Der: 'Der Zylinder' }, quader: { form: 'ein Quader', Der: 'Der Quader' },
 };
+// Der Körper als Wort in der Sprache des Spiels (js/wortschatz.js).
+const formwort = (art) => (istDeutsch() ? FORM[art] : wort('form', art));
 // Was bei der Probe rollt: Die Rutsche hinunter rollen Kugel und Zylinder, vom Turm nur die Kugel.
 export const rollt = (probe, art) => art === 'kugel' || (probe === 'rutsche' && art === 'zylinder');
 // Drei Körper, von denen genau einer rollt. Rein bis auf den Zufall.
@@ -136,7 +139,7 @@ export async function koerper(k, q) {
 
 // Ausprobieren: Das Ding kommt nach oben und rollt hinunter oder bleibt liegen.
 async function probiere(k, q, art, ding, j) {
-  const { b } = k, mit = FORM[art];
+  const { b } = k, mit = formwort(art);
   await b.schiebe(ding, q.oben, { ms: 700, bogen: 60 });
   if (rollt(q.probe, art)) {
     for (const o of q.probe === 'rutsche' ? q.bahn : [q.runter]) await b.schiebe(ding, o, { ms: 450, bogen: q.probe === 'turm' ? 30 : 0 });
@@ -148,7 +151,7 @@ async function probiere(k, q, art, ding, j) {
 const KOERPER = {
   // Welches davon ist ein Würfel?
   async Er(k, q, arten, dinge) {
-    const j = Math.floor(k.zufall() * 3), mit = FORM[arten[j]];
+    const j = Math.floor(k.zufall() * 3), mit = formwort(arten[j]);
     const zeig = async () => { await k.b.zeigeTipp(dinge[j], 700); await sagt(k, 'eule', 'ek.koerper.dasIst', mit); };
     await frage(k, {
       fragt: 'eule', satz: 'ek.koerper.welches', mit, antwort: { art: 'tippen', ziele: dinge.map((d, i) => ziel(d, i)), richtig: j },
@@ -166,7 +169,7 @@ const KOERPER = {
   },
   // Jemand sagt, ob ein Ding rollt. Danach probieren sie es aus.
   async Pr(k, q, arten, dinge) {
-    const j = Math.floor(k.zufall() * 3), sagtRollt = k.zufall() < 0.5, mit = FORM[arten[j]];
+    const j = Math.floor(k.zufall() * 3), sagtRollt = k.zufall() < 0.5, mit = formwort(arten[j]);
     await k.b.zeigeTipp(dinge[j], 500);
     await sagt(k, gastOder(k), sagtRollt ? 'ek.koerper.meintRollt' : 'ek.koerper.meintBleibt', mit);
     const probe = () => probiere(k, q, arten[j], dinge[j], j);
@@ -185,7 +188,10 @@ export function weg(g, seite) {
   felder.push([1 + seite, g]);
   return felder;
 }
-const ansage = (g, seite) => ({ A: WEIT[g][0], a: WEIT[g][1], seite: SEITE[seite] });
+const ansage = (g, seite) => {
+  const w = istDeutsch() ? WEIT[g] : wort('weit', g);
+  return { A: w[0], a: w[1], seite: wort('seite', SEITE[seite]) };
+};
 
 // w: { e9, art, feld(spalte, reihe) → Ort, s, weg, vor }
 export async function kaefer(k, w) {

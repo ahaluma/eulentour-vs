@@ -1,10 +1,12 @@
 // Die Sätze der Szenen zum Stoff der ersten Klasse (js/stationen/erstklasse.js).
 // Jede Station nimmt sie in ihre Sätze auf. Der Name des Spielers steht nur in Fragen an ihn.
 // Platzhalter: {Z}, {A}, {B} Zahlen als Wort, groß am Satzanfang; {a}, {b}, {c} klein.
-import { gruppiere } from '../skript/saetze.js';
+import { gruppiere, uebersetze } from '../skript/saetze.js';
+import EN from './erstklasse-saetze.en.js';
+import NE from './erstklasse-saetze.ne.js';
 import { KLEIN, GROSS, SCHULE } from './erstklasse-saetze-alter.js';
 
-export default gruppiere({
+export default uebersetze(gruppiere({
   'ek.zahl': ['{Z}.'],
   'ek.stimmt': ['{du}Stimmt das?'],
   // Die lange Reihe (E3, E4)
@@ -124,4 +126,4 @@ export default gruppiere({
   'ek.glas.keine': ['Eine {a} kommt nie. Im Glas ist keine.'],
   'ek.glas.bestimmt': ['Gleich kommt ganz sicher eine {a}.'],
   'ek.glas.auch': ['Im Glas sind auch {b} Kugeln.'],
-}, { klein: KLEIN, gross: GROSS, schule: SCHULE });
+}, { klein: KLEIN, gross: GROSS, schule: SCHULE }), { en: EN, ne: NE });

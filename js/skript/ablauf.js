@@ -7,7 +7,8 @@ import { merkeImStand } from '../steuerung.js';
 import { modell } from '../../inhalt/modell/index.js';
 import { rechneEin, rechneBegriff, erwartungFuer, hatSchaetzung, LANGSAM } from '../schaetzung.js';
 import { anrede } from '../sprache.js';
-import { ALLGEMEIN, satz, anDich } from './saetze.js';
+import { ALLGEMEIN, satz, anDich, fuelle } from './saetze.js';
+import { sprache, inSprache } from '../sprachen.js';
 import { SPIELER } from '../besetzung.js';
 import RAETSEL from './raetsel-saetze.js';
 import { neuerBesuch } from './besetzung.js';
@@ -76,17 +77,17 @@ export class Besuch {
       // Schätzung läuft dann genauso: Sie hängt an { anSpieler }, nicht an der Figur.
       sag: async (schluessel, werte) => {
         const wer = redner(besuch.rede, besuch.rahmen.platz, schluessel, besuch.gaesteDa());
-        const { text, anSpieler } = besuch.formuliere(schluessel, werte);
+        const { text, anSpieler, deutsch } = besuch.formuliere(schluessel, werte);
         const marke = anSpieler ? { anSpieler } : undefined;
         await (wer === 'eule' ? besuch.buehne.sag(text, marke) : besuch.buehne.gastSagt(wer, text, '', marke));
         merkeRede(besuch.rede, wer, text);
-        if (anSpieler) besuch.merkeBitte(text);
+        if (anSpieler) besuch.merkeBitte(deutsch ?? text);
       },
       gastSagt: async (wer, schluessel, bild, werte) => {
-        const { text, anSpieler } = schluessel == null ? { text: '' } : besuch.formuliere(schluessel, werte);
+        const { text, anSpieler, deutsch } = schluessel == null ? { text: '' } : besuch.formuliere(schluessel, werte);
         await besuch.buehne.gastSagt(wer, text, bild, anSpieler ? { anSpieler } : undefined);
         if (wer !== SPIELER) merkeRede(besuch.rede, wer, text);
-        if (anSpieler) besuch.merkeBitte(text);
+        if (anSpieler) besuch.merkeBitte(deutsch ?? text);
       },
     };
     return new Proxy({}, {
@@ -170,7 +171,19 @@ export class Besuch {
       mit.anrede = anrede(an);
       this.angesprochen = an;
     }
-    return { text: satz(schluessel, this.stand, this.zufall, this.saetze, mit), anSpieler };
+    const text = satz(schluessel, this.stand, this.zufall, this.saetze, mit);
+    // Die Schätzung und die Steuerung erkennen die Begriffe einer Bitte („mehr“, „hinter“) an deutschen Wörtern
+    // (js/schaetzung.js, inhalt/modell/begriffe.js). In einer anderen Sprache bekommen sie darum die deutsche
+    // Fassung derselben Bitte mit; alle Formulierungen einer Bitte tragen dieselben Begriffe.
+    let deutsch;
+    if (anSpieler && sprache() !== 'de') {
+      try {
+        deutsch = inSprache('de', () => fuelle(this.saetze[schluessel][0], { ...mit, du: undefined }));
+      } catch {
+        deutsch = undefined;
+      }
+    }
+    return { text, anSpieler, deutsch };
   }
 
   satz(schluessel, werte = {}) {

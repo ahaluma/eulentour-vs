@@ -3,10 +3,12 @@
 // {te} eine Ordnungszahl („dritte“).
 import ERSTE_KLASSE from '../erstklasse-saetze.js';
 
-import { gruppiere } from '../../skript/saetze.js';
+import { gruppiere, uebersetze } from '../../skript/saetze.js';
+import EN from './saetze.en.js';
+import NE from './saetze.ne.js';
 import { KLEIN, GROSS, SCHULE } from './saetze-alter.js';
 
-export default gruppiere({
+export default uebersetze(gruppiere({
   ...ERSTE_KLASSE,
   // ---------- T1 Teil 1: Ankommen, die Enten kommen
   'ankommen.A1': ['Da ist der Teich. Die Enten sind weit draußen.'], 'ankommen.A2': ['Ich sehe sie. Dort draußen schwimmen sie.'],
@@ -99,4 +101,4 @@ export default gruppiere({
   'drueben.B1': ['Jetzt sind wir alle drüben.'], 'drueben.B2': ['Das Brett lassen wir liegen.'], 'drueben.B3': ['Ja. Dann kommen auch andere hinüber.'],
   // Ein ungeduldiger Gast fragt, warum die Eule prüft (js/gruendlich.js).
   'grund.warum': ['Warum prüfst du das?', 'Warum willst du das prüfen?'], 'grund.ei': ['Ich will es ganz sicher wissen. Wie damals bei meinem Ei.'],
-}, { klein: KLEIN, gross: GROSS, schule: SCHULE });
+}, { klein: KLEIN, gross: GROSS, schule: SCHULE }), { en: EN, ne: NE });

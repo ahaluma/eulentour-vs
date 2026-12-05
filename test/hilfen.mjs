@@ -120,6 +120,7 @@ export function attrappeQuer(antworten = []) {
   let geantwortet = false;
   const sprich = (wer, satz, mehr) => {
     figur(wer);
+    globalThis.SPRACHPROBE?.(satz);
     b.gesprochen.push({ figur: wer, text: fuerOhr(satz), ...stimmeVon(wer), ...(geantwortet && wer === 'ich' ? { antwort: true } : {}), ...(mehr?.anSpieler ? { bitte: true } : {}) });
     geantwortet = false;
   };

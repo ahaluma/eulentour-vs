@@ -3,6 +3,7 @@
 // Diese Datei fasst kein DOM an.
 import { SPIELER } from '../../lernstand.js';
 import { gross } from '../../sprache.js';
+import { wort, ordnungswort, istDeutsch } from '../../wortschatz.js';
 import { waehleFassung as waehle } from '../picknick/besuch.js';
 
 export { S, Z, z, aus, sagt, nickt, ichSage, gastOder, alleSchauen, schautAuf, zaehle, zaehltFuer, frage, fragtSpieler, gleichzeitig, alleGehen, FRAGEN_MAX, teil } from '../teich/szene.js';
@@ -11,8 +12,12 @@ export const FARBE = ['rot', 'blau', 'gelb', 'grün'];
 export const KOPF = ['rund', 'spitz', 'eckig'];
 export const ORDNUNG = ['', 'erste', 'zweite', 'dritte', 'vierte', 'fünfte', 'sechste', 'siebte', 'achte', 'neunte', 'zehnte'];
 // Die Wörter für eine Farbe: { f: 'rot', F: 'Rot', fe: 'rote', fen: 'roten' }.
-export const farbwort = (i) => ({ f: FARBE[i], F: gross(FARBE[i]), fe: `${FARBE[i]}e`, fen: `${FARBE[i]}en` });
-export const ordnung = (n) => ({ te: ORDNUNG[n], ten: `${ORDNUNG[n]}n` });
+// In anderen Sprachen ändert sich die Farbe nicht mit dem Fall (js/wortschatz.js).
+export const farbwort = (i) => {
+  if (!istDeutsch()) { const f = wort('farbe', FARBE[i]); return { f, F: gross(f), fe: f, fen: f }; }
+  return { f: FARBE[i], F: gross(FARBE[i]), fe: `${FARBE[i]}e`, fen: `${FARBE[i]}en` };
+};
+export const ordnung = (n) => (istDeutsch() ? { te: ORDNUNG[n], ten: `${ORDNUNG[n]}n` } : { te: ordnungswort(n), ten: ordnungswort(n) });
 
 // Zu welchem Teil der Brücke ein Schritt gehört. bretter und lang gehören zum Hinübergehen.
 export const TEIL = {

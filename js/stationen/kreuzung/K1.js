@@ -5,6 +5,7 @@
 // Anlass: Der Ausflug beginnt. Anfangszustand: die leere Kreuzung, der Gast sitzt auf der Bank, Eule und
 // Spieler warten links außerhalb des Bildes. Endzustand: Eule, Spieler und der Gast stehen in der Reihe vor
 // dem Wegweiser; wer vorbeikam, ist wieder gegangen.
+import { wort, istDeutsch } from '../../wortschatz.js';
 import { SPIELER } from '../../lernstand.js';
 import { andere } from '../../besetzung.js';
 import { hoere, werteAntwort } from '../picknick/teile/fragen.js';
@@ -20,6 +21,8 @@ export const SKRIPT = { id: 'K1', ersetzt: [], lagen: {}, saetze: {} };
 const S = SPIELER;
 // Wohin jemand unterwegs sein kann, der vorbeikommt. Zur Wiese nicht: Dorthin könnte er einfach mitgehen.
 export const ZIELE = { zuhause: ['nach Hause', 'Nach Hause'], teich: ['zum Teich', 'Zum Teich'], spielplatz: ['zum Spielplatz', 'Zum Spielplatz'] };
+// Das Ziel als Wort in der Sprache des Spiels (js/wortschatz.js).
+const zielwort = (ziel, gross) => (istDeutsch() ? ZIELE[ziel][gross] : wort(gross ? 'Zum' : 'zum', ziel));
 const aus = (liste, zufall) => liste[Math.min(liste.length - 1, Math.floor(zufall() * liste.length))];
 
 // r für die Szenen: die Bühne des Besuchs, und sagt mit Schlüsseln aus saetze.js.
@@ -143,7 +146,7 @@ async function kommt(k, lage) {
 // K1.richtung: Wer vorbeikam, sucht seinen Weg. Die Eule liest das Schild, der Spieler zeigt die Seite.
 async function weg(k, lage) {
   const r = regie(k), { b } = k, kr = lage.kr, P = kr.p, ziel = lage.ziel, seite = SCHILDER[ziel].zeigt;
-  const w = werte(kr, { zum: ZIELE[ziel][0], Zum: ZIELE[ziel][1], seite });
+  const w = werte(kr, { zum: zielwort(ziel, 0), Zum: zielwort(ziel, 1), seite: wort('seite', seite) });
   await b.schaue(P, 'eule');
   await r.sagt(P, 'weg.suche', w);
   await b.schaue('eule', `schild:${ziel}`);
@@ -186,7 +189,7 @@ async function geht(k, lage) {
   const vorher = fragtSpieler(lage, 'K1.geht') && lage.gehtWie === 'Vo';
   await b.geste(P, 'winken');
   // Er geht dorthin, wohin er den Weg gesucht hat (nicht immer nach Hause).
-  await r.sagt(P, 'geht.1', werte(kr, { zum: ZIELE[lage.ziel][0] }));
+  await r.sagt(P, 'geht.1', werte(kr, { zum: zielwort(lage.ziel, 0) }));
   if (vorher) {
     const n = kr.da.length - 1;
     await b.schaue('eule', P);
