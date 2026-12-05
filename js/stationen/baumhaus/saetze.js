@@ -2,10 +2,12 @@
 // Bitten an ihn. {Z} ist eine Zahl am Satzanfang, {zahl} eine Zahl im Satz. an.* und ab.* gehören zu Kommen
 // und Gehen, r.* und k.* zum Aufräumen, w.* zur Wahl des Spiels, d.* zum Gespräch danach, ku.* zum
 // Kugelautomaten, me.* zum Memory, pe.* zu den Perlen, ta.* zum Stern an der Tafel.
-import { gruppiere } from '../../skript/saetze.js';
+import { gruppiere, uebersetze } from '../../skript/saetze.js';
+import EN from './saetze.en.js';
+import NE from './saetze.ne.js';
 import { KLEIN, GROSS, SCHULE } from './saetze-alter.js';
 
-export default gruppiere({
+export default uebersetze(gruppiere({
   'zahl': ['{Z}.'],
   // ---------- Hinaufklettern
   'an.A1': ['Hier wohne ich.'], 'an.A2': ['Hier oben sieht uns keiner.'],
@@ -58,4 +60,4 @@ export default gruppiere({
   // ---------- Der Stern an der Tafel des Spiels
   'ta.du': ['Dein Stern kommt an die Tafel.', 'Ich male dir einen Stern an die Tafel.'], 'ta.ich': ['Mein Stern kommt an die Tafel.', 'Ich male mir einen Stern an die Tafel.'],
   'ta.beide': ['Wir bekommen beide einen Stern.', 'Für jeden von uns kommt ein Stern an die Tafel.'],
-}, { klein: KLEIN, gross: GROSS, schule: SCHULE });
+}, { klein: KLEIN, gross: GROSS, schule: SCHULE }), { en: EN, ne: NE });

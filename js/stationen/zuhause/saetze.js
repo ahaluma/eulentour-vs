@@ -4,10 +4,12 @@
 // t.* zum Essen am Tisch, z.* zu allen.
 import ERSTE_KLASSE from '../erstklasse-saetze.js';
 
-import { gruppiere } from '../../skript/saetze.js';
+import { gruppiere, uebersetze } from '../../skript/saetze.js';
+import EN from './saetze.en.js';
+import NE from './saetze.ne.js';
 import { KLEIN, GROSS, SCHULE } from './saetze-alter.js';
 
-export default gruppiere({
+export default uebersetze(gruppiere({
   ...ERSTE_KLASSE,
   'zahl': ['{Z}.'], 'stimmt': ['{du}Stimmt das?'],
 
@@ -135,4 +137,4 @@ export default gruppiere({
   // Teil 5: Abräumen
   't.ab.A1': ['Danke für das Essen.'], 't.ab.A3': ['Ich bin satt.'],
   't.ab.B1': ['Ich trage die Teller zum Waschbecken.'], 't.ab.B2': ['Ich wische den Tisch ab.'], 't.ab.B3': ['Das war schön bei euch.'],
-}, { klein: KLEIN, gross: GROSS, schule: SCHULE });
+}, { klein: KLEIN, gross: GROSS, schule: SCHULE }), { en: EN, ne: NE });
