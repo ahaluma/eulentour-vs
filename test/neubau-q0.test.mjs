@@ -75,15 +75,14 @@ test('Der Neubau beginnt leer, auch wenn ein alter Stand gespeichert ist, und lÃ
   const vorher = lager.getItem('eulentour');
   assert.deepEqual(ladeNeubau(lager), leerNeubau());
   assert.equal(lager.getItem('eulentour'), vorher);
-  assert.equal(lager.getItem(NAME_NEUBAU), null);
 });
 
-test('Der Neubau speichert unter eulentour-v3, und das alte Spiel sieht davon nichts', () => {
+test('Der Neubau speichert unter eulentour-vs, und das alte Spiel sieht davon nichts', () => {
   const lager = lagerMit();
   const daten = leerNeubau();
   daten.profile.push({ stand: L.leererStand('Mia', { alter: 4 }) });
   speichereNeubau(daten, lager);
-  assert.deepEqual([...lager.m.keys()], ['eulentour-v3']);
+  assert.deepEqual([...lager.m.keys()], ['eulentour-vs']);
   assert.deepEqual(ladeNeubau(lager), daten);
   assert.deepEqual(lade(lager).profile, []);
 });

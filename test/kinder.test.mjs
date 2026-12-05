@@ -1,85 +1,97 @@
-// Mehrere Kinder je Gerät und das Schulkind in der Vorschule (js/kinder.js, docs/elternbereich.md#kinder).
+// Mehrere Kinder je Gerät, der eigene Speicher und die Übernahme aus der alten Eulentour (js/kinder.js,
+// js/speicher.js, docs/technik.md#speicher).
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import * as L from '../js/lernstand.js';
-import { inhalt } from '../inhalt/index.js';
-import { neueSchule } from '../js/schule/noten.js';
-import { ladeNeubau, speichereNeubau, leerNeubau, sicherungText, leseSicherung } from '../js/speicher.js';
-import { kinderAus, pruefeKind, vorschulStand, tierFuerSchulkind, figurVon, nameVon, istSchulkind, KINDER_MAX, VORSCHUL_ALTER } from '../js/kinder.js';
-import { gruppeVon } from '../js/sprachgruppe.js';
-import { TIERE } from '../js/besetzung.js';
+import { ladeNeubau, speichereNeubau, leerNeubau, loescheAlles, sicherungText, leseSicherung, NAME_NEUBAU, ALT_GEMEINSAM } from '../js/speicher.js';
+import { kinderAus, pruefeKind, figurVon, nameVon, KINDER_MAX } from '../js/kinder.js';
 
 function lagerMit() {
   const m = new Map();
-  return { getItem: (k) => (m.has(k) ? m.get(k) : null), setItem: (k, v) => m.set(k, String(v)), removeItem: (k) => m.delete(k) };
+  return { m, getItem: (k) => (m.has(k) ? m.get(k) : null), setItem: (k, v) => m.set(k, String(v)), removeItem: (k) => m.delete(k) };
 }
 
-const heute = new Date('2026-12-05T10:00:00Z');
+// Ein Notenheft, wie es die alte Eulentour für ein Schulkind gespeichert hat. Die Vorschule kennt es nicht mehr.
+const heft = (name) => ({ name, klasse: 3, angelegt: '2026-12-05', stunden: 2, seiten: [], typen: {} });
 
-test('Mehrere Kinder, Eulenwelt und Schule gemischt, werden gespeichert und geladen', () => {
-  const daten = leerNeubau();
-  daten.profile.push({ stand: L.leererStand('Mia', { alter: 4 }), minuten: 15 });
-  daten.profile.push({ schule: neueSchule('Ben', { angelegt: '2026-12-05', alter: 8, geschlecht: 'junge' }) });
-  daten.profile.push({ stand: L.leererStand('Ida', { alter: 6, tier: 'maus' }) });
-  const lager = lagerMit();
+test('Mehrere Kinder werden unter dem eigenen Schlüssel gespeichert und geladen', () => {
+  const daten = leerNeubau(), lager = lagerMit();
+  daten.profile.push({ stand: L.leererStand('Mia', { alter: 4, tier: 'dino' }), minuten: 15 });
+  daten.profile.push({ stand: L.leererStand('Ole', { alter: 5, tier: 'fuchs' }) });
   speichereNeubau(daten, lager);
+  assert.ok(lager.m.has(NAME_NEUBAU));
+  assert.ok(!lager.m.has(ALT_GEMEINSAM), 'der alte gemeinsame Stand wird nie geschrieben');
   const wieder = ladeNeubau(lager);
-  assert.deepEqual(wieder.profile.map(nameVon), ['Mia', 'Ben', 'Ida']);
-  assert.deepEqual(wieder.profile.map(istSchulkind), [false, true, false]);
+  assert.deepEqual(wieder.profile.map(nameVon), ['Mia', 'Ole']);
+  assert.deepEqual(wieder.profile.map(figurVon), ['dino', 'fuchs']);
   assert.equal(wieder.profile[0].minuten, 15);
-  assert.deepEqual(leseSicherung(sicherungText(daten)), daten);
 });
 
-test('Kaputte Einträge fallen weg, und es bleiben höchstens sechs Kinder', () => {
+test('Unbrauchbare Einträge fallen weg, höchstens sechs Kinder', () => {
   assert.equal(pruefeKind(null), null);
   assert.equal(pruefeKind({ stand: { kaputt: 1 } }), null);
-  assert.equal(pruefeKind({ schule: { kaputt: 1 } }), null);
-  // Ein Schulkind mit kaputter Vorschule behält die Schule.
-  const s = neueSchule('Ben', { angelegt: '2026-12-05' });
-  assert.deepEqual(pruefeKind({ schule: s, stand: { kaputt: 1 } }), { schule: s });
-  const viele = Array.from({ length: 9 }, (_, i) => ({ stand: L.leererStand(`Kind${'abcdefghi'[i]}`, { alter: 4 }) }));
+  assert.equal(pruefeKind({ schule: heft('Ben') }), null, 'ein Schulkind ohne Lernstand bei der Eule gehört nur zur Schule');
+  const viele = Array.from({ length: 9 }, (_, i) => ({ stand: L.leererStand(`K${i}`, { alter: 4 }) }));
   assert.equal(kinderAus({ profile: viele }).length, KINDER_MAX);
 });
 
-test('Ein Schulkind bekommt in der Vorschule ein Tier nach seinem Geschlecht und einen eigenen Lernstand', () => {
-  assert.equal(TIERE[tierFuerSchulkind('maedchen')].name[3], 'sie');
-  assert.equal(TIERE[tierFuerSchulkind('junge')].name[3], 'er');
-  assert.equal(tierFuerSchulkind(null), 'smiley');
-  for (const [geschlecht, tier] of [['maedchen', 'katze'], ['junge', 'fuchs'], [undefined, 'smiley']]) {
-    const kind = { schule: neueSchule('Lea', { angelegt: '2026-12-05', alter: 8, geschlecht }) };
-    assert.equal(figurVon(kind), tier, 'auf der Startseite schon mit dem Tier');
-    const stand = vorschulStand(inhalt, kind, heute);
-    assert.equal(stand.profil.figur, tier);
-    assert.equal(stand.profil.name, 'Lea');
-    assert.equal(stand.profil.alter, VORSCHUL_ALTER);
-    assert.equal(gruppeVon(stand), 'schule');
-    assert.equal(kind.stand, stand);
-    // Getrennt gemessen: Die Vorschule berührt das Notenheft nicht.
-    assert.deepEqual(kind.schule.seiten, []);
-    assert.equal(vorschulStand(inhalt, kind, heute), stand, 'beim zweiten Mal derselbe Stand');
-  }
-});
-
-test('Ein einzelnes Kind aus der Zeit mit einem Kind je Gerät bleibt erhalten', () => {
-  const kind = L.leererStand('Mia', { alter: 4 });
+test('Beim ersten Start übernimmt die Vorschule ihren Teil aus der alten Eulentour, der alte Stand bleibt unberührt', () => {
   const lager = lagerMit();
-  lager.setItem('eulentour-v3', JSON.stringify({ version: L.VERSION_NEUBAU, profile: [{ stand: kind }], eltern: null, schule: null, einstellungen: { minuten: 10 } }));
-  const wieder = ladeNeubau(lager);
-  assert.deepEqual(wieder.profile, [{ stand: kind }]);
+  const mia = L.leererStand('Mia', { alter: 4, tier: 'dino' });
+  const ben = L.leererStand('Ben', { alter: 6, tier: 'katze' });
+  ben.profil.sprache = 'schule';
+  ben.profil.schulkind = true;
+  const eltern = L.leererStand('Papa', { alter: 6 });
+  const alt = {
+    version: L.VERSION_NEUBAU,
+    profile: [{ stand: mia, minuten: 15 }, { schule: heft('Ben'), stand: ben, minuten: 10 }, { schule: heft('Lea') }],
+    eltern: { stand: eltern }, elternSchule: heft('Papa'), einstellungen: { minuten: 20 },
+  };
+  const text = JSON.stringify(alt);
+  lager.setItem(ALT_GEMEINSAM, text);
+  const daten = ladeNeubau(lager);
+  assert.deepEqual(daten.profile.map(nameVon), ['Mia', 'Ben'], 'Lea war nur in der Schule');
+  assert.equal(daten.profile[1].schule, undefined, 'das Notenheft bleibt in der Schule');
+  assert.equal(daten.profile[1].stand.profil.schulkind, undefined);
+  assert.equal(daten.profile[1].stand.profil.sprache, 'schule', 'die Eule spricht weiter wie mit Schulkindern');
+  assert.equal(daten.eltern.stand.profil.name, 'Papa');
+  assert.equal(daten.elternSchule, undefined);
+  assert.equal(daten.einstellungen.minuten, 20);
+  assert.equal(lager.getItem(ALT_GEMEINSAM), text, 'der alte Stand bleibt für die Schule, wie er war');
+  assert.ok(lager.m.has(NAME_NEUBAU), 'die Übernahme ist gleich gespeichert');
+  // Ein zweiter Start liest nur noch den eigenen Stand.
+  lager.setItem(ALT_GEMEINSAM, JSON.stringify({ ...alt, profile: [] }));
+  assert.deepEqual(ladeNeubau(lager).profile.map(nameVon), ['Mia', 'Ben']);
 });
 
-test('Das Notenheft der Eltern liegt getrennt von allen Kindern und bleibt beim Laden erhalten', () => {
+test('Ohne alten Stand beginnt die Vorschule leer', () => {
+  const lager = lagerMit();
+  assert.deepEqual(ladeNeubau(lager), leerNeubau());
+});
+
+test('Konto löschen nimmt der Vorschule alles, lässt aber den Teil der Schule im alten Stand', () => {
+  const lager = lagerMit();
+  const mia = L.leererStand('Mia', { alter: 4 }), ben = L.leererStand('Ben', { alter: 6 });
+  lager.setItem(ALT_GEMEINSAM, JSON.stringify({ version: L.VERSION_NEUBAU, profile: [{ stand: mia }, { schule: heft('Ben'), stand: ben }], eltern: { stand: mia }, elternSchule: null }));
+  lager.setItem('eulentour-alt', 'x');
+  ladeNeubau(lager);
+  loescheAlles(lager);
+  assert.deepEqual(ladeNeubau(lager).profile, [], 'und die Übernahme läuft nicht noch einmal');
+  assert.equal(lager.getItem('eulentour-alt'), null);
+  const rest = JSON.parse(lager.getItem(ALT_GEMEINSAM));
+  assert.deepEqual(rest.profile, [{ schule: heft('Ben') }]);
+  assert.equal(rest.eltern, null);
+  // Gehört nichts mehr der Schule, verschwindet der alte Stand ganz.
+  lager.setItem(ALT_GEMEINSAM, JSON.stringify({ version: L.VERSION_NEUBAU, profile: [{ stand: mia }], eltern: null, elternSchule: null }));
+  loescheAlles(lager);
+  assert.equal(lager.getItem(ALT_GEMEINSAM), null);
+});
+
+test('Eine Sicherung, auch eine aus der alten Eulentour, bringt die Kinder der Vorschule zurück', () => {
   const daten = leerNeubau();
-  daten.profile.push({ schule: neueSchule('Ben', { angelegt: '2026-12-05', alter: 8 }) });
-  daten.elternSchule = neueSchule('Papa', { angelegt: '2026-12-05' });
-  daten.elternSchule.stunden = 3;
-  const lager = lagerMit();
-  speichereNeubau(daten, lager);
-  const wieder = ladeNeubau(lager);
-  assert.equal(wieder.elternSchule.name, 'Papa');
-  assert.equal(wieder.elternSchule.stunden, 3);
-  assert.equal(wieder.profile[0].schule.stunden, 0, 'das Kind bleibt unberührt');
-  assert.deepEqual(leseSicherung(sicherungText(daten)), daten);
-  assert.equal(ladeNeubau({ getItem: () => JSON.stringify({ ...daten, elternSchule: { kaputt: 1 } }) }).elternSchule, null);
-  assert.equal(leerNeubau().elternSchule, null);
+  daten.profile.push({ stand: L.leererStand('Mia', { alter: 4 }) });
+  assert.deepEqual(leseSicherung(sicherungText(daten)).profile.map(nameVon), ['Mia']);
+  const alt = { ...daten, profile: [...daten.profile, { schule: heft('Lea') }], elternSchule: heft('Papa') };
+  assert.deepEqual(leseSicherung(sicherungText(alt)).profile.map(nameVon), ['Mia']);
+  assert.equal(leseSicherung(sicherungText({ ...daten, profile: [{ schule: heft('Lea') }] })), null, 'nur Schule: nichts für die Vorschule');
 });

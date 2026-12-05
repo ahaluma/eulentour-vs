@@ -28,10 +28,7 @@ import { TEICH, BACH, SPIELPLATZ, ZUHAUSE, BAUMHAUS, spieleTagQuer } from './tag
 import picknick, { VORHABEN as PICKNICK, SKRIPT as PICKNICK_SKRIPT } from '../stationen/picknick/verlauf.js';
 import { gruppeVon } from '../sprachgruppe.js';
 import { aendereAlter } from '../profil.js';
-import { zeigeSchulStart, legeSchuleAn, probiereSchule, verlasseSchule, SCHUL_FIGUREN } from '../schule/einstieg.js';
-import { SCHULZEIT } from '../schule/zeit.js';
-import { neueSchule } from '../schule/noten.js';
-import { istSchulkind, tierFuerSchulkind, vorschulStand, KINDER_MAX } from '../kinder.js';
+import { KINDER_MAX } from '../kinder.js';
 import { ALTER, MINUTEN, GESCHLECHT, GESCHLECHT_ELTERN, ZAEHLT_BIS, sauberName, zeigeAuswahl, zeigeAnlegen, zeigeElternStart } from './startseite.js';
 import { zeigeEltern, zeichen, nachAenderung } from './elternblick.js';
 import { zeigeSperre } from './elternsperre.js';
@@ -47,8 +44,8 @@ const SEITE = `<div id="buehne"></div>
 <div id="start" hidden></div>
 <aside id="eltern" hidden aria-label="Eltern-Blick"></aside>`;
 
-// Was im Hochformat steht: der Eltern-Blick, Kind oder Schulkind anlegen und das Heft mit den Aufgaben der Schule.
-const HOCHKANT = '#eltern:not([hidden]), #start:not([hidden]) .anlegen, #heft:not([hidden])';
+// Was im Hochformat steht: der Eltern-Blick und das Anlegen eines Kindes.
+const HOCHKANT = '#eltern:not([hidden]), #start:not([hidden]) .anlegen';
 
 export class Rahmen {
   constructor(dokument = document, ort = location) {
@@ -65,7 +62,7 @@ export class Rahmen {
     this.beobachteLage(dokument);
   }
 
-  // Elternseiten und die Aufgaben im Heft der Schule stehen im Hochformat (Klasse hochkant am Rahmen, css/quer.css);
+  // Elternseiten stehen im Hochformat (Klasse hochkant am Rahmen, css/quer.css);
   // alles andere bleibt quer. Im Vollbild hält der Browser, wo er es kann, die passende Lage fest.
   beobachteLage(dokument) {
     const W = dokument.defaultView;
@@ -104,10 +101,10 @@ export class Rahmen {
     };
     this.$('#vollbild').onclick = () => this.vollbild();
     this.$('#heim').onclick = () => this.heimgehen();
-    this.$('#elternKnopf').onclick = () => this.oeffneEltern(!this.elternSchule && (this.laeuft || this.wurzel.classList.contains('schulmodus')) ? this.profil : null);
+    this.$('#elternKnopf').onclick = () => this.oeffneEltern(this.laeuft ? this.profil : null);
   }
 
-  // Zurück zur Startseite, von überall. Läuft gerade ein Tag oder eine Schulstunde, ist alles Gelernte schon
+  // Zurück zur Startseite, von überall. Läuft gerade ein Tag, ist alles Gelernte schon
   // gespeichert (sichere nach jeder Antwort); die Seite lädt neu und beginnt auf der Startseite. Der Tag des
   // Kindes geht beim nächsten Tipp auf seine Karte weiter.
   heimgehen() {
@@ -148,8 +145,7 @@ export class Rahmen {
     this.hinweisUhr = setTimeout(() => { h.hidden = true; }, 5000);
   }
 
-  // Das Kind, das gerade gewählt ist: ein Eintrag aus daten.profile (js/kinder.js), Kind der Eulenwelt oder
-  // Schulkind. Sein stand ist der Lernstand in der Eulenwelt, beim Schulkind die Vorschule.
+  // Das Kind, das gerade gewählt ist: ein Eintrag aus daten.profile (js/kinder.js).
   get profil() {
     return this.daten.profile.includes(this.gewaehlt) ? this.gewaehlt : null;
   }
@@ -201,22 +197,14 @@ export class Rahmen {
   // Die Startseite: nur die Kinder und „Eltern“. neu: gleich das Formular zum Anlegen.
   zeigeStart(neu = false) {
     this.$('#start').hidden = false;
-    this.elternSchule = false;
-    if (this.schule) {
-      verlasseSchule(this);
-      this.ruhebild();
-    }
     if (neu) return zeigeAnlegen(this);
     zeigeAuswahl(this);
   }
 
-  // Ein Kind auf der Startseite antippen: Ein Kind der Eulenwelt spielt gleich los, ein Schulkind kommt ins
-  // Klassenzimmer, wo auch der Weg zur Eule steht.
+  // Ein Kind auf der Startseite antippen: Es spielt gleich los.
   waehle(kind) {
     this.gewaehlt = kind;
     this.elternSpielen = false;
-    this.elternSchule = false;
-    if (istSchulkind(kind)) return zeigeSchulStart(this);
     this.ruhebild();
     this.beginne();
   }
@@ -445,55 +433,21 @@ export class Rahmen {
   }
 
   // Das Profil eines Kindes ändern (Eltern-Blick, „Profil bearbeiten“). Nur was sich ändert, wird angefasst.
-  // Das Alter rückt Sprache und Startwerte nach (js/profil.js); was das Kind selbst gezeigt hat, bleibt. Mit 7
-  // wird ein Kind der Eulenwelt ein Schulkind, sein Lernstand bleibt als Vorschule. Unter 7 wird ein Schulkind
-  // ein Kind der Eulenwelt; das Notenheft fällt weg, die Vorschule wird sein Lernstand.
+  // Das Alter rückt Sprache und Startwerte nach (js/profil.js); was das Kind selbst gezeigt hat, bleibt.
   // Der Starthinweis (zaehltBis, 0 nimmt ihn weg) gilt nur, solange die Eule noch nicht nachgeprüft hat (A59).
-  aendereProfil(kind, { name, alter, minuten, geschlecht, tier, zaehltBis, proTag } = {}) {
+  aendereProfil(kind, { name, alter, minuten, geschlecht, tier, zaehltBis } = {}) {
     if (!this.daten.profile.includes(kind)) return null;
-    const sauber = sauberName(name ?? '');
+    const sauber = sauberName(name ?? ''), p = kind.stand.profil;
     if (MINUTEN.includes(minuten)) kind.minuten = minuten;
-    if (istSchulkind(kind) && ALTER.includes(alter)) {
-      const stand = kind.stand ?? this.neuerStand(kind.schule.name, alter, kind.schule.figur ?? tierFuerSchulkind(kind.schule.geschlecht), kind.schule.geschlecht);
-      delete stand.profil.sprache;
-      delete stand.profil.schulkind;
-      if (stand.profil.alter !== alter) aendereAlter(inhalt, stand, alter);
-      delete kind.schule;
-      kind.stand = stand;
-    } else if (!istSchulkind(kind) && alter >= 7) {
-      const p = kind.stand.profil;
-      kind.schule = neueSchule(p.name, { klasse: 3, angelegt: new Date().toISOString().slice(0, 10), alter, geschlecht: p.geschlecht ?? null });
-      if (SCHUL_FIGUREN.includes(p.figur)) kind.schule.figur = p.figur;
-      p.sprache = 'schule';
-      p.schulkind = true;
+    if (sauber) p.name = sauber;
+    if (ALTER.includes(alter) && alter !== p.alter) aendereAlter(inhalt, kind.stand, alter);
+    if (GESCHLECHT[geschlecht]) p.geschlecht = geschlecht;
+    if (tier) this.waehleTier(kind, tier);
+    if (ZAEHLT_BIS.includes(zaehltBis)) {
+      if (zaehltBis) p.zaehltBis = zaehltBis;
+      else delete p.zaehltBis;
     }
-    if (istSchulkind(kind)) {
-      const s = kind.schule;
-      if (sauber) s.name = sauber;
-      if (alter >= 7) s.alter = alter;
-      if (SCHULZEIT.includes(proTag)) s.proTag = proTag;
-      // Das Profilbild gilt auch als Tier in der Vorschule. Ohne Bild folgt das Tier dem Geschlecht.
-      if (SCHUL_FIGUREN.includes(tier) && tier !== s.figur) {
-        s.figur = tier;
-        this.waehleTier(kind, tier);
-      }
-      if (GESCHLECHT[geschlecht] && geschlecht !== s.geschlecht) {
-        s.geschlecht = geschlecht;
-        if (!s.figur) this.waehleTier(kind, tierFuerSchulkind(geschlecht));
-      }
-    }
-    const p = kind.stand?.profil;
-    if (p) {
-      if (sauber) p.name = sauber;
-      if (!istSchulkind(kind) && ALTER.includes(alter) && alter !== p.alter) aendereAlter(inhalt, kind.stand, alter);
-      if (GESCHLECHT[geschlecht]) p.geschlecht = geschlecht;
-      if (tier && !istSchulkind(kind)) this.waehleTier(kind, tier);
-      if (!istSchulkind(kind) && ZAEHLT_BIS.includes(zaehltBis)) {
-        if (zaehltBis) p.zaehltBis = zaehltBis;
-        else delete p.zaehltBis;
-      }
-    }
-    if (kind === this.profil && !this.elternSpielen && p) {
+    if (kind === this.profil && !this.elternSpielen) {
       this.sprecher.gruppe = gruppeVon(kind.stand);
       this.richteZimmer();
     }
@@ -502,17 +456,9 @@ export class Rahmen {
     return kind;
   }
 
-  // Der Lernstand beginnt neu wie beim Anlegen; Name, Alter, Tier, Geschlecht und Spielzeit bleiben. Beim
-  // Schulkind beginnen Notenheft und Vorschule neu.
+  // Der Lernstand beginnt neu wie beim Anlegen; Name, Alter, Tier, Geschlecht und Spielzeit bleiben.
   setzeZurueck(kind, heute = new Date()) {
     if (!this.daten.profile.includes(kind)) return null;
-    if (istSchulkind(kind)) {
-      const alt = kind.schule;
-      delete kind.stand;
-      const neu = legeSchuleAn(this, alt.name, heute, alt.alter ?? null, alt.geschlecht ?? null, kind, null, { figur: alt.figur, proTag: alt.proTag });
-      nachAenderung(this);
-      return neu;
-    }
     const p = kind.stand.profil;
     kind.stand = this.neuerStand(p.name, p.alter, p.figur, p.geschlecht, heute);
     this.sichere();
@@ -544,24 +490,12 @@ export class Rahmen {
     this.sichere();
     if (!this.laeuft) this.zeigeStart();
   }
-
-  // Ein Schulkind geht in die Eulenwelt (Link im Klassenzimmer). Sein Lernstand dort ist ein eigener.
-  spieleVorschule() {
-    const kind = this.profil;
-    if (!istSchulkind(kind)) return;
-    vorschulStand(inhalt, kind);
-    this.sichere();
-    verlasseSchule(this);
-    this.elternSpielen = false;
-    this.ruhebild();
-    this.beginne();
-  }
 }
 
 export async function starte() {
   const r = new Rahmen();
   if ('serviceWorker' in navigator && !new URLSearchParams(location.search).has('ohnevorrat')) navigator.serviceWorker.register('sw.js').catch(() => {});
-  if (r.s.schnell || r.s.quer === 'buehne' || r.s.quer === 'schule' || r.s.stelle) globalThis.eulentour = r;
+  if (r.s.schnell || r.s.quer === 'buehne' || r.s.stelle) globalThis.eulentour = r;
   if (r.s.quer === 'buehne') {
     const { Schaukasten } = await import('./schaukasten.js');
     r.$('#heim').hidden = true; // der Schaukasten hat dort seinen eigenen Knopf
@@ -569,7 +503,6 @@ export async function starte() {
     return r;
   }
   r.ruhebild();
-  if (r.s.quer === 'schule') return probiereSchule(r);
   r.zeigeStart();
   return r;
 }

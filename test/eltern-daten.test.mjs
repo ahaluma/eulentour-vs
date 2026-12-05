@@ -2,7 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import * as L from '../js/lernstand.js';
-import { ladeNeubau, speichereNeubau, leerNeubau, loescheAlles, sicherungText, leseSicherung, ALT } from '../js/speicher.js';
+import { ladeNeubau, speichereNeubau, leerNeubau, loescheAlles, sicherungText, leseSicherung, ALT, NAME_NEUBAU } from '../js/speicher.js';
 
 function lagerMit(start = {}) {
   const m = new Map(Object.entries(start));
@@ -17,11 +17,11 @@ function datenMitKind() {
   return daten;
 }
 
-test('Konto löschen leert alles, was die Eulentour abgelegt hat, und lässt Fremdes liegen', () => {
+test('Konto löschen leert alles, was die Vorschule abgelegt hat, und lässt Fremdes liegen', () => {
   const lager = lagerMit({ eulentour: '{}', [ALT]: 'alt', anderes: 'bleibt' });
   speichereNeubau(datenMitKind(), lager);
   loescheAlles(lager);
-  assert.deepEqual([...lager.m.keys()], ['anderes']);
+  assert.deepEqual([...lager.m.keys()].sort(), ['anderes', NAME_NEUBAU].sort(), 'der eigene Schlüssel bleibt leer stehen');
   assert.deepEqual(ladeNeubau(lager), leerNeubau());
 });
 

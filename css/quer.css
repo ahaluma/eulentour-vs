@@ -140,7 +140,6 @@ body{background:var(--himmel);color:var(--tinte);font:17px/1.45 Nunito,ui-rounde
 #eltern .neu{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 4px}
 #eltern .neu .gross{margin:0;flex:1 1 180px;font-size:18px;min-height:0;padding:10px 14px;line-height:1.15}
 #eltern .neu .gross small{display:block;font:700 13px Nunito,system-ui,sans-serif;margin-top:3px}
-#eltern .neu .gross.schule{border-color:#2a6fbf;background:#a9c9ef;color:#0f2c4d;box-shadow:0 5px 0 #2a6fbf}
 #eltern #alleKinder{display:inline-block;margin:0 0 4px}
 #eltern #zurStartseite{display:inline;margin:0;min-height:0;font-size:13px}
 #eltern #kindLoeschen{margin:4px 0 0}
@@ -316,7 +315,7 @@ body{background:var(--himmel);color:var(--tinte);font:17px/1.45 Nunito,ui-rounde
 
 /* Hochkant gehalten: Die Seite dreht sich um 90 Grad. Es gibt keine zweite Anordnung. In der gedrehten Seite ist
    die Höhe des Bilds die Breite des Geräts, darum rechnen die Größen hier mit vw. Ausgenommen sind die Seiten für
-   Eltern und das Heft der Schule (Klasse hochkant, js/quer/rahmen.js): Sie stehen aufrecht und nutzen die ganze Breite. */
+   Eltern (Klasse hochkant, js/quer/rahmen.js): Sie stehen aufrecht und nutzen die ganze Breite. */
 @media (orientation:portrait){
   :root{--knopf:clamp(96px,26vw,144px)}
   #quer:not(.hochkant){inset:auto;top:0;left:100vw;width:100vh;height:100vw;width:100dvh;transform-origin:0 0;transform:rotate(90deg)}
@@ -349,7 +348,3 @@ body{background:var(--himmel);color:var(--tinte);font:17px/1.45 Nunito,ui-rounde
 #quer[data-zimmer=junge] .zimmer-leiste{stroke:#b9cde0}
 #quer[data-zimmer=junge] .zimmer-vorhang{fill:#9fcf8a;stroke:#6fa85a}
 #quer[data-zimmer=junge] .zimmer-falten{stroke:#6fa85a}
-/* Das Profilbild eines Schulkinds: groß auf dem Start der Schule, zur Wahl die neun Tiere. */
-.tafel .schulbild svg{display:block;height:min(18vh,120px);margin:0 auto 6px}
-.wahl.tiere.schulbilder{grid-template-columns:repeat(9,1fr)}
-.wahl.tiere.schulbilder svg{height:min(14vh,80px)}
