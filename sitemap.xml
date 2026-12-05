@@ -2,6 +2,6 @@
 <!-- Nur die Startseite: Die Schalter in der Adresse (?quer=…) sind Werkzeuge zum Ausprobieren, keine eigenen Seiten. -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://ahaluma.github.io/eulentour/</loc>
+    <loc>https://ahaluma.github.io/eulentour-vs/</loc>
   </url>
 </urlset>

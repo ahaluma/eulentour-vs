@@ -66,7 +66,7 @@ Begleiterin und Vorbild, keine Lehrerin. Sie ist gründlich: Seit sie einmal ein
 | Taucherin | leise, staunt über alles, Taucherbrille und Schnorchel | Fische | Grüß dich. | Bis später. |
 | Astronautin | mutig, zählt gern rückwärts, Helm aus Glas | Sterne | Hallo, Erde. | Drei, zwei, eins, tschüss. |
 
-Die zehn Smileys sind gleich gebaut (gelber Kopf, kurze Arme und Beine) und gleich groß; Hüte, Kronen und Helme zählen nicht zur Größe. Schwer sind sie verschieden, vom Koch bis zur Astronautin (`GEWICHT`). Dieselben zehn Smileys sitzen in der [Schule](schule.md) als Mitschüler im Klassenzimmer.
+Die zehn Smileys sind gleich gebaut (gelber Kopf, kurze Arme und Beine) und gleich groß; Hüte, Kronen und Helme zählen nicht zur Größe. Schwer sind sie verschieden, vom Koch bis zur Astronautin (`GEWICHT`).
 
 Quelle: `js/besetzung.js` (Namen, Fälle, Größe, Wesen), `js/skript/saetze.js` (Grüße), `js/stimmen.js` (Stimmen).
 

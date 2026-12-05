@@ -60,4 +60,4 @@ Geht das Kind heim, lädt die Eule manchmal in ihr Baumhaus ein, das an keinem S
 
 - **Bis zu sechs Kinder je Gerät**, jedes mit eigenem Lernstand; dazu kommt ein getrennter Spielstand für Eltern.
 - **Nicht alle Vorhaben sind gebaut.** In den Daten stehen 24 Vorhaben. Im Tag laufen 14 (siehe [Spielwelt](spielwelt.md#was-gebaut-ist)); einige ältere Picknick-Vorhaben lassen sich nur einzeln aufrufen.
-- **Erweiterbar auf die Grundschule.** Fähigkeiten, Zahlenräume und Lernstand sind so angelegt, dass größere Zahlenräume, die Uhr oder Rechnen mit Zeichen anschließen können, ohne Bestehendes umzubauen. Rechenzeichen gibt es bisher bewusst nicht: „drei Blätter nach vorne“ statt „plus drei“.
+- **Erweiterbar auf die Grundschule.** Fähigkeiten, Zahlenräume und Lernstand sind so angelegt, dass größere Zahlenräume, die Uhr oder Rechnen mit Zeichen anschließen können, ohne Bestehendes umzubauen. Rechenzeichen gibt es bisher bewusst nicht: „drei Blätter nach vorne“ statt „plus drei“. Der Übungsplatz mit Noten für Schulkinder ist ein eigenes Projekt, die [Eulentour Schule](https://ahaluma.github.io/eulentour-gs/).

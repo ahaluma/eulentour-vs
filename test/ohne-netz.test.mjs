@@ -37,3 +37,8 @@ test('Das Manifest nennt nur Symbole, die es gibt, und die Seite verweist darauf
   assert.match(seite, /rel="manifest" href="eulentour\.webmanifest"/);
   assert.ok(existsSync(new URL(seite.match(/rel="apple-touch-icon" href="([^"]+)"/)[1], wurzel)));
 });
+
+test('Der Service Worker räumt nur eigene Vorräte weg: Die Schule liegt auf derselben Domain', () => {
+  assert.match(sw, /const VORSATZ = 'eulentour-vs-'/);
+  assert.match(sw, /n\.startsWith\(VORSATZ\) && n !== VORRAT/);
+});

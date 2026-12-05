@@ -1,9 +1,9 @@
-// Eltern-Blick, „Sicherung und Konto“ unter Hilfe & Infos und Reiter „Daten“ eines Kindes (docs/elternbereich.md#daten-sichern-und-löschen):
+// Eltern-Blick, „Sicherung und Konto“ unter Hilfe & Infos und Reiter „Daten“ eines Kindes (docs/eltern.md#daten-sichern-und-löschen):
 // dauerhaft speichern, Sicherung als Datei, Konto löschen; je Kind Lernstand zurücksetzen und Kind entfernen. Jede Löschung und das
 // Laden einer Sicherung fragen einmal nach. Während ein Tag läuft, gibt es nur „Sicherung herunterladen“,
 // damit dem laufenden Spiel nichts unter den Füßen wegkommt.
 import { sicherungText, leseSicherung } from '../speicher.js';
-import { istSchulkind, nameVon } from '../kinder.js';
+import { nameVon } from '../kinder.js';
 
 const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 
@@ -31,7 +31,7 @@ export function kindDatenHtml(kind, laeuft) {
   if (laeuft) return '';
   const name = esc(nameVon(kind));
   return `<p class="titel">Löschen</p>
-      <p class="leise">Lernstand zurücksetzen: ${name} bleibt mit Name und Alter, beginnt aber wieder von vorn wie am ersten Tag${istSchulkind(kind) ? ', in der Schule und in der Vorschule' : ''}.</p><button class="klein" id="zuruecksetzen">Lernstand zurücksetzen</button>
+      <p class="leise">Lernstand zurücksetzen: ${name} bleibt mit Name und Alter, beginnt aber wieder von vorn wie am ersten Tag.</p><button class="klein" id="zuruecksetzen">Lernstand zurücksetzen</button>
       <p class="leise">Kind entfernen: ${name} und alles, was ${name} gespielt hat, werden von diesem Gerät gelöscht. Die anderen Kinder bleiben.</p><button class="klein" id="kindLoeschen">Kind entfernen</button>`;
 }
 
@@ -53,13 +53,13 @@ export function verdrahteDaten(r, e, kopf, kind) {
   const name = kind ? esc(nameVon(kind)) : '';
   knopf('#zuruecksetzen', () => frage(r, e, kopf, zurueck, {
     titel: 'Lernstand zurücksetzen?',
-    text: `Alles, was ${name} bisher gezeigt hat, und der Lernbericht${istSchulkind(kind) ? ' und das Notenheft' : ''} werden gelöscht. Name und Alter bleiben. Das lässt sich nicht rückgängig machen.`,
+    text: `Alles, was ${name} bisher gezeigt hat, und der Lernbericht werden gelöscht. Name und Alter bleiben. Das lässt sich nicht rückgängig machen.`,
     ja: 'Ja, zurücksetzen',
     tun: () => { r.setzeZurueck(kind); r.zeigeEltern(kind); r.hinweis('Der Lernstand ist zurückgesetzt.'); },
   }));
   knopf('#kindLoeschen', () => frage(r, e, kopf, zurueck, {
     titel: `${name} entfernen?`,
-    text: `${name} und der ganze Lernstand${istSchulkind(kind) ? ' mit Notenheft' : ''} werden von diesem Gerät gelöscht. Die anderen Kinder bleiben. Das lässt sich nicht rückgängig machen.`,
+    text: `${name} und der ganze Lernstand werden von diesem Gerät gelöscht. Die anderen Kinder bleiben. Das lässt sich nicht rückgängig machen.`,
     ja: 'Ja, entfernen',
     tun: () => { r.loescheKind(kind); r.zeigeEltern(null); r.hinweis(`${nameVon(kind)} ist entfernt.`); },
   }));

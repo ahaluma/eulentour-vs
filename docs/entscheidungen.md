@@ -57,7 +57,7 @@ Neue Entscheidungen kommen unten in ihrer Gruppe dazu, mit der nächsten freien 
 
 | Nr. | Entscheidung | Grund | früher |
 | --- | --- | --- | --- |
-| A33 | Nur Querformat; hochkant dreht CSS das Bild. Eine Szene füllt den Bildschirm. Ausnahme: Elternseiten und das Heft der Schule stehen aufrecht im Hochformat; auf dem Smartphone steht das Heft immer hochkant, auch wenn es quer gehalten wird. | Ein Bild für alle Geräte. Formulare, Text und Ziffernblock sind aufrecht besser zu bedienen. | N2 |
+| A33 | Nur Querformat; hochkant dreht CSS das Bild. Eine Szene füllt den Bildschirm. Ausnahme: Elternseiten stehen aufrecht im Hochformat. | Ein Bild für alle Geräte. Formulare und Text sind aufrecht besser zu bedienen. | N2 |
 | A34 | Ablauf getrennt: erst die Eule, dann ist das Kind dran, dann eine kurze Rückmeldung. Vorher reagiert nichts auf Tippen. | Klarheit für kleine Kinder. | Konzept 20 |
 | A35 | Ziehen und Tippen sind gleichwertig; daneben ist kein Fehler; jede Bewegung wird einmal vorgezeigt. Daumen runter ist grau, nie rot. | Motorik soll nicht über Mathe entscheiden. | N8, N22 |
 | A36 | Eine Sprechblase nur für Antworten auf Rechenfragen; sonst spricht die Figur ohne Blase. | Ruhiges Bild, die Antwort bleibt sichtbar. | N157 |
@@ -76,27 +76,19 @@ Neue Entscheidungen kommen unten in ihrer Gruppe dazu, mit der nächsten freien 
 | --- | --- | --- | --- |
 | A43 | Statisches HTML, CSS, JS ohne Server, ohne Abhängigkeiten, ohne Build. | Günstig, robust, überall lauffähig. | Konzept 26, 27 |
 | A44 | Alles bleibt auf dem Gerät; kein Konto, kein Tracking. | Datenschutz für Kinder. | Konzept 28, 31 |
-| A45 | Ein Lernstand, Version 3, unter `eulentour-v3`; alte Stände werden nicht migriert. Eltern mit getrenntem Stand. (Ein Kind je Gerät galt bis A56.) | Einfach; der erste Prototyp war ein Versuch. | N5, N15, N23 |
+| A45 | Ein Lernstand, Version 3, heute unter `eulentour-vs` (bis zur Trennung `eulentour-v3`, A65); Stände des ersten Prototyps werden nicht migriert. Eltern mit getrenntem Stand. (Ein Kind je Gerät galt bis A56.) | Einfach; der erste Prototyp war ein Versuch. | N5, N15, N23 |
 | A46 | Rechenkern rein, Skripte ohne DOM, Bühne mit fester Schnittstelle und Attrappe für Tests. | Testbar ohne Browser. | N1, N6 |
 | A47 | Ohne Netz spielbar: Service Worker mit vollständiger, getesteter Dateiliste; Schriften lokal. | Spielen im Auto, im Urlaub, ohne Datenvolumen. | N11 |
 | A48 | Der Code ist die einzige Wahrheit. Die Dokumente beschreiben den Code und werden mit ihm geändert. Freigegebene Verläufe und Bauplanungen sind in die Stationen eingeflossen und liegen nur noch in der Git-Geschichte. | Doku und Code liefen auseinander. | – |
 | A50 | Eltern können alles löschen und eine Sicherung als Datei herunterladen und wieder laden. Das Spiel bittet den Browser, die Daten dauerhaft zu behalten, nur auf Knopfdruck. | Ohne Konto auf einem Server ist eine Datei die einzige Sicherung, die das Leeren des Browsers übersteht. Die Daten verlassen das Gerät nur, wenn die Eltern die Datei selbst weitergeben. | – |
 
-## Schule
+## Kinder, Eltern und die Trennung von der Schule
 
 | Nr. | Entscheidung | Grund | früher |
 | --- | --- | --- | --- |
-| A51 | Die Schule ist ein eigener Modus für Schulkinder ab Klasse 3 mit eigenem Stand (`schule` im Eintrag des Kindes). Dort gibt es Rechenzeichen, Punkte und Noten je Seite, je Aufgabentyp und gesamt; A1, A5 und A6 gelten nur in der Welt der Eule. | Ein Drittklässler will wissen, wo er steht, wie in der Schule; die Welt für Drei- bis Sechsjährige bleibt davon unberührt. | – |
-| A52 | Übungsseiten werden aus dem Zufall gebaut, ein Typ je Seite; das Niveau steigt ab 90 % und sinkt unter 60 %. Die Lehrerin nimmt zuerst den schwächsten Typ, dann einen neuen oder lange nicht geübten. | Immer neue Aufgaben, und Übung dort, wo sie fehlt. | – |
-| A53 | Die Pause hat Spiele allein auf Zeit mit Rekord, ohne Mitspieler. Sie kommt nach der Uhr, nicht nach den Seiten: Nach zehn Minuten Arbeit sind fünf Minuten Pause (Minute 10 bis 15, 25 bis 30 …). Wie es sie verbringt, entscheidet das Kind: weiter üben, spielen oder im Klassenzimmer fragen. | Der eigene Rekord ist für ein Schulkind Ansporn genug. Feste Pausen nach der Uhr sind wie in der Schule und schützen vor zu langem Sitzen. | Pause nach den zwei Seiten |
-| A54 | Geprüft wird erst nach dem Abgeben, in der Korrektur; beim Lösen bestätigt ein grünes Häkchen nur. Richtige Antworten bieten Hilfe 1 und 2 sofort zum Aufklappen. Falsche verbessert das Kind und gibt sie erneut ab, höchstens dreimal: nach der 1., 2. und 3. Abgabe mit Fehler kommen Hilfe 1 (der Weg), Hilfe 2 (erster Schritt mit den echten Zahlen) und die Lösung. Punkte 1, ½, ¼, 0. Die Hilfen stehen je Rechenart, nicht je Aufgabe. | Hilfe genau dann, wenn sie gebraucht wird, und ohne das Ergebnis vorwegzunehmen; Vorlagen je Rechenart halten über 100 Arten mit drei Stufen pflegbar. | – |
-| A55 | Beim Lösen ist Ruhe: Gemurmel und die Bitte ums Leihen gibt es nur, solange das Heft zu ist. | Sprechblasen neben den Aufgaben lenken zu sehr ab. | – |
 | A56 | Bis zu sechs Kinder je Gerät. Die Startseite zeigt nur die Kinder und „Eltern“; Anlegen, Bearbeiten und Löschen liegen hinter „Eltern“. | Geschwister teilen sich oft ein Tablet; ein Kind soll sich selbst finden, ohne an Einstellungen zu kommen. | – |
-| A57 | Schulkinder dürfen auch bei der Eule spielen, mit eigenem Lernstand getrennt vom Notenheft. Ihr Tier dort ist ihr Profilbild aus der Schule; nur ohne Profilbild bekommen sie eins nach ihrem Geschlecht. | Auch ein Drittklässler mag die Welt der Eule; Noten und Lernbericht messen Verschiedenes und sollen sich nicht vermischen. | – |
-| A61 | In der Schule gibt es genau drei Fragen: „Hast du Ronaldo oder Messi?“, „Darf ich bitte deinen Bleistift?“ und „Hast du einen Radiergummi?“. Das Kind stellt sie jedem Mitschüler, danach folgt ein kurzes Gespräch; auch die Mitschüler reden nur darüber. Das Kind sitzt mit seinem Profilbild (einem der neun Tiere) am Platz und spricht mit eigener Stimme. Eltern stellen die Schulzeit pro Tag ein, höchstens drei Stunden. | Wenige, echte Sätze aus dem Schulalltag, die ein Kind selbst sagen kann; ein eigenes Bild und eine eigene Stimme machen es zum Teil der Klasse. Die Zeitgrenze liegt bei den Eltern. | vier Fragen ohne Gespräch, Platz nur mit Heft |
-| A62 | Abgelöst durch A63, bis auf den Grundsatz: In der Schule liegen immer zwei Übungsseiten offen. Eine Seite geht erst weg, wenn sie ganz abgearbeitet ist (jeder Teil richtig oder nach drei Abgaben gelöst); dann legt Frau Eule sofort eine neue nach. Angefangene Seiten bleiben mit allen Antworten gespeichert. Höchstens eine der zwei ist eine Sternseite. | Was angefangen ist, wird auch fertig gemacht; nichts verfällt am Stundenende, und das Kind hat trotzdem immer eine Wahl. | zwei Seiten je Stunde neu geplant |
-| A63 | In der Schule liegen bis zu drei Seiten auf festen Plätzen offen: eine normale Seite aus Klasse 3, eine Sternseite (Niveau 4) und eine Fehlerseite mit genau den Aufgaben, die zuletzt auch nach drei Abgaben nicht stimmten. Ohne Typ auf Niveau 4 liegt auf dem Sternplatz eine normale Seite; ohne Aufgaben zum Nachholen bleibt der Fehlerplatz leer. Die Fehlerseite ändert kein Niveau. | Das Kind sieht immer, was dran ist, was schon Klasse 4 ist und was es noch einmal probieren kann; Fehler gehen nicht verloren, sondern kommen genau so wieder. | zwei Seiten, davon höchstens eine Sternseite (A62) |
 | A58 | Vor dem Eltern-Blick steht eine geschriebene Rechenaufgabe aus dem kleinen Einmaleins (3 bis 9 mal 3 bis 9), danach fünf Minuten offen. | Die Karte „Eltern“ steht für jedes Kind sichtbar auf der Startseite; kleine Kinder sollen dort nicht hinein, Eltern ohne Mühe. Eine schwerere Aufgabe (zweistellig) war für Eltern zu lästig. | – |
+| A65 | Vorschule und Schule sind zwei Seiten in zwei Repositories: `eulentour-vs` (diese) und `eulentour-gs`. Jede hat ihren eigenen Speicherschlüssel und übernimmt beim ersten Start einmal ihren Teil aus dem alten gemeinsamen Stand `eulentour-v3`, ohne ihn zu ändern. Was beide brauchen (Figuren, Stimmen, Sprechen, einige Bilder), liegt in jeder als eigene Kopie. Die Entscheidungen zur Schule (A51 bis A55, A57, A61 bis A63) stehen jetzt in `eulentour-gs`. | Die Vorschule ist ein Spiel in einer Welt, die Schule ein Übungsplatz mit Noten; getrennt entwickeln sie sich unabhängig. Die Übernahme hält die Spielstände der Kinder. Eine Kopie ist einfacher als ein gemeinsames Paket ohne Build. | eine Seite mit beiden (A51, A57) |
 
 ## Frühere Kennungen
 
@@ -111,7 +103,7 @@ Kennungen in Code-Kommentaren und ihre heutige Entscheidung. „Konzept n“ und
 | Konzept 22 | A9 |
 | Konzept 31 | A44, A45 |
 | UX 10 | A30, A31 |
-| UX-Leitfaden 11 | [Elternbereich](elternbereich.md#grundsätze) |
+| UX-Leitfaden 11 | [Elternbereich](eltern.md#grundsätze) |
 | E1, E2, E7, E8 | A7 |
 | E3, E6 | A6 |
 | E4 | A8 |
@@ -125,7 +117,7 @@ Kennungen in Code-Kommentaren und ihre heutige Entscheidung. „Konzept n“ und
 | E16 | A26 |
 | E19 | Zahlenbahn: die Seerosen im Froschteich, die Bretter der Brücke |
 | E20 | Kernkonzepte in mindestens zwei Situationen |
-| E21 | Satz und Vorschlag für Eltern je Vorhaben ([Elternbereich](elternbereich.md#alle-kinder)) |
+| E21 | Satz und Vorschlag für Eltern je Vorhaben ([Elternbereich](eltern.md#alle-kinder)) |
 | E28 | A17 |
 | E31 | A16 |
 | D1, D11 | erledigt: der erste Prototyp ist entfernt, die Keks-Einstufung läuft nicht mehr im Tag |

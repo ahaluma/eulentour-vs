@@ -1,8 +1,16 @@
 # Änderungen
 
-Was sich für Kinder, Eltern und Mitarbeitende geändert hat, neueste zuerst. Das Spiel hat keine Versionsnummern; die Abschnitte folgen den Tagen, an denen Pull Requests in `main` kamen. Ältere Schritte stehen in der Git-Geschichte.
+Was sich für Kinder, Eltern und Mitarbeitende geändert hat, neueste zuerst. Das Spiel hat keine Versionsnummern; die Abschnitte folgen den Tagen, an denen Pull Requests in `main` kamen. Ältere Schritte stehen in der Git-Geschichte. Bis zur Trennung im Dezember 2026 waren Vorschule und Schule ein Projekt; Einträge zur Schule stehen seitdem in `eulentour-gs`.
 
 ## Unveröffentlicht
+
+### Trennung von der Schule
+
+- Die Eulentour ist jetzt nur noch die Vorschule, unter der neuen Adresse https://ahaluma.github.io/eulentour-vs/. Die Schule für Kinder ab 7 ist eine eigene Seite, die [Eulentour Schule](https://ahaluma.github.io/eulentour-gs/) im Repository `eulentour-gs`.
+- Beim ersten Start übernimmt die Vorschule alle Kinder mit ihrem Lernstand aus der alten Eulentour und den Spielstand der Eltern. Schulkinder, die bei der Eule gespielt haben, kommen mit diesem Lernstand als Kind wie jedes andere; ihr Notenheft liegt in der Schule. Der alte Stand bleibt dabei unverändert, damit die Schule ihren Teil holen kann.
+- Eigener Speicherschlüssel `eulentour-vs`; „Konto löschen“ nimmt auch den Teil der Vorschule aus dem alten Stand. Der Service Worker räumt nur noch eigene Vorräte weg, weil Schule und Vorschule auf derselben Domain liegen.
+- Im Eltern-Blick gibt es kein „Schulkind hinzufügen“ und kein „In der Schule spielen“ mehr; „Hilfe & Infos“ verweist für Schulkinder auf die Eulentour Schule.
+- README neu geschrieben; Eltern-Dokument heißt jetzt [Eltern](docs/eltern.md); Architektur, Entscheidungen (A65), UX und UI, Testen ohne Schule.
 
 ### Spiel
 
@@ -12,13 +20,6 @@ Was sich für Kinder, Eltern und Mitarbeitende geändert hat, neueste zuerst. Da
 ### Dokumentation
 
 - Dokumentation mit dem Code abgeglichen: Datenmodell, Modell und Lernmodell sagen jetzt, dass die Steuerung entscheidet, was das Kind gefragt wird, und dass die Ankerprobe läuft; der Eltern-Blick zeigt die Vorschläge für den Alltag (Stationen, Konzept); zwanzig Figuren (UX und UI); Steuerung, Ankerprobe und Zustandsbaum in der Architektur; die Simulation läuft, bis der erreichbare Kern sitzt, nicht 60 Tage; die Ausgabe von `npm run pruefe` in Testen; zwei kaputte Links. Der [Simulationsbericht](docs/berichte/simulation-welt.md) ist neu erzeugt.
-
-### Schule
-
-- Der Start der Schule sagt jetzt „Heute drei Seiten Mathe.“ statt zwei, passend zu den drei offenen Seiten.
-- Dokumentation auf den Stand gebracht: [Schule](docs/schule.md) mit der Spalte „Braucht“ je Aufgabentyp, Frau Eule als strenge, lustige Lehrerin, Heft hochkant auf dem Smartphone, Antwortfelder bis sieben Ziffern und „Meine Seiten“ am Start; README mit Schule und neunzehn Figuren; [Testen](docs/testen.md) mit allen Testdateien; A57 und A62 in den [Entscheidungen](docs/entscheidungen.md) angepasst.
-- Schule: Statt zwei liegen jetzt drei Seiten offen, jede auf ihrem Platz: eine normale Seite, eine Sternseite mit Stoff aus Klasse 4 und eine Fehlerseite mit genau den Aufgaben, die zuletzt auch nach drei Abgaben nicht stimmten. Solange noch kein Thema einen Stern hat, liegt auf dem Sternplatz eine zweite normale Seite; gibt es nichts nachzuholen, fehlt die Fehlerseite, bis wieder etwas dazukommt.
-- Neuer Aufgabentyp „Rechnen mit Zehnern, Hundertern, Tausendern“: plus, minus, Lücken, mal und geteilt mit vollen Zehnern, Hundertern und Tausendern. Er fängt klein an: ★ nur Zehner bis 100, ★★ Hunderter bis 1000, ★★★ Tausender bis 10 000. Ein Päckchen zeigt, warum es geht (3 + 4, 30 + 40, 300 + 400). Die Hilfen rechnen in Einheiten, mit einem Bild aus Zehnerstangen, Hunderterplatten oder Tausenderwürfeln. Plus und Minus im Kopf kommt erst neu dazu, wenn dieser Typ sitzt. Die Seitenzahlen der späteren Kapitel rücken dafür um sechs Seiten nach hinten.
 
 ### Auffindbarkeit
 
@@ -60,29 +61,6 @@ Was sich für Kinder, Eltern und Mitarbeitende geändert hat, neueste zuerst. Da
 - Neue Startseite: nur die Kinder des Geräts als Karten mit Figur und Name, dazu „Eltern“. Ein Tipp auf ein Kind startet sein Spiel, ein Schulkind kommt ins Klassenzimmer. Nach „Bis morgen“ führt „Zur Startseite“ zurück.
 - Bis zu sechs Kinder je Gerät, jedes mit eigenem Lernstand und eigener Spielzeit. Ein neues Kind ersetzt die anderen nicht mehr. Angelegt, bearbeitet und entfernt wird im Eltern-Blick: Er zeigt zuerst alle Kinder, dann die Seite eines Kindes. Die Sicherung als Datei enthält alle Kinder. Ein Stand mit einem Kind wird beim Laden übernommen.
 - Schulkinder dürfen auch bei der Eule spielen: Im Klassenzimmer steht der Link „Zur Eule (Vorschule)“. Ihr Lernstand dort ist ein eigener und wird getrennt vom Notenheft gemessen; der Eltern-Blick zeigt ihn unter „Vorschule in der Eulenwelt“. Ein Schulkind wählt kein Tier: Ein Mädchen ist die Katze, ein Junge der Fuchs, ohne Angabe das Smiley.
-
-### Schule
-
-- Schule, Heft: Antwortfelder nehmen bis zu sieben Ziffern, damit auch die Zahlen bis 1 000 000 im Vorgriff auf Klasse 4 ganz hineinpassen (bisher war nach fünf Ziffern Schluss). Lange Zahlwörter wie „einhundertneunundsiebzigtausenddreiundvierzig“ trennen auf dem Smartphone an tausend, hundert und und, statt unter das Antwortfeld zu laufen. Ein Fragezeichen am Ende einer Frage bleibt stehen und wird nicht mehr zum Antwortfeld, und Einheiten wie „g“ oder „min“ stehen nicht mehr doppelt hinter dem Feld.
-- Auf dem Smartphone steht die Aufgabenseite immer hochkant. Hält das Kind das Telefon quer, dreht sich das Heft, sodass es zum Rechnen das Telefon hochkant nimmt; das Klassenzimmer bleibt quer. Tablets bleiben, wie sie sind.
-- Im Heft steht oben rechts „Klassenzimmer“: Das Kind kann während einer Seite zurück in die Klasse und über den Knopf unter seinem Platz weitermachen, alle Antworten bleiben stehen.
-- Abgeben wie bei einer Klassenarbeit: Am Ziffernblock steht statt „Prüfen“ ein grünes Häkchen. Es bestätigt die Antwort, ohne zu sagen, ob sie stimmt; bis zum Abgeben lässt sich alles ändern. Erst nach „Abgeben“ wird korrigiert: Richtige Antworten werden grün, und Hilfe 1 und Hilfe 2 lassen sich sofort aufklappen. Falsche werden rot und bekommen Hilfe 1; das Kind verbessert sie und gibt noch einmal ab, dann kommt Hilfe 2 und eine dritte Abgabe. Nach der dritten Abgabe steht die Lösung zum Ansehen. Die Punkte bleiben: 1 für richtig bei der ersten Abgabe, ½ bei der zweiten, ¼ bei der dritten.
-- Korrigierte Seiten bleiben erhalten: Im Notenheft (auch im Elternbereich) lässt sich jede Seite aufklappen, mit Aufgaben, Antworten, Punkten und Hilfen. Bis zu 1000 Seiten, etwa 2 MB; wird der Speicher knapp, gehen zuerst die ältesten.
-- Neuer Knopf „Meine Seiten“ auf dem Schulstart: Das Kind findet dort direkt seine schon geübten Seiten zum Nachschauen.
-- Auch bei einer richtigen Antwort stehen jetzt Hilfe 1 und Hilfe 2 grün unter der Aufgabe, zum Nachlesen des Weges.
-- Übergang zu Klasse 4: Sitzt ein Thema mit Note 2 oder besser, bekommt es einen vierten Stern mit Stoff aus Klasse 4 (Zahlen bis 1 000 000, Runden auf Tausender, Kopfrechnen mit Tausendern, schriftlich mit vierstelligen Zahlen). Höchstens eine solche Sternseite je Stunde, an der Tafel mit „★ Klasse 4“. Das Notenheft zeigt, wie viele Sternthemen schon sitzen.
-- Zwei neue Seitentypen für Klasse 3: „Symmetrie und Flächen“ (Figur an der Spiegelachse ergänzen, Spiegelachsen von Formen, Fläche und Rand in Kästchen) und „Würfel und Körper“ (Bauplan und Würfelgebäude, Würfelnetz falten, Ecken, Kanten und Flächen, Augen eines Spielwürfels). Mit Hilfen, erkannten Fehlern und Bildern. Damit hat Klasse 3 alle Bereiche des Hamburger Bildungsplans.
-- Zwei neue Seitentypen für Klasse 3: „Zahlenmauern und Vergleichen“ (Zahlenmauern, Rechendreiecke, Zahlen ordnen) und „Diagramme und Zufall“ (Säulendiagramm und Tabelle lesen, Kugeln im Sack: wie viele muss man ziehen, damit es sicher passt). Mit Hilfen, erkannten Fehlern und Bildern.
-- Zwei neue Seitentypen für Klasse 3: „Uhr und Zeit“ (Uhr lesen mit einer gezeichneten Uhr, Zeitspannen, Umrechnen, Kalender) und „Gewicht und Länge“ (g, kg, mm, cm, m, km, auch gemischt wie 2 kg 450 g, dazu Sachaufgaben). Mit Hilfen und erkannten Fehlern, etwa „eine Stunde hat 60 Minuten, nicht 100“ oder „der kleine Zeiger ist noch nicht ganz bei 5“.
-- Zwei neue Seitentypen für Klasse 3: „Schriftlich subtrahieren“ (Abziehen mit Tauschen, auch über die Null wie 503 − 248) und „Mal und Geteilt mit großen Zahlen“ (halbschriftlich mit Malkreuz, 37 · 6 und 72 : 4, auf drei Sternen auch dreistellig). Beide mit Hilfe 1, Hilfe 2, Lösung, erkannten Fehlern (unten minus oben, nach dem Tauschen nicht 1 weniger, Teilergebnisse nebeneinander geschrieben) und Bildern.
-- Frau Eule empfiehlt die Seiten in der besten Reihenfolge: erst üben, was wackelt, und wackelt eine Grundlage, zuerst die Grundlage; Neues erst, wenn die Grundlagen sitzen. An der Tafel steht „neu“ oder „üben“ hinter der Seite.
-- Platzhalter für Klasse 1, 2 und 4: beim Anlegen, unter „Profil bearbeiten“ und auf dem Start der Schule als graue Knöpfe mit „bald“, dazu ein Satz in „Hilfe & Infos“. Ein Vorschlag, wie sie dazukommen, steht in [docs/schule.md](docs/schule.md#weitere-klassen).
-- Im Klassenzimmer je Seite von der Tafel ein Knopf; im Heft steht immer nur eine Aufgabe (Knöpfe 1 bis 5 oben, „Nächste Aufgabe“), damit es auch auf dem Smartphone passt. Vollbild und Eltern-Blick liegen in der Schule oben rechts, weg vom Ziffernblock.
-- Hilfen: Jede Antwort wird sofort geprüft. Nach dem 1. Fehlversuch Hilfe 1 (der Weg), nach dem 2. Hilfe 2 (erster Schritt mit den echten Zahlen, mit Bild), nach dem 3. die Lösung. Typische Fehler bekommen einen gezielten Satz. Punkte 1, ½, ¼, 0; das Notenheft zeigt den Anteil im 1. Versuch.
-- Beim Lösen ist Ruhe: kein Gemurmel, solange das Heft offen ist. Die Bitte um Bleistift oder Radiergummi kommt zwischen den Seiten.
-- Neu: die [Schule](docs/schule.md), ein eigener Modus für Schulkinder der dritten Klasse. Im Klassenzimmer sitzen zehn Smileys, die Lehrerin schreibt zwei Seiten an die Tafel und bittet um Ruhe, wenn es laut wird; einmal je Stunde will sich jemand Bleistift oder Radiergummi leihen, und Nein ist erlaubt. Übungsseiten aus neun Aufgabentypen auf drei Niveaus, mit Ziffernblock, Korrektur und Note je Seite, je Typ und gesamt. Danach Pause mit Memory oder Doppelt allein auf Zeit, mit Rekorden. Eltern legen ein Schulkind beim Start an; `?quer=schule` spielt eine Stunde zum Ausprobieren.
-- Alter 7, 8 und 9 im Anlegen und unter „Profil bearbeiten“: Ab 7 Jahren geht es in die Schule. Der eigene Knopf für ein Schulkind entfällt.
-- Doppelt legt Karten und Bilder wie „Gleiches Bild finden“ (`js/quer/bildkarte.js`): größere Karten, größere Bilder.
 
 ### Darstellung
 
@@ -126,7 +104,7 @@ Was sich für Kinder, Eltern und Mitarbeitende geändert hat, neueste zuerst. Da
 ### Dokumentation
 
 - Neu: [Modell](docs/modell.md) beschreibt das Zielmodell des Spiels (Stationen, Zustand und Ereignis, kontrolliertes Wachstum, Fähigkeiten, Stellschrauben, Fragen, Einstufung über Ankerfähigkeiten, Gelegenheiten am Weg) und listet, wo der Code heute noch abweicht.
-- Die Dokumentation ist aus dem heutigen Code neu geschrieben: [Konzept](docs/konzept.md), [UX und UI](docs/ux-ui.md), [Spielwelt](docs/spielwelt.md), [Stationen](docs/stationen.md), [Lernmodell](docs/lernmodell.md), [Sprache](docs/sprache.md), [Elternbereich](docs/elternbereich.md), [Architektur](docs/architektur.md), [Testen](docs/testen.md), [Entscheidungen](docs/entscheidungen.md), dazu README, Leitfaden ([CONTRIBUTING.md](CONTRIBUTING.md)) und dieses Änderungsprotokoll.
+- Die Dokumentation ist aus dem heutigen Code neu geschrieben: [Konzept](docs/konzept.md), [UX und UI](docs/ux-ui.md), [Spielwelt](docs/spielwelt.md), [Stationen](docs/stationen.md), [Lernmodell](docs/lernmodell.md), [Sprache](docs/sprache.md), [Elternbereich](docs/eltern.md), [Architektur](docs/architektur.md), [Testen](docs/testen.md), [Entscheidungen](docs/entscheidungen.md), dazu README, Leitfaden ([CONTRIBUTING.md](CONTRIBUTING.md)) und dieses Änderungsprotokoll.
 - Entfernt: das alte Konzept (`KONZEPT.md`), Recherche, alte Entscheidungen, Fähigkeits- und Fragenlisten, Situationen, UX- und Gestaltungsleitfaden, Bauplan, Neubau- und Umsetzungsplan, Weltentwurf, Verläufe, Skript-Entwürfe, Reviews und alte Bildschirmfotos. Sie liegen in der Git-Geschichte.
 - Die Berichte der Simulationen liegen in `docs/berichte/`. Code-Kommentare verweisen auf die neuen Dokumente; frühere Kennungen (D…, E…, N…) erklärt [Entscheidungen](docs/entscheidungen.md#frühere-kennungen).
 

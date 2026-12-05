@@ -42,8 +42,7 @@ Zustandsmodelle: K1, PK, P3, P5, P6, S1, S2, S3, S4, T1, T2, W1, H1, H2, H3, U1,
 | Muster und Grüße | `gruss`, `gruss-raetsel`, `geschichte` |
 | Figuren, Stimmen, Sprache | `tiere`, `neubau-q0`, `stimme-kind`, `sprachgruppen`, `gruendlich` |
 | Bühne und Gerät | `quer-buehne`, `ohne-netz`, `wachbleiben` |
-| Kinder und Elternbereich | `kinder`, `elternsperre`, `eltern-daten`, `eltern-uebersicht` |
-| Schule | `schule` (Aufgaben, Noten, offene Seiten, Fehlerseite, Klasse, Zeit, Heft), `schule-hilfen` (jede Rechenart mit drei Stufen, typische Fehler) |
+| Kinder, Speicher und Elternbereich | `kinder` (auch die Übernahme aus der alten Eulentour), `elternsperre`, `eltern-daten`, `eltern-uebersicht` |
 
 Was die Stationstests typischerweise prüfen:
 

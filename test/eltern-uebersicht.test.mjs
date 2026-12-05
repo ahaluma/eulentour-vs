@@ -1,4 +1,4 @@
-// Der Eltern-Blick in drei Ebenen (docs/elternbereich.md): Karte je Kind mit Satz und Vorschlag für den Alltag,
+// Der Eltern-Blick in drei Ebenen (docs/eltern.md): Karte je Kind mit Satz und Vorschlag für den Alltag,
 // Reiter auf der Seite des Kindes, Hilfe & Infos zum Aufklappen.
 import test from 'node:test';
 import assert from 'node:assert/strict';
