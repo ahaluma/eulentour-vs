@@ -79,7 +79,7 @@ export default {
   'ek.weg.war': ['ऊ सीधा {a} घस्रियो, अनि {seite}तिर।'],
   'ek.geld.wieviel': ['{du}यो कति पैसा हो?'],
   'ek.geld.sind': ['यो {a} युरो हो।'],
-  'ek.geld.kostet': ['{Was} को {a} युरो पर्छ।'],
+  'ek.geld.kostet': ['{Was}को {a} युरो पर्छ।'],
   'ek.geld.welche': ['{du}कुन सिक्काले ठ्याक्कै पुग्छ?'],
   'ek.geld.genau': ['यो ठ्याक्कै {a} युरो हो।'],
   'ek.geld.bezahlen': ['अब हामी आइसक्रिमको पैसा तिर्छौँ।'],

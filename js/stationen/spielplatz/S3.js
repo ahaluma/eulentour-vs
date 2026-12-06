@@ -20,7 +20,8 @@ import { inhalt } from '../../../inhalt/index.js';
 import { dreiKarten } from '../picknick/gespraech.js';
 import saetze from './saetze.js';
 import { zahlenreihe, behauptung } from '../erstklasse.js';
-import { planeName, merkeName } from '../../froschname.js';
+import { planeName, merkeName, NAMEN as FROSCHNAMEN } from '../../froschname.js';
+import { wort } from '../../wortschatz.js';
 import { hoere } from '../picknick/teile/fragen.js';
 import { werte as trageEin, schluessel } from '../../lernstand.js';
 import { lernschritt, merkeImStand } from '../../steuerung.js';
@@ -73,7 +74,9 @@ export function stufeFuer(stand) {
 }
 
 // Jeder Satz kennt den Namen, den die Eule dem Froschbaby heute gegeben hat: {baby}.
-const sagt = (k, wer, schluessel, mit = {}, ohne) => sagtRoh(k, wer, schluessel, { baby: k.lage.t.baby, ...mit }, ohne);
+// Die Namen der Froschbabys in der Schrift der Sprache (auf Nepali in Devanagari).
+const rufnamen = (mit) => Object.fromEntries(Object.entries(mit).map(([x, v]) => [x, FROSCHNAMEN.includes(v) ? wort('frosch', v) : v]));
+const sagt = (k, wer, schluessel, mit = {}, ohne) => sagtRoh(k, wer, schluessel, rufnamen({ baby: k.lage.t.baby, ...mit }), ohne);
 
 const wertung = (k, art, n) => zaehltFuer(k, FRAGEN[art][0], n, ([, q]) => FRAGEN[art].slice(1).includes(q));
 const karten = (k, n) => dreiKarten(n, k.zufall, { min: 0, max: ENDE });
@@ -144,7 +147,7 @@ const blaetter = (a, b) => Array.from({ length: b - a + 1 }, (_, i) => ({ ort: `
 // Eine Frage, deren passende Antwort die Tests kennen (t.erwartet).
 function fragePip(k, q, erwartet) {
   k.lage.t.erwartet = erwartet;
-  return frage(k, { fragt: 'eule', ...q, mit: { baby: k.lage.t.baby, ...q.mit } });
+  return frage(k, { fragt: 'eule', ...q, mit: rufnamen({ baby: k.lage.t.baby, ...q.mit }) });
 }
 
 // ---------- Die Aufgaben. Jede bekommt p, wo Pip sitzt, und d, wie weit er danach höchstens sitzen soll.

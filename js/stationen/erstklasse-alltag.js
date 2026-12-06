@@ -5,6 +5,7 @@ import { Z, sagt, nickt, alleSchauen, schautAuf, frage, gastOder } from './teich
 import { dreiKarten } from './picknick/gespraech.js';
 import { rolle, wertung, behauptung } from './erstklasse.js';
 import { ziehe } from './erstklasse-raum.js';
+import { wort } from '../wortschatz.js';
 
 const zw = (n) => Z(n).toLowerCase();
 const weg = (k, dinge, wohin, ms = 600) => Promise.all(dinge.map((d, i) => k.b.packe(d, wohin, { ms: ms + 50 * i })));
@@ -65,7 +66,7 @@ const GELD = {
   async Vo(k, g) {
     const n = 3 + Math.floor(k.zufall() * 5), betraege = ziehe([n, n - 1, n + 1], 3, k.zufall), haufen = [], werte = [];
     // Je Häufchen höchstens vier Stück, damit drei nebeneinander passen.
-    await sagt(k, g.wer ?? 'eule', 'ek.geld.kostet', { ...g.ware, a: zw(n) });
+    await sagt(k, g.wer ?? 'eule', 'ek.geld.kostet', { Was: wort('ding', g.ware.Was), a: zw(n) });
     for (const [j, b] of betraege.entries()) { werte.push(muenzen(b, k.zufall, 4)); haufen.push(await lege(k, werte[j], g.orte[j], 44, 1.2)); }
     await alleSchauen(k, haufen[1][0]);
     const j = betraege.indexOf(n);
@@ -103,7 +104,7 @@ export async function uhr(k, u) {
     await frage(k, { fragt: 'eule', satz: 'ek.uhr.wieviel', antwort: { art: 'karten', karten: dreiKarten(h, k.zufall, { min: 2, max: 12 }), richtig: h, sagt: (x) => ['ek.uhr.ist', { A: Z(x) }] }, zaehlt: wertung(k, u.e11, 'Er', h), passt: () => nickt(k), zeige: async () => { await k.b.zeigeTipp(ding, 600); await ist(h); } });
   } else if (p === 'Vo') {
     await ist(h);
-    await sagt(k, 'eule', u.dauer, { b: STUNDEN[d] });
+    await sagt(k, 'eule', u.dauer, { b: wort('stunden', STUNDEN[d]) });
     const spaeter = async () => { await k.b.wandle(ding, 'uhr', { i: h + d }); await ist(h + d); };
     await frage(k, { fragt: 'eule', satz: 'ek.uhr.dann', antwort: { art: 'karten', karten: dreiKarten(h + d, k.zufall, { min: 2, max: 12 }), richtig: h + d }, zaehlt: wertung(k, u.e11, 'Vo', h + d), passt: spaeter, zeige: spaeter });
   } else {
@@ -180,7 +181,7 @@ export async function glas(k, z) {
 async function zieheKugel(k, z, inhalt) {
   const c = inhalt[Math.floor(k.zufall() * inhalt.length)], m = await k.b.hole('murmel', z.ort, { i: c, s: 1.6 });
   await k.b.schiebe(m, { x: z.ort.x, y: z.ort.y - 80 }, { ms: 500 });
-  await sagt(k, 'eule', 'ek.glas.kam', { a: FARBE[c][0] });
+  await sagt(k, 'eule', 'ek.glas.kam', { a: wort('glas', FARBE[c][0]) });
   return m;
 }
 
@@ -192,8 +193,8 @@ const GLAS = {
     for (const [j, inh] of inhalte.entries()) glaeser.push(await k.b.hole('glas', z.orte[j], { i: glasNr(inh), s: 1.6 }));
     await alleSchauen(k, glaeser[1]);
     const j = inhalte.findIndex((inh) => inh.every((x) => x === c));
-    const zeig = async () => { await k.b.zeigeTipp(glaeser[j], 700); await sagt(k, 'eule', 'ek.glas.nur', { a: FARBE[c][0] }); };
-    await frage(k, { fragt: 'eule', satz: 'ek.glas.sicher', mit: { a: FARBE[c][0] }, antwort: { art: 'tippen', ziele: glaeser.map((d2, i) => ziel(d2, i)), richtig: j }, zaehlt: wertung(k, z.e13, 'Er', 3), passt: zeig, zeige: zeig });
+    const zeig = async () => { await k.b.zeigeTipp(glaeser[j], 700); await sagt(k, 'eule', 'ek.glas.nur', { a: wort('glas', FARBE[c][0]) }); };
+    await frage(k, { fragt: 'eule', satz: 'ek.glas.sicher', mit: { a: wort('glas', FARBE[c][0]) }, antwort: { art: 'tippen', ziele: glaeser.map((d2, i) => ziel(d2, i)), richtig: j }, zaehlt: wertung(k, z.e13, 'Er', 3), passt: zeig, zeige: zeig });
     await weg(k, glaeser, z.ort);
   },
   // Ein Glas. Kann eine blaue herauskommen?
@@ -205,10 +206,10 @@ const GLAS = {
     const kann = inhalt.includes(frag);
     const zeig = async () => {
       const m = await zieheKugel(k, z, inhalt);
-      await sagt(k, 'eule', kann ? 'ek.glas.kann' : 'ek.glas.keine', { a: FARBE[frag][0] });
+      await sagt(k, 'eule', kann ? 'ek.glas.kann' : 'ek.glas.keine', { a: wort('glas', FARBE[frag][0]) });
       await weg(k, [m], z.ort, 300);
     };
-    await frage(k, { fragt: 'eule', satz: 'ek.glas.kannKommen', mit: { a: FARBE[frag][0] }, antwort: { art: 'daumen', richtig: kann }, zaehlt: wertung(k, z.e13, 'Vo', 3), passt: zeig, zeige: zeig });
+    await frage(k, { fragt: 'eule', satz: 'ek.glas.kannKommen', mit: { a: wort('glas', FARBE[frag][0]) }, antwort: { art: 'daumen', richtig: kann }, zaehlt: wertung(k, z.e13, 'Vo', 3), passt: zeig, zeige: zeig });
     await weg(k, [g], z.ort);
   },
   // Jemand sagt: Gleich kommt sicher eine gelbe.
@@ -216,8 +217,8 @@ const GLAS = {
     const [c, d] = ziehe([1, 2, 3, 4], 2, k.zufall), sicher = k.zufall() < 0.5, inhalt = fuelle(sicher ? [c] : [c, d], k.zufall);
     const g = await k.b.hole('glas', z.ort, { i: glasNr(inhalt), s: 1.6 });
     await alleSchauen(k, g);
-    await sagt(k, gastOder(k), 'ek.glas.bestimmt', { a: FARBE[c][0] });
-    const zeig = () => sagt(k, 'eule', sicher ? 'ek.glas.nur' : 'ek.glas.auch', { a: FARBE[c][0], b: FARBE[d][0] });
+    await sagt(k, gastOder(k), 'ek.glas.bestimmt', { a: wort('glas', FARBE[c][0]) });
+    const zeig = () => sagt(k, 'eule', sicher ? 'ek.glas.nur' : 'ek.glas.auch', { a: wort('glas', FARBE[c][0]), b: wort('glas', FARBE[d][0]) });
     await frage(k, { fragt: 'eule', satz: 'ek.stimmt', antwort: { art: 'daumen', richtig: sicher }, zaehlt: wertung(k, z.e13, 'Pr', 3), passt: zeig, zeige: zeig });
     await weg(k, [g], z.ort);
   },

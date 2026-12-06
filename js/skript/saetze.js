@@ -171,8 +171,10 @@ export function fuelle(satz, werte = {}) {
   });
   // Die Stationen geben Zahlen oft groß mit ({Z}, {A}), weil sie im Deutschen am Satzanfang stehen. Im Englischen
   // stehen sie oft mitten im Satz: „It is five o’clock.“
-  return sprache() === 'en' ? fertig.replace(ZAHL_MITTEN, (_, davor, w) => davor + w.toLowerCase()) : fertig;
+  // Eingesetzte Wörter stehen im Englischen klein („the Queen“, „strawberry“); am Satzanfang werden sie groß.
+  return sprache() === 'en' ? fertig.replace(ZAHL_MITTEN, (_, davor, w) => davor + w.toLowerCase()).replace(SATZANFANG, (_, davor, b) => davor + b.toUpperCase()) : fertig;
 }
+const SATZANFANG = /(^|[.!?…]\s+)(\p{Ll})/gu;
 const ZAHL_MITTEN = /([^.!?…:\s]\s+)(Zero|One|Two|Three|Four|Five|Six|Seven|Eight|Nine|Ten|Eleven|Twelve|Thirteen|Fourteen|Fifteen|Sixteen|Seventeen|Eighteen|Nineteen|Twenty)(?![\p{L}])/gu;
 
 // Wörter, die auch hinter dem Namen groß bleiben: im Deutschen Namen der Figuren und der Dinge, im

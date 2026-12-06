@@ -431,11 +431,12 @@ test('Anrede: Die Eule sagt „du“; den Namen nur nach einem Gast, beim ersten
   assert.equal(k.satz('x.wie'), 'Mia, wie viele Teller brauchen wir?');
 });
 
+// Auch in den Übersetzungen (saetze.en.js, saetze.ne.js) nur beim Grüßen.
 test('Anrede: Kein Satz einer Station ruft das Kind fest beim Namen, außer zum Grüßen', async () => {
   const dateien = readdirSync('js/stationen', { recursive: true }).filter((f) => /saetze[^/]*\.js$/.test(f)).map((f) => `js/stationen/${f}`);
   const fest = [];
   for (const d of [...dateien, 'js/skript/raetsel-saetze.js', 'js/skript/saetze.js']) {
-    for (const m of readFileSync(d, 'utf8').matchAll(/'([^'\n]*\{name\}[^'\n]*)'/g)) if (!/^(Hallo|Tschüss|Schön, dass du da bist)/.test(m[1])) fest.push(`${d}: ${m[1]}`);
+    for (const m of readFileSync(d, 'utf8').matchAll(/'([^'\n]*\{name\}[^'\n]*)'/g)) if (!/^(Hallo|Tschüss|Schön, dass du da bist|Hello|Bye|How nice that you are here|नमस्ते|बिदा|तिमी आयौ)/.test(m[1])) fest.push(`${d}: ${m[1]}`);
   }
   assert.deepEqual(fest, []);
 });

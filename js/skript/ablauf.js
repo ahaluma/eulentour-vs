@@ -183,7 +183,7 @@ export class Besuch {
         deutsch = undefined;
       }
     }
-    return { text, anSpieler, deutsch };
+    return deutsch === undefined ? { text, anSpieler } : { text, anSpieler, deutsch };
   }
 
   satz(schluessel, werte = {}) {

@@ -9,6 +9,7 @@
 // wird sie etwas schneller, nach jeder, die sie gewinnt, langsamer. Manchmal nennt sie ein falsches Bild. Wie schnell
 // sie zuletzt war, merkt sich das Spiel für den nächsten Besuch. Gewertet wird nichts.
 import { BILDCHEN } from '../../quer/hausdinge.js';
+import { wort } from '../../wortschatz.js';
 import { S, sagt, alleSchauen, schautAuf, mische } from './szene.js';
 
 // So viele Karten können im Stapel liegen. Immer ungerade, damit es kein Unentschieden gibt.
@@ -104,8 +105,8 @@ async function kindSucht(k, sp, runde, ms) {
     if (w === runde.gleich) return true;
     // Ein Bild, das nur auf einer Karte ist: Die Figur des Spielers sagt es, jemand sagt, wo es ist.
     runde.falsch += 1;
-    await sagt(k, S, 'k.ruf', { Was: BILDCHEN[w] });
-    await sagt(k, 'G', 'k.nur', { Was: BILDCHEN[w] });
+    await sagt(k, S, 'k.ruf', { Was: wort('ding', BILDCHEN[w]) });
+    await sagt(k, 'G', 'k.nur', { Was: wort('ding', BILDCHEN[w]) });
     rest = Math.max(rest, 2500);
   }
   await b.raeumeAntworten();
@@ -127,13 +128,13 @@ async function runde(k, sp, [a, b2]) {
   if (!kind && eule.irrt) {
     const falsch = aus(ziele.filter((z) => z.wert !== gleich), zufall);
     await b.zeigeTipp(falsch.ort, 350);
-    await sagt(k, 'eule', 'k.ruf', { Was: BILDCHEN[falsch.wert] });
-    await sagt(k, 'eule', 'k.irrt', { Was: BILDCHEN[falsch.wert] });
+    await sagt(k, 'eule', 'k.ruf', { Was: wort('ding', BILDCHEN[falsch.wert]) });
+    await sagt(k, 'eule', 'k.irrt', { Was: wort('ding', BILDCHEN[falsch.wert]) });
     kind = await kindSucht(k, sp, r, Math.max(4000, eule.ms * 0.6));
   }
   for (const o of orte) await b.zeigeTipp(o, 300);
   const wer = kind ? 'ich' : 'eule';
-  await sagt(k, kind ? S : 'eule', 'k.ruf', { Was: BILDCHEN[gleich] });
+  await sagt(k, kind ? S : 'eule', 'k.ruf', { Was: wort('ding', BILDCHEN[gleich]) });
   await sagt(k, 'eule', kind ? 'k.duSchneller' : 'k.ichSchneller');
   sp.ohneTipp = r.tipp ? 0 : sp.ohneTipp + 1;
   if (r.tipp) k.tag.ohneAntwort = 0;

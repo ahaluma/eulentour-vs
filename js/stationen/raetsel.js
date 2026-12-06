@@ -17,14 +17,14 @@ import { rechneEin, LANGSAM } from '../schaetzung.js';
 import { tier } from '../besetzung.js';
 import { figurName } from '../sprache.js';
 import { stempel } from '../quer/figuren.js';
-import { ALLGEMEIN } from '../skript/saetze.js';
+import { ALLGEMEIN, liste } from '../skript/saetze.js';
 import { grussVon } from '../skript/gruss.js';
 import { planeRaetsel, wortarten, raetselAn, merkeSelbst, knacke, naechstesWort, zuletzt, stufeHeute, merkeAufgefallen, MUSTER, VORHER_RUNDEN } from '../grussmuster.js';
 
 const S = SPIELER;
 
 // Das Grußwort ohne Punkt, zum Einsetzen in einen Satz: „Moin moin“.
-export const wort = (wer) => ALLGEMEIN[`gruss.${wer}`][0].replace(/[.!]+$/u, '');
+export const wort = (wer) => liste(ALLGEMEIN, `gruss.${wer}`)[0].replace(/[.!।]+$/u, '');
 
 // Für Stationen, die als Besuch laufen (js/skript/ablauf.js): die Regie und was das Rätsel vom Besuch braucht.
 export const regieVon = (k) => ({ b: k.b, sagt: (wer, s, mit, bild = '') => (wer === 'eule' ? k.b.sag(s, mit) : k.b.gastSagt(wer, s, bild, mit)) });

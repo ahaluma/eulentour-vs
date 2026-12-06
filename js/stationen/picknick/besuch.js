@@ -4,6 +4,7 @@
 import { SPIELER } from '../../lernstand.js';
 import { anrede } from '../../sprache.js';
 import { zahlwort } from '../../skript/saetze.js';
+import { wort } from '../../wortschatz.js';
 
 export const ESSEN = { keks: 'Kekse', traube: 'Weintrauben' };
 // Jeder Teil hat mehrere Fassungen. Dieselbe kommt nie in zwei Besuchen hintereinander.
@@ -66,7 +67,7 @@ export const andere = (lage, wer) => [SPIELER, 'eule', lage.pk.gast].filter((x) 
 // Die Werte für die Platzhalter in den Sätzen.
 // {einen} und {einer} richten sich nach dem Essen: einen Keks, eine Weintraube.
 export const werte = (lage, mehr = {}) => ({
-  Essen: ESSEN[lage.pk.essen], einen: lage.pk.essen === 'keks' ? 'einen' : 'eine', einer: lage.pk.essen === 'keks' ? 'einer' : 'eine',
+  Essen: wort('essen', ESSEN[lage.pk.essen]), einen: wort('ein', lage.pk.essen === 'keks' ? 'einen' : 'eine'), einer: wort('ein', lage.pk.essen === 'keks' ? 'einer' : 'eine'),
   ...(lage.pk.gast ? { ruf: anrede(lage.pk.gast) } : {}), ...mehr,
 });
 
