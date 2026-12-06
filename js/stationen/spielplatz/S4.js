@@ -1,23 +1,22 @@
 // S4 „Wippe und Sandkasten“ nach dem freigegebenen Verlauf (docs/stationen.md): ankommen, wippen, an
-// der Messlatte messen, im Sand Kuchen backen, Kuchen verteilen, Sand abklopfen und weitergehen.
+// der Messlatte messen, im Sand Kuchen backen, Kuchen verteilen, Sand abklopfen und weitergehen. Jede
+// Handlung führt zu einer Frage oder zeigt ihre Antwort; in den Sand geht es nur, wenn dort eine Frage wartet.
 //
-// Anlass: Die Wippe ist frei. Anfangszustand: Die Wippe steht waagrecht, im Sandkasten liegen Form, zwei Eimer
-// und Schaufel, die Gruppe wartet links außerhalb des Bildes. Endzustand: Die Wippe steht waagrecht, Eimer,
-// Schaufel und Form liegen an ihrem Platz, die Sandkuchen bleiben stehen, alle sind aus dem Bild gegangen.
+// Anlass: Die Wippe ist frei. Anfangszustand: Die Wippe steht waagrecht, im Sandkasten liegen Form und zwei
+// Eimer, die Gruppe wartet links außerhalb des Bildes. Endzustand: Die Wippe steht waagrecht, Eimer und Form
+// liegen leer an ihrem Platz, die Sandkuchen bleiben stehen, alle sind aus dem Bild gegangen.
 import { spielplatzstelle, WIPPE } from '../../quer/kulissen/spielplatz.js';
 import { inhalt } from '../../../inhalt/index.js';
 import { schwerer, tier, TIERE } from '../../besetzung.js';
 import { dreiKarten } from '../picknick/gespraech.js';
-import { hoere } from '../picknick/teile/fragen.js';
 import saetze from './saetze.js';
 import { koerper, kaefer } from '../erstklasse-raum.js';
-import { S, Z, z, sagt, nickt, alleSchauen, schautAuf, zaehle, zaehltFuer, frage, fragtSpieler, teil, neueLage, sagWeiter, geheWeg, gleichzeitig, alleGehen } from './szene.js';
+import { S, Z, z, sagt, nickt, alleSchauen, schautAuf, zaehle, zaehltFuer, frage, fragtSpieler, teil, neueLage, sagWeiter, geheWeg, alleGehen } from './szene.js';
 
 export const VORHABEN = inhalt.vorhaben.S4;
 export const SKRIPT = { id: 'S4', ersetzt: [], lagen: {}, saetze: {} };
 export const FASSUNGEN = { ankommen: 'AB', weiter: 'AB' };
-export const BAUTEN = ['sandburg', 'sandberg', 'sandkuchen'];
-// So oft schüttet jeder Eimer, bis die Form voll ist: der kleine viermal, der große zweimal.
+// So oft schüttet jeder Eimer, bis die Form mit vier Teilen voll ist: der kleine viermal, der große zweimal.
 export const SCHUETTEN = [4, 2];
 // Reicht der Kopf bis an den Strich der Messlatte?
 export const grossGenug = (wer) => TIERE[tier(wer)].hoehe >= WIPPE.strich;
@@ -69,7 +68,7 @@ async function wippen(k, lage) {
   t.sitzt.push(['eule', 1 - t.schwer]);
   await b.fliegeZu('eule', `wd:${1 - t.schwer}:oben`);
   // Jetzt wippt es.
-  for (let i = 0; i < 4; i += 1) {
+  for (let i = 0; i < 2; i += 1) {
     await kippe(k, i % 2 ? t.schwer : 1 - t.schwer, 500);
     if (i === 0) await sagt(k, G, 'w.jetzt');
   }
@@ -94,75 +93,122 @@ async function messen(k, lage) {
 }
 
 // ---------- Teil 3: Im Sand
+//
+// Eimer und Form sind durchsichtig: Man sieht, wie hoch der Sand steht. Die Form hat einen Strich für jedes
+// Teil. Der kleine Eimer füllt ein Teil, der große zwei. Drei Fragen, je Besuch höchstens eine:
+//   'eimer'      Mit welchem Eimer geht es schneller? Der Gast nimmt den Eimer, den das Kind zeigt.
+//   'wieOft'     Der kleine Eimer schüttet einmal, ein Teil der Form ist voll. Wie oft muss er noch schütten?
+//   'umfuellen'  Der Gast schüttet den kleinen Eimer einmal in den großen. Wie oft passt der kleine in den
+//                großen? Der große fasst zwei, drei oder vier kleine; so viele Teile hat dann die Form.
+// Ohne Frage füllt der Gast die Form still mit dem großen Eimer, nur wenn danach Kuchen verteilt werden.
 
-// Der Gast schüttet mit einem Eimer, bis die Form voll ist. Die Eule zählt mit.
-async function fuelle(k, t, e) {
-  const { b } = k, n = SCHUETTEN[e];
-  for (let i = 1; i <= n; i += 1) {
-    await b.schiebe(t.eimer[e], 'haufen', { ms: 350, bogen: 20 });
-    await b.schiebe(t.eimer[e], 'ueber:form', { ms: 450, bogen: 40 });
-    await b.wandle(t.form, 'form', { i: (4 / n) * i });
-    await sagt(k, 'eule', 'zahl', { Z: Z(i) });
+// Wie viele kleine Eimer in einen Eimer passen: der kleine einen, der große zwei.
+const KLEIN = 1, GROSS = 2;
+export const SANDFRAGEN = ['eimer', 'wieOft', 'umfuellen'];
+const eimerBild = (inhalt, drin = 0) => inhalt * 10 + drin;
+const formBild = (t, drin) => t.teile * 10 + drin;
+
+// Der Gast schöpft mit Eimer e Sand aus dem Haufen: Der Eimer ist voll.
+async function schoepfe(k, t, e) {
+  await k.b.schiebe(t.eimer[e], 'haufen', { ms: 350, bogen: 20 });
+  await k.b.wandle(t.eimer[e], 'eimer', { i: eimerBild(t.inhalt[e], t.inhalt[e]) });
+}
+
+// Eimer e schüttet einmal in die Form. Die Form wird um so viele Teile voller, wie der Eimer fasst.
+async function schuette(k, t, e) {
+  await schoepfe(k, t, e);
+  await k.b.schiebe(t.eimer[e], 'ueber:form', { ms: 450, bogen: 40 });
+  await k.b.wandle(t.eimer[e], 'eimer', { i: eimerBild(t.inhalt[e]) });
+  t.drin = Math.min(t.teile, t.drin + t.inhalt[e]);
+  await k.b.wandle(t.form, 'form', { i: formBild(t, t.drin) });
+}
+const zurueck = (k, t, e) => k.b.schiebe(t.eimer[e], `eimer:${e}`, { ms: 450, bogen: 30 });
+
+// Eimer e schüttet, bis die Form voll ist. zaehlt: Die Eule zählt jedes Schütten mit.
+async function fuelle(k, t, e, zaehlt = true) {
+  let n = 0;
+  while (t.drin < t.teile) {
+    await schuette(k, t, e);
+    n += 1;
+    if (zaehlt) await sagt(k, 'eule', 'zahl', { Z: Z(n) });
   }
-  await b.schiebe(t.eimer[e], `eimer:${e}`, { ms: 450, bogen: 30 });
+  await zurueck(k, t, e);
+  return n;
+}
+
+async function eimerFrage(k, t) {
+  const { wahl } = await frage(k, { fragt: 'eule', satz: 'w.eimer', antwort: { art: 'tippen', ziele: t.eimer, richtig: t.eimer[1] }, zaehlt: zaehltFuer(k, 'S4.eimer', 2) });
+  const n = await fuelle(k, t, wahl === t.eimer[0] ? 0 : 1);
   await sagt(k, 'eule', 'w.mal', { Z: Z(n) });
 }
-const leere = (k, t) => k.b.wandle(t.form, 'form', { i: 0 });
+
+// Der kleine Eimer schüttet einmal: Ein Teil ist voll, drei sind noch leer.
+async function wieOft(k, t) {
+  await schuette(k, t, 0);
+  await sagt(k, 'eule', 'w.einTeil');
+  const noch = t.teile - t.drin;
+  await frage(k, { fragt: 'eule', satz: 'w.wieOft', antwort: { art: 'karten', karten: dreiKarten(noch, k.zufall, { min: 1, max: 6 }), richtig: noch }, zaehlt: zaehltFuer(k, 'S4.eimer', noch) });
+  const n = await fuelle(k, t, 0);
+  await sagt(k, 'eule', 'w.noch', { zahl: z(n) });
+}
+
+// Der kleine Eimer schüttet in den großen, bis der voll ist. Dann füllt der große die Form auf einmal.
+async function umfuellen(k, t) {
+  const { b } = k, gross = t.inhalt[1];
+  let drin = 0;
+  const einmal = async () => {
+    await schoepfe(k, t, 0);
+    await b.schiebe(t.eimer[0], 'ueber:eimer:1', { ms: 450, bogen: 40 });
+    await b.wandle(t.eimer[0], 'eimer', { i: eimerBild(KLEIN) });
+    drin += 1;
+    await b.wandle(t.eimer[1], 'eimer', { i: eimerBild(gross, drin) });
+  };
+  await einmal();
+  await sagt(k, 'eule', 'w.einKleiner');
+  await frage(k, { fragt: 'eule', satz: 'w.passt', antwort: { art: 'karten', karten: dreiKarten(gross, k.zufall, { min: 1, max: 6 }), richtig: gross }, zaehlt: zaehltFuer(k, 'S4.eimer', gross) });
+  await sagt(k, 'eule', 'zahl', { Z: Z(1) });
+  while (drin < gross) { await einmal(); await sagt(k, 'eule', 'zahl', { Z: Z(drin) }); }
+  await zurueck(k, t, 0);
+  await sagt(k, 'eule', 'w.grossVoll', { Z: Z(gross) });
+  await schuette(k, t, 1);
+  await zurueck(k, t, 1);
+  await sagt(k, 'eule', 'w.formVoll');
+}
 
 async function sand(k, lage) {
   const { b } = k, t = lage.t, G = t.gast;
+  if (!t.imSand) return;
   await alleGehen(k, (w) => (w === 'eule' ? 'an:sand' : w === S ? 'sand:1' : 'sand:0'));
+  await b.ansicht('sand');
   await sagt(k, G, 'w.backen');
-  await sagt(k, 'eule', 'w.voll');
-  if (t.sandFrage === 'eimer') {
-    // Mit welchem Eimer geht es schneller? Dann füllt der Gast die Form mit diesem Eimer.
-    const { wahl } = await frage(k, { fragt: 'eule', satz: 'w.eimer', antwort: { art: 'tippen', ziele: t.eimer, richtig: t.eimer[1] }, zaehlt: zaehltFuer(k, 'S4.eimer', 2) });
-    await fuelle(k, t, wahl === t.eimer[0] ? 0 : 1);
-  } else if (t.sandFrage === 'wieOft') {
-    // Der große Eimer schüttet zweimal. Wie oft muss der kleine?
-    await fuelle(k, t, 1);
-    await leere(k, t);
-    await frage(k, { fragt: 'eule', satz: 'w.wieOft', antwort: { art: 'karten', karten: dreiKarten(SCHUETTEN[0], k.zufall, { min: 1, max: 6 }), richtig: SCHUETTEN[0] }, zaehlt: zaehltFuer(k, 'S4.eimer', SCHUETTEN[0]) });
-    await sagt(k, G, 'w.jetztKlein');
-    await fuelle(k, t, 0);
-  } else await fuelle(k, t, 1);
-  // Der Gast stürzt die Form um und hebt sie ab, wieder und wieder: Die Kuchen stehen auf dem Rand.
-  for (let i = 0; i < t.n; i += 1) {
-    if (i) { await b.schiebe(t.form, 'haufen', { ms: 300, bogen: 20 }); await b.wandle(t.form, 'form', { i: 4 }); }
-    await b.schiebe(t.form, `rand:${i}`, { ms: 400, bogen: 40 });
-    t.kuchen.push(await b.hole('sandkuchen', `rand:${i}`));
-    await leere(k, t);
+  if (t.sandFrage === 'ohne') await fuelle(k, t, 1, false);
+  else {
+    await sagt(k, 'eule', 'w.voll');
+    await { eimer: eimerFrage, wieOft, umfuellen }[t.sandFrage](k, t);
   }
+  // Der Gast stürzt die Form um und hebt sie ab. Für jeden weiteren Kuchen drückt er sie in den Haufen.
+  for (let i = 0; i < t.n; i += 1) {
+    if (i) { await b.schiebe(t.form, 'haufen', { ms: 250, bogen: 20 }); await b.wandle(t.form, 'form', { i: formBild(t, t.teile) }); }
+    await b.schiebe(t.form, `rand:${i}`, { ms: 300, bogen: 40 });
+    t.kuchen.push(await b.hole('sandkuchen', `rand:${i}`));
+    await b.wandle(t.form, 'form', { i: formBild(t, 0) });
+  }
+  t.drin = 0;
   await b.schiebe(t.form, 'form', { ms: 400, bogen: 30 });
-  // Was möchtest du im Sand bauen? Frei, ohne Richtig und Falsch.
-  const bilder = [];
-  for (const [i, art] of BAUTEN.entries()) bilder.push(await b.hole(art, `wahl:${i}`, { s: 0.7 }));
-  await b.schaue('eule', S);
-  await sagt(k, 'eule', 'w.bauen');
-  const wahl = await hoere(k, { art: 'tippen', ziele: bilder });
-  await b.raeumeAntworten();
-  if (bilder.includes(wahl)) k.tag.ohneAntwort = 0;
-  const bau = BAUTEN[Math.max(0, bilder.indexOf(wahl))];
-  await gleichzeitig(k, bilder, (d) => b.packe(d, 'haufen', { ms: 200 }), 60);
-  await b.schiebe(t.schaufel, 'bau', { ms: 500, bogen: 30 });
-  t.bau = await b.hole(bau, 'bau');
-  await b.schiebe(t.schaufel, 'schaufel', { ms: 500, bogen: 30 });
-  await sagt(k, 'eule', 'w.schoen');
-  await schautAuf(k);
 }
 
 // ---------- Teil 4: Kuchen verteilen
 
 async function verteilen(k, lage) {
-  const { b } = k, t = lage.t, G = t.gast, eigen = fragtSpieler(k, 'S4.kuchen'), halb = t.n / 2;
-  // Der Gast schiebt die Kuchen zu beiden, manchmal ungleich.
-  const schief = eigen && k.zufall() < 0.5, beiG = schief ? halb + 1 : halb, haufen = [t.kuchen.slice(0, beiG), t.kuchen.slice(beiG)];
+  const { b } = k, t = lage.t, G = t.gast, halb = t.n / 2;
+  if (!t.imSand) return;
+  t.kuchenFrage = fragtSpieler(k, 'S4.kuchen');
+  // Wird das Kind nicht gefragt, verteilt der Gast gleich gerecht. Sonst manchmal ungleich.
+  const schief = t.kuchenFrage && k.zufall() < 0.5, beiG = schief ? halb + 1 : halb, haufen = [t.kuchen.slice(0, beiG), t.kuchen.slice(beiG)];
   const lege = async () => { for (const [seite, liste] of haufen.entries()) for (const [j, d] of liste.entries()) await b.schiebe(d, `teil:${seite}:${j}`, { ms: 300 }); };
   await lege();
-  if (!eigen) {
-    await sagt(k, G, 'w.fuerDich');
-    await sagt(k, S, 'w.nichtEssen');
-  } else {
+  if (!t.kuchenFrage) await sagt(k, G, 'w.fuerDich');
+  else {
     await sagt(k, G, 'w.jederGleich');
     // Die Eule zählt bei jedem nach. Stimmt es nicht, schiebt der Gast einen Kuchen hinüber.
     const nach = async () => {
@@ -176,6 +222,7 @@ async function verteilen(k, lage) {
     await frage(k, { fragt: 'eule', satz: 'stimmt', antwort: { art: 'daumen', richtig: !schief }, zaehlt: zaehltFuer(k, 'S4.kuchen', halb), passt: nach });
   }
   t.verteilt = haufen.map((h) => h.length);
+  await b.ansicht('weit');
   await schautAuf(k);
 }
 
@@ -208,9 +255,18 @@ export default {
     Object.assign(t, {
       // Der Gast sitzt links (0), der Spieler rechts (1). schwer: die Seite, die unten bleibt.
       schwer: schwerer(S, t.gast) ? 1 : 0, wippenFrage: lage.wippenFrage ?? t.kind.get('S4.wippe')?.perspektive ?? 'Er',
-      sandFrage: lage.sandFrage ?? (t.kind.has('S4.eimer') ? (zufall() < 0.5 ? 'eimer' : 'wieOft') : 'ohne'),
-      n: zufall() < 0.5 ? 4 : 6, sitzt: [], unten: null, wippe: null, form: null, eimer: [], schaufel: null, kuchen: [], bau: null, verteilt: null,
+      sandFrage: lage.sandFrage ?? (t.kind.has('S4.eimer') ? SANDFRAGEN[Math.floor(zufall() * SANDFRAGEN.length)] : 'ohne'),
+      sitzt: [], unten: null, wippe: null, form: null, eimer: [], kuchen: [], verteilt: null, drin: 0,
     });
+    // In den Sand geht es nur, wenn dort eine Frage wartet: zu den Eimern oder zum Verteilen der Kuchen.
+    t.imSand = t.sandFrage !== 'ohne' || t.kind.has('S4.kuchen');
+    t.n = t.imSand ? (zufall() < 0.5 ? 4 : 6) : 0;
+    // Beim Umfüllen fasst der große Eimer zwei, drei oder vier kleine; die Form hat dann ebenso viele Teile.
+    const gross = t.sandFrage === 'umfuellen' ? (lage.gross ?? 2 + Math.floor(zufall() * 3)) : GROSS;
+    t.inhalt = [KLEIN, gross];
+    t.teile = t.sandFrage === 'umfuellen' ? gross : SCHUETTEN[0];
+    // Ohne Kuchen sagt niemand: „Die Kuchen bleiben hier stehen.“
+    if (!t.imSand) t.fassung.weiter = 'A';
   },
 
   async aufbau(b, lage) {
@@ -220,9 +276,8 @@ export default {
     await b.setzeFigur(S, 'spieler', { draussen: 'links' });
     await b.setzeFigur(t.gast, 0, { draussen: 'links' });
     t.wippe = await b.hole('wippe', 'wippe');
-    t.form = await b.hole('form', 'form');
-    for (const i of [0, 1]) t.eimer.push(await b.hole('eimer', `eimer:${i}`, { i }));
-    t.schaufel = await b.hole('schaufel', 'schaufel');
+    t.form = await b.hole('form', 'form', { i: t.teile * 10 });
+    for (const i of [0, 1]) t.eimer.push(await b.hole('eimer', `eimer:${i}`, { i: t.inhalt[i] * 10 }));
   },
 
   teile: [teil('ankommen', ankommen), teil('wippen', wippen), teil('messen', messen), teil('sand', sand), teil('verteilen', verteilen), teil('turm', (k) => koerper(k, TURM)), teil('kaefer', (k) => kaefer(k, KAEFER)), teil('weiter', weiter)],

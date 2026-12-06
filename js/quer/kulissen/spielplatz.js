@@ -7,10 +7,21 @@
 //   'eis'      der Eiswagen, die Bank und der Mülleimer  'wippe'    Wippe, Messlatte und Sandkasten
 import { MASSSTAB } from '../figuren.js';
 import { SPIELER } from '../../besetzung.js';
-import { Q, BREITE, ausschnitte, kopfHoehe } from './kreuzung.js';
+import { Q, BREITE, ausschnitte as alleAusschnitte, kopfHoehe } from './kreuzung.js';
 import { himmel, blumen } from './teich.js';
 
-export { ausschnitte };
+// Im Sand kommt die Ansicht nah heran: Eimer und Form werden groß genug, dass man sieht, wie voll sie sind.
+// Gast, Spieler und die Eule auf ihrem Pfosten bleiben im Bild. x und mitte: die Mitte in Feldern, f: wie
+// stark vergrößert wird.
+export const NAH = { sand: { x: 15.6, mitte: 5.4, f: 1.7 } };
+export function ausschnitte(breite, hoehe) {
+  const a = alleAusschnitte(breite, hoehe), [x0, y0, b, h] = a.nah, zwischen = (v, min, max) => Math.max(min, Math.min(max, v));
+  for (const [name, n] of Object.entries(NAH)) {
+    const nb = b / n.f, nh = h / n.f;
+    a[name] = [zwischen(n.x * Q - nb / 2, x0, x0 + b - nb), zwischen(n.mitte * Q - nh / 2, y0, y0 + h - nh), nb, nh];
+  }
+  return a;
+}
 const OBEN = 3.55, HOR = 1.5, ZAUN = 2.55;
 // Der Maßstab dieser Kulisse; wie groß ein Tier darin steht, sagt sein Profil (MASSSTAB).
 const MASS = (wer) => 0.7 * (MASSSTAB[wer] ?? 1);
@@ -75,7 +86,8 @@ export function ort(o, b) {
   if (a === 'vorbei') return feld(9.0, 7.3, 0.5, 0.3);
   if (a === 'heim') return { x: L.aus, y: 7.3 * Q, rx: 40, ry: 20 };
   if (a === 'bahn') return feld(14.9, 5.85, 2.3, 1.3);
-  if (a === 'an') return x === 'pfahl' ? { x: T.sitz.x * Q, y: T.sitz.y * Q, rx: 20, ry: 10 } : { x: R.sitz.x * Q, y: R.sitz.y * Q, rx: 20, ry: 10 };
+  // 'an:latte' und 'an:sand' gehören zur Wippe und stehen weiter unten.
+  if (a === 'an' && x !== 'latte' && x !== 'sand') return x === 'pfahl' ? { x: T.sitz.x * Q, y: T.sitz.y * Q, rx: 20, ry: 10 } : { x: R.sitz.x * Q, y: R.sitz.y * Q, rx: 20, ry: 10 };
   if (L.form === 'frosch') { const p = teichOrt(a, x, i); if (p) return p; }
   if (L.form === 'eis') { const p = eisOrt(a, x, y, L); if (p) return p; }
   if (L.form === 'wippe') { const p = wippeOrt(a, x, y); if (p) return p; }
@@ -122,8 +134,8 @@ function eisOrt(a, x, y, L) {
 //   'wippe'  der Bock   'ws:0:mitte'  der linke Sitz, waagrecht ('unten', 'oben'; 'ws:1:…' der rechte)
 //   'wd:0:unten'  wo die Eule sitzt, wenn sie sich links dazusetzt   'wt:0'  der Sitz zum Antippen
 //   'latte'  an der Messlatte   'strich'  der rote Strich   'an:latte'  die Eule oben darauf
-//   'sand:0'  hinter dem Sandkasten   'form', 'ueber:form', 'haufen', 'bau', 'wahl:1', 'eimer:0', 'schaufel'
-//   'rand:2'  ein Kuchen auf dem Rand   'teil:0:1'  ein Kuchen vor dem Gast (teil:1 vor dem Spieler)   'an:sand'
+//   'sand:0'  hinter dem Sandkasten   'form', 'ueber:form', 'haufen', 'eimer:0', 'ueber:eimer:1', 'schaufel'
+//   'rand:2'  ein Kuchen hinten in der Reihe   'teil:0:1'  ein Kuchen vor dem Gast (teil:1 vor dem Spieler)   'an:sand'
 function wippeOrt(a, x, y) {
   const W = WIPPE, i = Number(x), seite = i === 0 ? -1 : 1, hub = { unten: W.kipp, oben: -W.kipp, mitte: 0 };
   if (a === 'wippe') return feld(W.x, W.y, 2.7, 0.6);
@@ -133,17 +145,16 @@ function wippeOrt(a, x, y) {
   if (a === 'latte') return feld(W.latte + 0.95, W.boden, 0.5, 0.3);
   if (a === 'strich') return { x: W.latte * Q, y: W.boden * Q - 0.7 * W.strich, rx: 30, ry: 12 };
   if (a === 'an' && x === 'latte') return { x: W.latte * Q, y: 3.75 * Q, rx: 20, ry: 10 };
-  if (a === 'an' && x === 'sand') return { x: 19.45 * Q, y: 4.95 * Q, rx: 20, ry: 10 };
+  if (a === 'an' && x === 'sand') return { x: 12.1 * Q, y: 4.95 * Q, rx: 20, ry: 10 };
   if (a === 'sand') return feld(i === 0 ? 14.0 : 16.3, 5.75, 0.5, 0.3);
   if (a === 'form') return feld(14.0, 6.95, 0.55, 0.35);
-  if (a === 'ueber') return feld(14.0, 6.45, 0.4, 0.3);
+  if (a === 'ueber') return x === 'eimer' ? feld(18.75, 5.85, 0.4, 0.3) : feld(14.0, 6.35, 0.4, 0.3);
   if (a === 'haufen') return feld(15.3, 7.05, 0.5, 0.3);
-  if (a === 'bau') return feld(16.4, 6.8, 0.6, 0.5);
-  if (a === 'wahl') return feld(15.2 + i * 1.1, 6.6, 0.5, 0.5);
-  if (a === 'eimer') return i === 0 ? feld(17.9, 6.6, 0.4, 0.4) : feld(18.8, 6.65, 0.5, 0.5);
+  if (a === 'eimer') return i === 0 ? feld(17.65, 6.75, 0.4, 0.4) : feld(18.75, 6.75, 0.6, 0.6);
   if (a === 'schaufel') return feld(17.6, 7.15, 0.3, 0.4);
-  if (a === 'rand') return feld(13.35 + i * 0.85, 7.35, 0.42, 0.3);
-  if (a === 'teil') return feld((i === 0 ? 13.15 : 15.55) + Number(y) * 0.6, 6.35, 0.3, 0.3);
+  // Die Kuchen stehen hinten im Sandkasten in einer Reihe, vorn bleiben Form, Haufen und Eimer frei.
+  if (a === 'rand') return feld(13.4 + i * 0.8, 6.3, 0.38, 0.28);
+  if (a === 'teil') return feld((i === 0 ? 13.2 : 15.8) + Number(y) * 0.6, 6.3, 0.3, 0.28);
   return null;
 }
 
@@ -207,7 +218,7 @@ function wippenplatz() {
   <path d="M${lx - 22} ${strich} h44" stroke="#e23b36" stroke-width="8" stroke-linecap="round"/><path d="M${lx - 18} ${3.75 * Q} h36" stroke="#8a6248" stroke-width="8" stroke-linecap="round"/>
   <rect x="${S.x0 * Q}" y="${S.y0 * Q}" width="${(S.x1 - S.x0) * Q}" height="${(S.y1 - S.y0) * Q}" rx="14" fill="#f0dca8" stroke="#a9743c" stroke-width="10"/>
   <path d="M${15.3 * Q - 40} ${7.2 * Q} q40 -46 80 0Z" fill="#e3c88f" stroke="#b9975a" stroke-width="2"/>
-  <path d="M${19.45 * Q} ${S.y1 * Q} V${4.95 * Q}" stroke="#a9743c" stroke-width="12" stroke-linecap="round"/><path d="M${19.45 * Q - 18} ${4.95 * Q} h36" stroke="#a9743c" stroke-width="8" stroke-linecap="round"/>`;
+  <path d="M${12.1 * Q} ${S.y1 * Q} V${4.95 * Q}" stroke="#a9743c" stroke-width="12" stroke-linecap="round"/><path d="M${12.1 * Q - 18} ${4.95 * Q} h36" stroke="#a9743c" stroke-width="8" stroke-linecap="round"/>`;
 }
 
 // Der Hintergrund als SVG-Text: { welt, sitze, vorn }.

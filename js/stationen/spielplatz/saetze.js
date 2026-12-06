@@ -182,12 +182,13 @@ export default uebersetze(gruppiere({
   // ---------- Teil 3: Im Sand
   'w.backen': ['Wir backen einen Sandkuchen.'], 'w.voll': ['Die Form muss voll werden.'],
   'w.eimer': ['{du}Mit welchem Eimer geht es schneller?'], 'w.mal': ['{Z} Eimer. Die Form ist voll.'],
-  'w.wieOft': ['{du}Wie oft muss der kleine Eimer schütten?'], 'w.jetztKlein': ['Jetzt nehme ich den kleinen Eimer.'],
-  'w.bauen': ['{du}Was möchtest du im Sand bauen?'], 'w.schoen': ['Das ist schön geworden.'],
+  'w.einTeil': ['Ein Eimer. Ein Teil ist voll.'], 'w.wieOft': ['{du}Wie oft muss der kleine Eimer noch schütten?'], 'w.noch': ['Noch {zahl} Eimer. Die Form ist voll.'],
+  'w.einKleiner': ['Ein kleiner Eimer ist im großen.'], 'w.passt': ['{du}Wie oft passt der kleine Eimer in den großen?'],
+  'w.grossVoll': ['{Z} kleine Eimer. Der große ist voll.'], 'w.formVoll': ['Ein großer Eimer. Die Form ist voll.'],
 
   // ---------- Teil 4: Kuchen verteilen
   'w.jederGleich': ['Jetzt hat jeder gleich viele.'], 'w.duHast': ['Du hast {zahl}.'], 'w.ichHabe': ['Und du hast {zahl}.'], 'w.schiebe': ['Ich schiebe einen hinüber.'],
-  'w.fuerDich': ['Einer für dich. Einer für mich.'], 'w.nichtEssen': ['Die essen wir aber nur zum Spaß.'],
+  'w.fuerDich': ['Einer für dich. Einer für mich.'],
 
   // ---------- Teil 5: Weitergehen
   'w.weiter.A1': ['Ich habe Sand in den Schuhen.'], 'w.weiter.A2': ['{Klopf dich|Klopft euch} ab. Dann gehen wir weiter.'], 'w.weiter.A2Z': ['{Klopf dich|Klopft euch} ab. Dann gehen wir zurück.'],

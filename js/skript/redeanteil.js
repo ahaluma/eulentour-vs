@@ -33,7 +33,7 @@ export const GAST_KANN = {
     'f.vorne', 'f.ankommen.A2', 'f.fliege', 'f.wohin', 'f.hintenFliege',
     'f.weiter.A2', 'f.weiter.A2Z', 'f.weiter.B2', 'f.weiter.B2Z', 'r.eng', 'r.ankommen.A3', 'r.ankommen.B2',
     'r.duDran', 'r.vorneIst', 'r.weiter.A2', 'r.weiter.A2Z', 'r.weiter.B2', 'r.weiter.B2Z', 'w.voll',
-    'w.unten', 'w.schoen', 'w.weiter.A2', 'w.weiter.A2Z', 'w.weiter.B2', 'w.weiter.B2Z',
+    'w.unten', 'w.weiter.A2', 'w.weiter.A2Z', 'w.weiter.B2', 'w.weiter.B2Z',
     'w.reichtNicht'],
   zuhause: ['z.haende', 'z.rausJa', 'z.bleiben', 'a.geordnet', 'a.jedes', 'a.an.A3', 'a.an.B2', 'a.ballIst',
     'a.ab.A1', 'a.ab.B2', 'a.teddyIst', 'a.damit', 'a.rest', 'a.form.1', 'a.form.2', 'b.rezept',

@@ -4,6 +4,14 @@ Was sich für Kinder, Eltern und Mitarbeitende geändert hat, neueste zuerst. Da
 
 ## Unveröffentlicht
 
+### Sandkasten: deutlicher und ohne Leerlauf
+
+- Im Sandkasten fährt die Ansicht nah heran. Eimer und Kuchenform sind durchsichtig: Man sieht, wie hoch der Sand steht. Die Form hat einen Strich für jedes Teil.
+- „Wie oft muss der kleine Eimer schütten?“ war nicht eindeutig, weil man nie sah, wie viel in den kleinen Eimer passt. Jetzt schüttet er zuerst einmal, ein Teil der Form ist voll, und die Eule fragt: „Wie oft muss der kleine Eimer noch schütten?“
+- Neue Frage: Der Gast schüttet den kleinen Eimer in den großen. „Wie oft passt der kleine Eimer in den großen?“ Der große fasst zwei, drei oder vier kleine.
+- Weggefallen: „Was möchtest du im Sand bauen?“ (ohne Folge), der Satz „Die essen wir aber nur zum Spaß“, die Schaufel, und der Gang in den Sand, wenn dort keine Frage wartet. Die Wippe wippt kürzer.
+- Die Eule sitzt beim Messen oben auf der Messlatte und im Sand auf ihrem Pfosten; vorher flog sie zur Rutsche.
+
 ### Deutlicher, wo das Kind tippen soll
 
 - Ringe in der Szene sind jetzt goldgelb mit dunklem Saum und auf dem Handy mehrere Pixel breit statt hauchdünn und cremeweiß; man sieht sie auf Holz, weißen Schildern und Wasser.

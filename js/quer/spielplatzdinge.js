@@ -27,8 +27,16 @@ const wagen = (offen) => {
     <g transform="translate(98 -62)">${waffel}${kugel(0, -16, 11)}</g>`;
 };
 
-const eimer = (b, h, f) => `<ellipse cx="0" cy="${h / 2}" rx="${b * 0.42}" ry="5" fill="#0002"/><path d="M${-b / 2} ${-h / 2} H${b / 2} L${b * 0.36} ${h / 2} H${-b * 0.36}Z" fill="${f}" stroke="#2b1a10" stroke-opacity=".4" stroke-width="3" stroke-linejoin="round"/><path d="M${-b / 2} ${-h / 2} Q0 ${-h * 1.1} ${b / 2} ${-h / 2}" fill="none" stroke="#5f6770" stroke-width="3"/>`;
-const sand = '#e3c88f', sandRand = '#b9975a';
+// Ein Eimer zum Durchschauen: Man sieht, wie hoch der Sand darin steht. b, h: Breite und Höhe, f: die Farbe,
+// voll: wie viel davon voll ist (0 bis 1).
+const eimer = (b, h, f, voll = 0) => {
+  const unten = h / 2, oben = -h / 2, rand = (y) => b * (0.36 + 0.14 * (unten - y) / h), y = unten - h * voll;
+  const sand = voll > 0 ? `<path d="M${-rand(y)} ${y} H${rand(y)} L${b * 0.36} ${unten} H${-b * 0.36}Z" fill="${INHALT}"/><path d="M${-rand(y)} ${y} H${rand(y)}" stroke="${SAND_RAND}" stroke-width="3"/>` : '';
+  return `<ellipse cx="0" cy="${unten}" rx="${b * 0.42}" ry="5" fill="#0002"/>${sand}<path d="M${-b / 2} ${oben} H${b / 2} L${b * 0.36} ${unten} H${-b * 0.36}Z" fill="${f}" fill-opacity=".18" stroke="${f}" stroke-width="4" stroke-linejoin="round"/><path d="M${-b / 2} ${oben} Q0 ${-h * 1.1} ${b / 2} ${oben}" fill="none" stroke="#5f6770" stroke-width="3"/>`;
+};
+// INHALT: Sand in Eimer und Form, dunkler als der Boden des Sandkastens, damit man den Füllstand sieht.
+const SAND = '#e3c88f', SAND_RAND = '#b9975a', INHALT = '#c9a05a';
+const sand = SAND, sandRand = SAND_RAND;
 
 // Ein kleiner Frosch von vorn, k: so groß. zunge: Er schnappt nach einer Fliege.
 const frosch = (k, zunge) => `<g transform="scale(${k})"><ellipse cx="0" cy="-1" rx="17" ry="4" fill="#0002"/>
@@ -53,14 +61,24 @@ export const BILD = {
   wippe: (i = 0) => `<path d="M-26 0 L0 -42 L26 0Z" fill="#8e9ba8" stroke="#5f6770" stroke-width="4" stroke-linejoin="round"/>
     <g transform="translate(0 -42) rotate(${[0, -9, 9][i % 3]})"><rect x="-160" y="-8" width="320" height="14" rx="6" fill="#f2c230" stroke="#c79a1e" stroke-width="3"/>
     <g fill="#c94a48"><rect x="-162" y="-14" width="44" height="8" rx="4"/><rect x="118" y="-14" width="44" height="8" rx="4"/></g><path d="M-112 -8 v-22 h-14 M112 -8 v-22 h14" fill="none" stroke="#5f6770" stroke-width="5" stroke-linecap="round"/></g>`,
-  // Kleiner und großer Eimer. In den großen passt doppelt so viel.
-  eimer: (i = 0) => (i % 2 ? eimer(52, 50, '#3d8bd3') : eimer(34, 30, '#f25f5c')),
+  // Die Eimer: i = Inhalt mal zehn plus Füllung, beides in kleinen Eimern. Der kleine Eimer hat Inhalt 1, der
+  // große 2, 3 oder 4; je mehr hineinpasst, desto größer ist er gemalt. i = 20 ist der leere große Eimer, 21 ist
+  // derselbe halb voll. Ohne Inhalt (i unter 10) gilt der alte Schlüssel: gerade der kleine, ungerade der große.
+  eimer: (i = 0) => {
+    const inhalt = i >= 10 ? Math.floor(i / 10) : (i % 2 ? 2 : 1), drin = i >= 10 ? i % 10 : 0, k = Math.sqrt(inhalt);
+    return eimer(38 * k, 34 * k, inhalt > 1 ? '#3d8bd3' : '#f25f5c', Math.min(1, drin / inhalt));
+  },
   schaufel: () => '<g transform="rotate(35)"><rect x="-3" y="-30" width="6" height="34" rx="3" fill="#8a6248"/><path d="M-11 4 H11 V18 Q0 30 -11 18Z" fill="#f2c230" stroke="#c79a1e" stroke-width="2.5"/></g>',
-  // Die Kuchenform: i Viertel voll (0 bis 4).
-  form: (i = 0) => `<path d="M-30 -16 H30 L24 16 H-24Z" fill="#4caf50" stroke="#35803a" stroke-width="3" stroke-linejoin="round"/>${i ? `<path d="M${-27 - i * 0.6} ${10 - i * 6.5} H${27 + i * 0.6} L24 14 H-24Z" fill="${sand}"/>` : ''}<path d="M-30 -16 H30" stroke="#35803a" stroke-width="5" stroke-linecap="round"/>`,
+  // Die Kuchenform zum Durchschauen, mit einem Strich für jedes Teil: i = Teile mal zehn plus volle Teile.
+  // Unter 10: vier Teile, i davon voll.
+  form: (i = 0) => {
+    const teile = i >= 10 ? Math.floor(i / 10) : 4, drin = i >= 10 ? i % 10 : i, h = 40, y = (n) => 20 - (h * n) / teile, x = (yy) => 30 - (6 * (yy + 20)) / h;
+    let striche = '';
+    for (let n = 1; n < teile; n += 1) striche += `M${-x(y(n))} ${y(n)} h${x(y(n)) * 0.35} M${x(y(n))} ${y(n)} h${-x(y(n)) * 0.35} `;
+    const sandteil = drin > 0 ? `<path d="M${-x(y(drin))} ${y(drin)} H${x(y(drin))} L24 20 H-24Z" fill="${INHALT}"/><path d="M${-x(y(drin))} ${y(drin)} H${x(y(drin))}" stroke="${SAND_RAND}" stroke-width="3"/>` : '';
+    return `<ellipse cx="0" cy="22" rx="28" ry="5" fill="#0002"/>${sandteil}<path d="M-30 -20 H30 L24 20 H-24Z" fill="#4caf50" fill-opacity=".15" stroke="#35803a" stroke-width="4" stroke-linejoin="round"/><path d="${striche}" stroke="#35803a" stroke-width="3" stroke-linecap="round"/>`;
+  },
   sandkuchen: () => `<ellipse cx="0" cy="12" rx="24" ry="5" fill="#0002"/><path d="M-22 12 L-17 -10 H17 L22 12Z" fill="${sand}" stroke="${sandRand}" stroke-width="3" stroke-linejoin="round"/><path d="M-9 -10 V12 M9 -10 V12" stroke="${sandRand}" stroke-width="2" opacity=".6"/>`,
-  sandburg: () => `<path d="M-26 16 V-6 H-14 V-18 h8 v6 h12 v-6 h8 V-6 H26 V16Z" fill="${sand}" stroke="${sandRand}" stroke-width="3" stroke-linejoin="round"/><path d="M0 -18 V-34 l12 5 l-12 5" fill="#f25f5c" stroke="#c94a48" stroke-width="2"/>`,
-  sandberg: () => `<path d="M-30 16 Q-8 -34 0 -30 Q10 -34 30 16Z" fill="${sand}" stroke="${sandRand}" stroke-width="3" stroke-linejoin="round"/>`,
   // Pip, der kleine Frosch am Teich (S3). i = 0 sitzt, 1 schnappt mit der Zunge. Der Nullpunkt liegt unter den Füßen.
   pip: (i = 0) => frosch(2, i % 2 === 1),
   // Pips Mama: größer, mit einer Blüte am Kopf.
@@ -78,5 +96,5 @@ export const BILD = {
 // Halbe Breite und Höhe, für Ringe und Tippflächen.
 export const MASS = {
   pip: [36, 60], froschmama: [48, 82], fliege: [12, 12], blatt: [32, 22], eis: [18, 34], kugel: [16, 16], sorte: [24, 24], eiswagen: [190, 130], eiswagenzu: [190, 130], tafel: [30, 28], zettel: [20, 24], serviette: [16, 14],
-  wippe: [165, 40], eimer: [28, 28], schaufel: [18, 26], form: [32, 20], sandkuchen: [26, 18], sandburg: [30, 30], sandberg: [32, 28],
+  wippe: [165, 40], eimer: [30, 30], schaufel: [18, 26], form: [32, 24], sandkuchen: [26, 18],
 };
