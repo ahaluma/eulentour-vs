@@ -6,6 +6,7 @@ import { gross, zahl } from '../../../sprache.js';
 import { werte, andere, stuecke } from '../besuch.js';
 import { GRUPPE_MS, GAST_IRRT } from '../gespraech.js';
 import { sagtAntwort } from '../../../skript/antwort.js';
+import { alleBlicken } from '../../../skript/zugleich.js';
 import { zahlBild, daumenBild } from '../../../quer/dinge.js';
 
 const BILDER = { zahl: zahlBild, daumen: daumenBild };
@@ -29,7 +30,7 @@ export async function zaehle(k, wer, dinge) {
 
 // Alle schauen jemanden oder etwas an.
 export async function schauen(k, ziel, ausser = null) {
-  for (const w of k.lage.pk.da) if (w !== ziel && w !== ausser) await k.b.schaue(w, ziel);
+  await alleBlicken(k.b, k.lage.pk.da.filter((w) => w !== ziel && w !== ausser), ziel);
 }
 
 // Wartet auf die Antwort des Spielers. Tippt er daneben oder auf eine Figur, wartet das Spiel noch einmal.

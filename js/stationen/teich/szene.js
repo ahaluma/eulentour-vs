@@ -5,7 +5,7 @@ import { gross, zahl } from '../../sprache.js';
 import { hoere, werteAntwort } from '../picknick/teile/fragen.js';
 import { wertung } from '../picknick/gespraech.js';
 import { waehleFassung as waehle } from '../picknick/besuch.js';
-import { zugleich } from '../../skript/zugleich.js';
+import { zugleich, alleBlicken } from '../../skript/zugleich.js';
 import { pruefer } from '../../skript/redeanteil.js';
 import { gastFragt } from '../../gruendlich.js';
 
@@ -60,10 +60,10 @@ export async function pruefAn(k, wer) {
 export const gastOder = (k, ohne = 'eule') => k.lage.t.gast ?? ohne;
 
 export async function alleSchauen(k, ziel, ausser = null) {
-  for (const w of k.lage.t.da) if (w !== ziel && w !== ausser) await k.b.schaue(w, ziel);
+  await alleBlicken(k.b, k.lage.t.da.filter((w) => w !== ziel && w !== ausser), ziel);
 }
 export async function schautAuf(k) {
-  for (const w of k.lage.t.da) await k.b.schaue(w);
+  await alleBlicken(k.b, k.lage.t.da);
 }
 
 // Eine Figur zählt laut: Sie zeigt auf jedes und nennt seine Zahl. satz: der Schlüssel für die Zahl.

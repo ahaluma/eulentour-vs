@@ -15,6 +15,7 @@ import { falter } from '../erstklasse-raum.js';
 import { striche } from '../erstklasse-alltag.js';
 import { S, Z, aus, neueLage, sagt, nickt, gastOder, alleSchauen, schautAuf, zaehle, zaehltFuer, frage, fragtSpieler, prueft, pruefAn, gleichzeitig, alleGehen, teil } from './szene.js';
 import { reihe, brote, legeBrot, fuettere, hungrig } from './enten.js';
+import { winktUnd } from '../../skript/gruss.js';
 import { zuschauen, waehleEreignisse } from './ereignisse.js';
 
 export const VORHABEN = inhalt.vorhaben.T1;
@@ -192,14 +193,12 @@ async function weg(k, lage) {
     await sagt(k, 'eule', t.rest ? 'weg.A1rest' : 'weg.A1');
     await sagt(k, 'G', 'weg.A2', {}, null);
     await reihe(b, t, 'weit');
-    await b.geste(S, 'winken');
-    await sagt(k, S, 'weg.A3');
+    await winktUnd(b, S, () => sagt(k, S, 'weg.A3'));
   } else {
     await reihe(b, t, 'weit');
     await sagt(k, S, 'weg.B1');
     await sagt(k, 'eule', t.rest ? 'weg.B2rest' : 'weg.B2');
-    if (t.gast) await b.geste(t.gast, 'winken');
-    await sagt(k, 'G', 'weg.B3', {}, null);
+    if (t.gast) await winktUnd(b, t.gast, () => sagt(k, 'G', 'weg.B3', {}, null));
   }
   // Das Brotbrett kommt in den Korb. Die leere Tüte kommt in den Mülleimer, eine mit Rest in den Korb.
   await b.packe(t.brett, 'korb');

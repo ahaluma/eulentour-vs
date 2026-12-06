@@ -12,7 +12,7 @@ import { hoere, werteAntwort } from '../picknick/teile/fragen.js';
 import { wertung, dreiKarten } from '../picknick/gespraech.js';
 import { SCHILDER } from '../../quer/kulissen/kreuzung.js';
 import saetze from './saetze.js';
-import { grussVon, gruessen } from '../../skript/gruss.js';
+import { grussVon, gruessen, winktUnd } from '../../skript/gruss.js';
 import { spielVon, raetselHier, gruessRaetsel } from '../raetsel.js';
 import { sagtGrundNachIrrtum } from '../../gruendlich.js';
 import { gastFragtWarum, neueLage, baue, kommtAn, morgen, zaehleUns, stelltSichDazu, alleSchauen, schautAuf, waehleFassung, gedaechtnis, werte, Z } from './szenen.js';
@@ -91,12 +91,13 @@ async function kommt(k, lage) {
   await alleSchauen(r, kr, P);
   await r.sagt(f === 'A' ? 'eule' : S, `kommt.${f}1`, werte(kr));
   await stelltSichDazu(r, kr, P);
-  await b.geste(P, 'winken');
   // Er grüßt, und alle grüßen zurück, jeder mit seinem Wort. Ist heute das Begrüßungs-Rätsel dran, wird
   // vorher geraten: wie er grüßt oder wie der Spieler ihn gleich grüßt.
   const spiel = spielVon(k), um = raetselHier(spiel, P);
-  if (um === 'gast') await gruessRaetsel(r, { wer: P, spiel });
-  else await r.sagt(P, grussVon(P), werte(kr));
+  if (um === 'gast') {
+    await b.geste(P, 'winken');
+    await gruessRaetsel(r, { wer: P, spiel });
+  } else await winktUnd(b, P, () => r.sagt(P, grussVon(P), werte(kr)));
   if (f === 'A') await r.sagt(P, 'kommt.A2', werte(kr));
   await b.geste('eule', 'nicken');
   await r.sagt('eule', f === 'B' ? 'kommt.B3' : grussVon('eule'), werte(kr));
@@ -187,9 +188,8 @@ async function weg(k, lage) {
 async function geht(k, lage) {
   const r = regie(k), { b } = k, kr = lage.kr, P = kr.p, seite = SCHILDER[lage.ziel].zeigt;
   const vorher = fragtSpieler(lage, 'K1.geht') && lage.gehtWie === 'Vo';
-  await b.geste(P, 'winken');
   // Er geht dorthin, wohin er den Weg gesucht hat (nicht immer nach Hause).
-  await r.sagt(P, 'geht.1', werte(kr, { zum: zielwort(lage.ziel, 0) }));
+  await winktUnd(b, P, () => r.sagt(P, 'geht.1', werte(kr, { zum: zielwort(lage.ziel, 0) })));
   if (vorher) {
     const n = kr.da.length - 1;
     await b.schaue('eule', P);
@@ -201,8 +201,7 @@ async function geht(k, lage) {
     });
   }
   await r.sagt(P, grussVon(P, 'tschuess'), werte(kr));
-  await b.geste('eule', 'winken');
-  await r.sagt('eule', 'geht.2', werte(kr));
+  await winktUnd(b, 'eule', () => r.sagt('eule', 'geht.2', werte(kr)));
   await gruessen((w, s) => r.sagt(w, s, werte(kr)), kr.da.filter((w) => w !== 'eule' && w !== P), 'tschuess');
   await alleSchauen(r, kr, `weg:${seite}`, P);
   await b.geheZu(P, seite);

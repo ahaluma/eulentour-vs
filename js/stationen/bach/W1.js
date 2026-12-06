@@ -139,10 +139,10 @@ async function hinueber(k, lage) {
     await b.geheZu(S, 'boden:2:auf');
     await sagt(k, S, 'hin.wackelt');
   }
-  // Alle gehen hinüber. Auf dem letzten Stück der Brücke warten sie auf die Eule.
-  if (t.gast) { await steigeHinauf(k, t.gast); await b.geheZu(t.gast, `boden:${t.n - 1}:auf`); }
-  await steigeHinauf(k, S);
-  await b.geheZu(S, `boden:${t.n - (t.n === 16 ? 4 : 3)}:auf`);
+  // Alle gehen hinüber. Auf dem letzten Stück der Brücke warten sie auf die Eule. Gast und Spieler gehen
+  // zusammen, der Spieler ein Stück dahinter, wie beim Hinabsteigen: Nacheinander wartete das Kind nur.
+  const ans = [[t.gast, `boden:${t.n - 1}:auf`], [S, `boden:${t.n - (t.n === 16 ? 4 : 3)}:auf`]].filter(([w]) => w);
+  await gleichzeitig(k, ans, async ([w, o]) => { await steigeHinauf(k, w); await b.geheZu(w, o); }, 1600);
   t.hinueber = true;
 }
 

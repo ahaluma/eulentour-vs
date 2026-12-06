@@ -14,7 +14,7 @@ import { inhalt } from '../../../inhalt/index.js';
 import { hoere, werteAntwort } from '../picknick/teile/fragen.js';
 import { wertung } from '../picknick/gespraech.js';
 import saetze from './saetze.js';
-import { grussVon } from '../../skript/gruss.js';
+import { grussVon, winktUnd } from '../../skript/gruss.js';
 import { geld, glas } from '../erstklasse-alltag.js';
 import { S, Z, aus, sagt, nickt, alleSchauen, schautAuf, zaehltFuer, frage, teil, neueLage, kommHerein, geheHinaus, schluss, mische } from './szene.js';
 
@@ -328,11 +328,8 @@ async function gastGehtHeim(k, t) {
   const { b } = k, G = t.gast;
   if (!G || !t.da.includes(G)) return;
   await alleSchauen(k, G, G);
-  await b.geste(G, 'winken');
-  await sagt(k, G, 'k.gastHeim');
-  await sagt(k, G, grussVon(G, 'tschuess'));
-  await b.geste(S, 'winken');
-  await sagt(k, S, grussVon(S, 'tschuess'));
+  await winktUnd(b, G, async () => { await sagt(k, G, 'k.gastHeim'); await sagt(k, G, grussVon(G, 'tschuess')); });
+  await winktUnd(b, S, () => sagt(k, S, grussVon(S, 'tschuess')));
   await sagt(k, 'eule', 'k.gastBisBald');
   await geheHinaus(k, [G]);
   t.da = t.da.filter((w) => w !== G);

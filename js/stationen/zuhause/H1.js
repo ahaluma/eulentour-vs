@@ -9,7 +9,7 @@ import { wort } from '../../wortschatz.js';
 import { inhalt } from '../../../inhalt/index.js';
 import { hoere, werteAntwort } from '../picknick/teile/fragen.js';
 import saetze from './saetze.js';
-import { grussVon, gruessen } from '../../skript/gruss.js';
+import { grussVon, gruessen, winktUnd } from '../../skript/gruss.js';
 import { regieVon, spielVon, raetselHier, gruessRaetsel } from '../raetsel.js';
 import { saft, saftFuer, saftStufe } from './saft.js';
 import { uhr } from '../erstklasse-alltag.js';
@@ -341,8 +341,7 @@ async function abraeumen(k, lage) {
     if (!t.besuch.length) return;
     const sag = (w, s) => sagt(k, w, s);
     await gruessen(sag, t.besuch, 'tschuess');
-    await b.geste(S, 'winken');
-    await gruessen(sag, [S, 'eule', G], 'tschuess');
+    await winktUnd(b, S, () => gruessen(sag, [S, 'eule', G], 'tschuess'));
     await geheHinaus(k, t.besuch);
     t.da = t.da.filter((w) => !t.besuch.includes(w));
     t.besuch = [];
