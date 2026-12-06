@@ -1,7 +1,7 @@
 // Eingabe des Spielers: Karten, Daumen, Weiter, Tippen und Ziehen (docs/architektur.md).
 // Jede Eingabe liefert die Wahl, null nach der Wartezeit, { figur: id }, wenn der Spieler eine Figur antippt,
 // oder { daneben: true }, wenn er daneben tippt oder ein Ding neben dem Ziel loslässt.
-import { svg, setze, ortVon, fliege, takt, dauer } from './werkzeug.js';
+import { svg, setze, ortVon, fliege, takt, dauer, bedenkzeit } from './werkzeug.js';
 import { text } from '../oberflaeche.js';
 import { punkteBild, daumenKnopf, weiterKnopf } from './dinge.js';
 
@@ -147,7 +147,7 @@ export class Eingabe {
   async weiter({ ms = WARTEZEIT, ruft = null } = {}) {
     this.raeume();
     const b = this.knopf('kreis', weiterKnopf(), text('weiter'));
-    const uhr = ruft == null ? null : setTimeout(() => b.classList.add('ruft'), dauer(ruft));
+    const uhr = ruft == null ? null : setTimeout(() => b.classList.add('ruft'), bedenkzeit(ruft));
     const wert = await this.wahl([[b, true]], ms);
     clearTimeout(uhr);
     return wert;

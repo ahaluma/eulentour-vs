@@ -1,6 +1,6 @@
 // Sprachausgabe: jede Figur mit ihrer Stimme aus js/stimmen.js, alle mit derselben Stimme des Geräts
 // (docs/architektur.md). Verbotene Laute kommen nie beim Lautsprecher an.
-import { stimmeVon, waehleGeraetestimme, waehleSpielerstimme, TONHOEHE_SPIELER, TONHOEHE_EIGENE } from '../stimmen.js';
+import { stimmeVon, SPRECHTEMPO, waehleGeraetestimme, waehleSpielerstimme, TONHOEHE_SPIELER, TONHOEHE_EIGENE } from '../stimmen.js';
 import { SPIELER } from '../besetzung.js';
 import { LAUTE } from '../sprache.js';
 import { REGELN } from '../sprachgruppe.js';
@@ -79,16 +79,16 @@ export class Sprecher {
 
   // Spricht den Satz mit der Stimme der Figur. Ohne Figur ist es ein Fehler. Endet, wenn der Satz zu Ende ist.
   // Die Sprachgruppe des Kindes (js/sprachgruppe.js) macht alle Stimmen gleich viel langsamer oder schneller
-  // und lässt nach jedem Satz ihre Pause.
+  // und lässt nach jedem Satz ihre Pause. SPRECHTEMPO macht alle Stimmen schneller, auch das Lesen ohne Ton.
   sprich(figur, text) {
     const regel = REGELN[this.gruppe] ?? REGELN.mittel;
-    const rate = Math.round(stimmeVon(figur).rate * regel.tempo * 100) / 100;
+    const rate = Math.round(stimmeVon(figur).rate * regel.tempo * SPRECHTEMPO * 100) / 100;
     const { stimme, pitch } = this.klang(figur);
     const satz = fuerOhr(text);
     this.protokoll.push({ figur, text: satz, pitch, rate });
     if (this.protokoll.length > 200) this.protokoll.shift();
-    const ms = dauer(satz) / regel.tempo;
-    const pause = regel.pause * this.tempo;
+    const ms = dauer(satz) / regel.tempo / SPRECHTEMPO;
+    const pause = (regel.pause * this.tempo) / SPRECHTEMPO;
     const weiter = (ok) => () => (pause ? setTimeout(ok, pause) : ok());
     return new Promise((fertigGesprochen) => {
       const ok = weiter(fertigGesprochen);

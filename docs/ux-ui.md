@@ -77,6 +77,7 @@ Jedes Feld mit Plätzen sieht aus wie das Tablett beim Picknick: hellgrün-blau 
 ## Zeit und Tempo
 
 - **Spielfluss** (`js/schaetzung.js`): ruhig, normal oder zügig, aus dem Tempo des Kindes und seinen letzten zehn Antworten. Zügig kürzt Pausen auf 80 % und Wartezeiten auf 70 %; ruhig streckt sie auf 120 % und 130 %. Wer oft schnell, aber falsch tippt, bekommt ruhig. Der Fluss wechselt nur zwischen Vorhaben, nie mitten in einem Gespräch. Die Sprache bleibt immer gleich schnell.
+- **Grundtempo** (A69): Alle Bewegungen, Pausen und Stimmen laufen 20 % schneller als die Werte im Code (`SPIELTEMPO`, `SPRECHTEMPO`). Die Zeit für eine Aktion des Kindes bleibt ungekürzt: Wartezeiten, Leuchten, Zeigehand und der rufende Weiter-Knopf (`bedenkzeit`).
 - **Zuschauen.** Antwortet das Kind an drei Stellen hintereinander nicht, läuft der Besuch als Zuschauen zu Ende.
 - **Am Wegweiser** wartet die Eule dreimal 20 Sekunden auf eine Wahl. Kommt keine, ruht sie sich aus, und der Tag bleibt offen; nach dem Neuladen geht er am Wegweiser weiter.
 
