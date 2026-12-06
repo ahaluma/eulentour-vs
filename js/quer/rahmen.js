@@ -13,7 +13,7 @@ import { bachstelle } from './kulissen/bach.js';
 import { spielplatzstelle } from './kulissen/spielplatz.js';
 import { kuechenstelle, zimmerstelle } from './kulissen/zuhause.js';
 import { baumhausstelle } from './kulissen/baumhaus.js';
-import { leererStand } from '../lernstand.js';
+import { leererStand, kenntBewegung, merkeBewegung } from '../lernstand.js';
 import { SPIELER, TIERE, WAHL, besetze, andere } from '../besetzung.js';
 import { ladeNeubau, speichereNeubau, loescheAlles, leerNeubau } from '../speicher.js';
 import { nachAlter } from '../einstufung.js';
@@ -296,6 +296,14 @@ export class Rahmen {
     this.sprecher.wecke();
     this.wachhalter.wach();
     this.laeuft = true;
+    // Erst zeigen: Beim ersten Tippen und Ziehen eines Kindes zeigt die Hand die Bewegung sofort (js/quer/eingabe.js).
+    const stand = this.aktiv.stand;
+    this.buehne.eingabe.neueBewegung = (art) => {
+      if (kenntBewegung(stand, art)) return false;
+      merkeBewegung(stand, art);
+      this.sichere();
+      return true;
+    };
     // Bis der ganze Tag gebaut ist (Paket Q5), spielt ?quer=<Vorhaben> einen einzelnen Besuch.
     if (GEBAUT.has(this.s.quer)) this.spieleEinzeln(this.s.quer).catch((fehler) => this.hinweis(fehler.message));
     if (this.s.quer === 'picknick') this.spielePicknick().catch((fehler) => this.hinweis(fehler.message));

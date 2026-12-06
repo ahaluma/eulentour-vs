@@ -9,6 +9,15 @@ export const WARTEZEIT = 15000; // Karten, Daumen, Weiter, Tippen
 export const WARTEZEIT_ZIEHEN = 12000;
 export const TIPPZIEL_MIN = 60; // Pixel, auch wenn das Bild kleiner ist
 const ZIEH_SCHWELLE = 15; // so weit in Einheiten der Szene, dann ist es Ziehen und kein Tippen
+// Hilfe in Stufen, wenn das Kind nichts tut (Anteile der Wartezeit): erst leuchten Ringe und Dinge kräftiger,
+// dann zeigt eine Hand die Bewegung. Danach hilft wie bisher die Eule.
+export const STUFE_HELLER = 0.35;
+export const STUFE_HAND = 0.6;
+const HAND_PX = 64; // so hoch steht die Hand auf dem Bildschirm, gleich wie nah die Ansicht ist
+// Eine Hand mit ausgestrecktem Zeigefinger; die Fingerspitze liegt bei 0,0, die Hand ist 80 Einheiten hoch.
+export const HAND = `<path d="M-7 2 Q-7 -6 0 -6 Q7 -6 7 2 V28 Q8 23 14 23 Q20 23 20 30 Q21 26 26 26 Q32 26 32 33 Q33 30 37 30 Q43 30 43 37 V54 Q43 70 30 74 H6 Q-6 72 -11 60 L-21 40 Q-24 33 -18 31 Q-13 30 -9 36 L-7 40 Z"
+  fill="#fff" stroke="#2b1a10" stroke-width="4" stroke-linejoin="round"/>`;
+const ruhig = () => globalThis.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
 
 // Welches Ziel trifft ein Punkt? Das nächste, großzügig gemessen. Rein.
 export function trifft(ziele, p) {
@@ -58,17 +67,26 @@ export class Eingabe {
   }
 
   // Wartet auf einen der Knöpfe [Element, Wert] oder auf this.warter(wert). Nach ms kommt null.
-  warteAuf(knoepfe, ms) {
+  // hilfe: Nach STUFE_HAND der Wartezeit aufgerufen, um die Bewegung mit der Hand zu zeigen.
+  warteAuf(knoepfe, ms, hilfe = null) {
     return new Promise((ok) => {
       let fertig = false;
       const ende = (wert) => {
         if (fertig) return;
         fertig = true;
         clearTimeout(uhr);
+        clearTimeout(heller);
+        clearTimeout(hand);
+        this.szene.classList.remove('mehr');
+        this.hand?.remove();
+        this.hand = null;
         this.warter = null;
         ok(wert);
       };
-      const uhr = setTimeout(() => ende(null), ms * (this.geduld ? 1 : takt.tempo === 1 ? takt.warten : 0.02));
+      const frist = ms * (this.geduld ? 1 : takt.tempo === 1 ? takt.warten : 0.02);
+      const uhr = setTimeout(() => ende(null), frist);
+      const heller = setTimeout(() => this.szene.classList.add('mehr'), frist * STUFE_HELLER);
+      const hand = hilfe ? setTimeout(hilfe, frist * STUFE_HAND) : null;
       this.warter = ende;
       for (const [el, wert] of knoepfe) {
         el.addEventListener('click', (e) => {
@@ -135,9 +153,9 @@ export class Eingabe {
     return wert;
   }
 
-  // Eine Regel für alles, was der Spieler bewegen oder antippen soll (css/quer.css): nur leicht hervorheben.
-  // Ein Ding, das schon in der Szene liegt, pulsiert selbst sanft. Wo kein Ding ist (ein Platz, ein Vorrat),
-  // zeigt ein dünner, ruhiger Ring die Stelle. Kein Blinken, keine kräftigen Ringe.
+  // Eine Regel für alles, was der Spieler bewegen oder antippen soll (css/quer.css), so deutlich wie die Knöpfe.
+  // Ein Ding, das schon in der Szene liegt, pulsiert selbst mit goldenem Schein. Wo kein Ding ist (ein Platz,
+  // ein Vorrat), zeigt ein goldener Ring mit dunklem Saum die Stelle. Kein Blinken.
   ring(z, leise = false) {
     const r = svg('ellipse', { class: leise ? 'ring leise' : 'ring', cx: z.x, cy: z.y, rx: z.rx, ry: z.ry });
     this.ringe.append(r);
@@ -164,11 +182,54 @@ export class Eingabe {
       return [this.flaeche(z), z.wert];
     });
     this.szene.classList.toggle('leise', leise);
-    const wert = await this.warteAuf(knoepfe, ms);
+    const hilfe = this.hilfeFuer('tippen', ziele, [], { ms, weiter, grenze: WARTEZEIT });
+    const wert = await this.warteAuf(knoepfe, ms, hilfe);
     this.szene.classList.remove('leise');
     this.ringe.innerHTML = '';
     if (weiter) this.feld.innerHTML = '';
     return wert;
+  }
+
+  // Die Hand hilft nur beim ersten Zug einer Antwort (volle Wartezeit, kein Weiter): Hält das Kind nach einem
+  // Zug inne, heißt das dort „fertig“, und eine Hand würde es zu weiteren Zügen drängen.
+  // Kennt das Kind die Bewegung noch nicht (neueBewegung, vom Rahmen gesetzt), zeigt die Hand sie sofort.
+  hilfeFuer(art, von, nach, { ms, weiter, grenze }) {
+    if (weiter || ms < grenze || !von.length) return null;
+    const hilfe = () => this.zeigeHand(von, nach);
+    if (this.neueBewegung?.(art)) hilfe();
+    return hilfe;
+  }
+
+  // Eine Hand zeigt die Bewegung, ohne eine Antwort vorzusagen:
+  //   ein Ziel: tippt darauf          mehrere Ziele: fährt über alle
+  //   ein Ding, ein Ziel: zieht es hin   ein Ding, mehrere Ziele: hebt es nur an
+  //   mehrere Dinge: fährt über alle Dinge (bei einem Ziel weiter bis dorthin)
+  zeigeHand(von, nach = []) {
+    if (this.hand) return;
+    const px = this.pxProEinheit(), d = 12 / px; // 12 Pixel für Drücken und Anheben
+    const h = svg('g', { class: 'hand', 'pointer-events': 'none' }, `<g transform="scale(${HAND_PX / px / 80})">${HAND}</g>`);
+    this.ringe.append(h);
+    this.hand = h;
+    const bei = (z, dy = 0, opacity = 1) => ({ transform: `translate(${z.x}px,${z.y + dy}px)`, opacity });
+    const [a] = von;
+    let bilder, dauerMs;
+    if (!nach.length && von.length === 1) {
+      bilder = [bei(a), bei(a, d), bei(a), bei(a)];
+      dauerMs = 1100;
+    } else if (nach.length === 1 && von.length === 1) {
+      const [b] = nach;
+      bilder = [bei(a), { ...bei(a, -d), offset: 0.15 }, { ...bei(b, -d), offset: 0.65 }, { ...bei(b), offset: 0.8 }, bei(b, 0, 0)];
+      dauerMs = 2000;
+    } else if (von.length === 1) {
+      bilder = [bei(a), bei(a, d), bei(a, -3 * d), bei(a)];
+      dauerMs = 1400;
+    } else {
+      const weg = nach.length === 1 ? [...von, nach[0]] : [...von];
+      bilder = [...weg.map((z) => bei(z)), bei(weg[0], 0, 0)];
+      dauerMs = 700 * weg.length;
+    }
+    h.setAttribute('transform', `translate(${a.x} ${a.y})`);
+    if (!ruhig()) h.animate?.(bilder, { duration: dauer(dauerMs), iterations: Infinity, easing: 'ease-in-out' });
   }
 
   folge(e, bewege, los) {
@@ -213,7 +274,7 @@ export class Eingabe {
       });
       return f;
     });
-    // Liegt das Ding schon da, pulsiert es selbst leicht. Ein neues Ding aus einem Vorrat hat noch kein Bild:
+    // Liegt das Ding schon da, pulsiert es selbst mit goldenem Schein. Ein neues Ding aus einem Vorrat hat noch kein Bild:
     // Dort zeigt der ruhige Ring die Stelle.
     const marke = new Map(dinge.map((d) => [d, d.el ?? this.ring(d)]));
     for (const d of dinge) {
@@ -229,7 +290,8 @@ export class Eingabe {
       });
       griff.addEventListener('pointerdown', (e) => this.beginneZug(e, d, ziele, fertig));
     }
-    const wert = await this.warteAuf([], ms);
+    const hilfe = this.hilfeFuer('ziehen', dinge, ziele, { ms, weiter, grenze: WARTEZEIT_ZIEHEN });
+    const wert = await this.warteAuf([], ms, hilfe);
     for (const f of zielFlaechen) f.remove();
     for (const d of dinge) d.el?.classList.remove('lockt', 'gewaehlt');
     this.ringe.innerHTML = '';
