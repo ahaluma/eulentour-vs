@@ -37,16 +37,29 @@ const tuer = (i) => (i === 2 ? `${flur}<path d="M52 -196 L84 -184 V-8 L52 0Z" fi
   ? '<rect x="-52" y="-196" width="104" height="196" fill="#bfe6f5"/><path d="M-52 -40 Q0 -70 52 -40 V0 H-52Z" fill="#78c460"/><path d="M52 -196 L84 -184 V-8 L52 0Z" fill="#b5713c" stroke="#7d4a22" stroke-width="3" stroke-linejoin="round"/>'
   : '<rect x="-52" y="-196" width="104" height="196" rx="4" fill="#c98548" stroke="#7d4a22" stroke-width="3"/><rect x="-36" y="-180" width="72" height="70" rx="6" fill="none" stroke="#7d4a22" stroke-width="3"/><rect x="-36" y="-94" width="72" height="78" rx="6" fill="none" stroke="#7d4a22" stroke-width="3"/><circle cx="36" cy="-100" r="6" fill="#f2c230" stroke="#a9843c" stroke-width="2"/>');
 
-// Spielsachen: i = Sorte + 3 · Farbe. Sorten: 0 Auto, 1 Ball, 2 Kuscheltier.
-export const SORTEN = ['Auto', 'Ball', 'Kuscheltier'];
+// Spielsachen: i = Sorte + 10 · Farbe. Je Besuch kommen drei der sieben Sorten ins Zimmer (H2).
+export const SORTEN = ['Auto', 'Ball', 'Kuscheltier', 'Puppe', 'Dino', 'Flugzeug', 'Kreisel'];
+// Die Kennungen der Sorten, so heißen auch die Sätze („a.falsch.puppe“).
+export const SPIELSACHEN = ['auto', 'ball', 'tier', 'puppe', 'dino', 'flugzeug', 'kreisel'];
 const BUNT = ['#e23b36', '#3d8bd3', '#f2b23a'];
+const RAND = 'stroke="#2b1a10" stroke-opacity=".45" stroke-width="2.5" stroke-linejoin="round"';
 const auto = (f) => `<ellipse cx="0" cy="15" rx="24" ry="4" fill="#0002"/><path d="M-24 8 V-2 Q-24 -6 -18 -6 H-12 L-6 -16 H10 L16 -6 H20 Q24 -6 24 -2 V8Z" fill="${f}" stroke="#2b1a10" stroke-opacity=".45" stroke-width="2.5" stroke-linejoin="round"/><path d="M-4 -12 H8 L11 -6 H-8Z" fill="#dff1fa"/><circle cx="-12" cy="9" r="6.5" fill="#3a4148"/><circle cx="12" cy="9" r="6.5" fill="#3a4148"/>`;
 const ballBild = (f, r = 15) => `<ellipse cx="0" cy="${r}" rx="${r}" ry="4" fill="#0002"/><circle r="${r}" fill="${f}" stroke="#2b1a10" stroke-opacity=".45" stroke-width="2.5"/><path d="M${-r} 0 Q0 ${-r * 0.7} ${r} 0" fill="none" stroke="#fff" stroke-width="3" opacity=".8"/>`;
 const tierchen = (f) => `<ellipse cx="0" cy="17" rx="16" ry="4" fill="#0002"/><circle cx="-10" cy="-14" r="6" fill="${f}"/><circle cx="10" cy="-14" r="6" fill="${f}"/><ellipse cx="0" cy="6" rx="14" ry="12" fill="${f}" stroke="#2b1a10" stroke-opacity=".4" stroke-width="2"/><circle cx="0" cy="-8" r="12" fill="${f}" stroke="#2b1a10" stroke-opacity=".4" stroke-width="2"/><circle cx="-4" cy="-10" r="2" fill="#2b1a10"/><circle cx="4" cy="-10" r="2" fill="#2b1a10"/><ellipse cx="0" cy="-4" rx="4" ry="3" fill="#fff"/>`;
+// Eine Puppe im Kleid: Das Kleid hat die Farbe, Gesicht und Haare bleiben gleich.
+const puppe = (f) => `<ellipse cx="0" cy="18" rx="14" ry="4" fill="#0002"/><path d="M-6 -6 L-14 16 H14 L6 -6Z" fill="${f}" ${RAND}/><path d="M-11 -2 L-16 6 M11 -2 L16 6" stroke="#f3c9a4" stroke-width="4" stroke-linecap="round"/><path d="M-11 -14 Q-12 -26 0 -26 Q12 -26 11 -14 L12 -2 H-12Z" fill="#8a5a2b"/><circle cx="0" cy="-14" r="8" fill="#f3c9a4" stroke="#2b1a10" stroke-opacity=".35" stroke-width="1.5"/><circle cx="-3" cy="-15" r="1.6" fill="#2b1a10"/><circle cx="3" cy="-15" r="1.6" fill="#2b1a10"/><path d="M-2.5 -10.5 Q0 -9 2.5 -10.5" fill="none" stroke="#c0504d" stroke-width="1.4" stroke-linecap="round"/>`;
+// Ein Dino auf vier Beinen mit Zacken auf dem Rücken.
+const dino = (f) => `<ellipse cx="0" cy="16" rx="24" ry="4" fill="#0002"/><path d="M-6 -12 L-2 -19 L2 -12 L6 -18 L9 -10" fill="#fffdf8" stroke="#2b1a10" stroke-opacity=".35" stroke-width="2" stroke-linejoin="round"/><path d="M-26 6 Q-14 2 -12 -6 Q-6 -14 6 -12 Q14 -12 16 -18 Q18 -24 24 -22 Q28 -20 26 -14 Q24 -8 18 -4 Q16 6 10 8 L10 15 H5 L5 9 H-5 L-5 15 H-10 L-10 8 Q-18 10 -26 6Z" fill="${f}" ${RAND}/><circle cx="23" cy="-18" r="1.8" fill="#2b1a10"/>`;
+// Ein kleines Flugzeug von der Seite.
+const flugzeug = (f) => `<ellipse cx="0" cy="16" rx="22" ry="4" fill="#0002"/><path d="M-24 -2 L-22 -16 H-16 L-10 -4 H14 Q24 -4 24 2 Q24 8 14 8 H-18 Q-24 8 -24 -2Z" fill="${f}" ${RAND}/><path d="M-4 2 L8 2 L0 14 H-8Z" fill="${f}" ${RAND}/><circle cx="12" cy="0" r="2.6" fill="#dff1fa"/><circle cx="5" cy="0" r="2.6" fill="#dff1fa"/><circle cx="-2" cy="0" r="2.6" fill="#dff1fa"/>`;
+// Ein Kreisel mit Griff oben und Spitze unten.
+const kreisel = (f) => `<ellipse cx="0" cy="17" rx="10" ry="3" fill="#0002"/><path d="M-2 -20 H2 V-12 H-2Z" fill="#8a6248"/><path d="M-20 -6 Q-20 -13 0 -13 Q20 -13 20 -6 L0 16Z" fill="${f}" ${RAND}/><path d="M-14 -6 Q0 -2 14 -6" fill="none" stroke="#fff" stroke-width="3" opacity=".8"/>`;
 const TIERFARBE = ['#c9955c', '#b9a6d9', '#8fc9a0'];
-const spielzeug = (i) => [auto(BUNT[Math.floor(i / 3) % 3]), ballBild(BUNT[(Math.floor(i / 3) + 1) % 3]), tierchen(TIERFARBE[Math.floor(i / 3) % 3])][i % 3];
+const BILDER = [auto, (f) => ballBild(f), tierchen, puppe, dino, flugzeug, kreisel];
+const farbeVon = (sorte, farbe) => (sorte === 1 ? BUNT[(farbe + 1) % 3] : sorte === 2 ? TIERFARBE[farbe] : sorte === 4 ? ['#6fae4a', '#3fa7a0', '#9b59d0'][farbe] : BUNT[farbe]);
+const spielzeug = (i) => { const sorte = i % 10, farbe = Math.floor(i / 10) % 3; return BILDER[sorte % BILDER.length](farbeVon(sorte, farbe)); };
 // Die Kiste zeigt vorn, was hineingehört.
-const spielkiste = (i) => `<ellipse cx="0" cy="30" rx="52" ry="6" fill="#0002"/><path d="M-52 -26 H52 L46 30 H-46Z" fill="#f6e3c1" stroke="#a9743c" stroke-width="4" stroke-linejoin="round"/><path d="M-52 -26 H52" stroke="#a9743c" stroke-width="7" stroke-linecap="round"/><g transform="translate(0 4) scale(.8)">${[auto('#8e9ba8'), ballBild('#8e9ba8'), tierchen('#a9a9a9')][i % 3]}</g>`;
+const spielkiste = (i) => `<ellipse cx="0" cy="30" rx="52" ry="6" fill="#0002"/><path d="M-52 -26 H52 L46 30 H-46Z" fill="#f6e3c1" stroke="#a9743c" stroke-width="4" stroke-linejoin="round"/><path d="M-52 -26 H52" stroke="#a9743c" stroke-width="7" stroke-linecap="round"/><g transform="translate(0 4) scale(.8)">${BILDER[i % BILDER.length](i % BILDER.length === 2 ? '#a9a9a9' : '#8e9ba8')}</g>`;
 // Klötze: i = Form + 3 · gedreht. Formen: 0 Kreis, 1 Dreieck, 2 Viereck.
 export const FORMEN = ['Kreis', 'Dreieck', 'Viereck'];
 const form = (i, f, rand) => [`<circle r="17" fill="${f}" stroke="${rand}" stroke-width="3"/>`, `<path d="M0 -18 L19 15 H-19Z" fill="${f}" stroke="${rand}" stroke-width="3" stroke-linejoin="round"/>`, `<rect x="-16" y="-16" width="32" height="32" rx="2" fill="${f}" stroke="${rand}" stroke-width="3"/>`][i % 3];

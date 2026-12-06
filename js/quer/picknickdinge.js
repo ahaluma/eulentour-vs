@@ -36,6 +36,12 @@ export const BILD = {
   // Tablett mit zwanzig Plätzen, vier Reihen zu fünf.
   tablett20: () => feld(5, 4),
   traube: () => '<path d="M0 -12 q3 -6 8 -6" fill="none" stroke="#5a7a2a" stroke-width="2.4" stroke-linecap="round"/><circle r="12.5" fill="#7b4fb5"/><circle r="12.5" fill="none" stroke="#5a3690" stroke-width="2"/><circle cx="-4" cy="-4" r="3.6" fill="#fff" opacity=".55"/>',
+  // Weitere Sorten Essen (js/stationen/picknick/besuch.js, ESSEN). Jedes Stück passt in einen Platz wie Keks und Traube.
+  erdbeere: () => '<path d="M0 14 Q-14 4 -13 -6 Q-12 -12 0 -11 Q12 -12 13 -6 Q14 4 0 14Z" fill="#e2393b" stroke="#b5262a" stroke-width="2" stroke-linejoin="round"/><path d="M-9 -11 L-4 -16 L0 -12 L4 -16 L9 -11 L0 -8Z" fill="#4f9a3a"/><g fill="#ffe08a"><circle cx="-5" cy="-3" r="1.3"/><circle cx="4" cy="-4" r="1.3"/><circle cx="-1" cy="3" r="1.3"/><circle cx="6" cy="3" r="1.3"/><circle cx="-6" cy="5" r="1.3"/></g>',
+  kirsche: () => '<path d="M0 -2 Q2 -14 10 -18" fill="none" stroke="#5a7a2a" stroke-width="2.4" stroke-linecap="round"/><circle cy="4" r="11" fill="#b8202e" stroke="#87151f" stroke-width="2"/><circle cx="-4" cy="0" r="3" fill="#fff" opacity=".5"/>',
+  heidelbeere: () => '<circle r="11" fill="#3f4f9e" stroke="#2c3874" stroke-width="2"/><path d="M-3 -9 L0 -6 L3 -9 M0 -6 V-10" stroke="#2c3874" stroke-width="1.8" fill="none" stroke-linecap="round"/><circle cx="-4" cy="2" r="2.6" fill="#fff" opacity=".35"/>',
+  apfelstueck: () => '<path d="M-15 -5 Q0 -1 15 -5 Q12 12 0 13 Q-12 12 -15 -5Z" fill="#fff6d8" stroke="#e0c98f" stroke-width="1.5"/><path d="M15 -5 Q12 12 0 13 Q-12 12 -15 -5" fill="none" stroke="#d23a30" stroke-width="4" stroke-linecap="round"/><ellipse cx="-3" cy="-1" rx="1.6" ry="2.4" fill="#6b3d1c"/><ellipse cx="3" cy="-1" rx="1.6" ry="2.4" fill="#6b3d1c"/>',
+  mandarinenstueck: () => '<path d="M-13 4 Q-12 -12 2 -12 Q14 -10 13 4 Q0 -2 -13 4Z" fill="#f59a23" stroke="#d1761a" stroke-width="2" stroke-linejoin="round"/><path d="M-8 -4 Q0 -9 8 -5" fill="none" stroke="#fff" stroke-width="1.6" opacity=".6"/>',
   rucksack: (i = 0) => {
     const f = RUCKSACK[i % RUCKSACK.length];
     return `<ellipse cx="0" cy="25" rx="24" ry="5" fill="#0002"/><path d="M-10 -22 q10 -14 20 0" fill="none" stroke="#5a3a22" stroke-width="4" stroke-linecap="round"/><rect x="-20" y="-22" width="40" height="46" rx="12" fill="${f}" stroke="#2b1a10" stroke-opacity=".35" stroke-width="2"/><rect x="-13" y="2" width="26" height="16" rx="5" fill="#fff" opacity=".35"/><path d="M-20 -8 H20" stroke="#2b1a10" stroke-opacity=".3" stroke-width="3"/>`;
@@ -56,6 +62,6 @@ export const SAFT = BECHER_SAFT;
 
 // Halbe Breite und Höhe, für Ringe und Tippflächen.
 export const MASS = {
-  teller10: [150, 60], tablett20: [150, 120], traube: [16, 16], rucksack: [24, 28], korb: [34, 26], dose2: [30, 24], dose2auf: [30, 24],
+  teller10: [150, 60], tablett20: [150, 120], traube: [16, 16], erdbeere: [16, 16], kirsche: [16, 16], heidelbeere: [16, 16], apfelstueck: [16, 16], mandarinenstueck: [16, 16], rucksack: [24, 28], korb: [34, 26], dose2: [30, 24], dose2auf: [30, 24],
   flasche: [12, 30], tuch: [20, 20], knuell: [18, 18], rolle: [42, 16], decke: DECKE.breit, deckeknick: DECKE.breit, deckehoch: DECKE.hoch, deckehochknick: DECKE.hoch, bechervoll: [20, 26],
 };
