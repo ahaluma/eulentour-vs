@@ -7,8 +7,8 @@
 import { SPIELER } from '../../lernstand.js';
 import { anrede, gross, zahl } from '../../sprache.js';
 import { kreuzungsstelle, SCHILDER } from '../../quer/kulissen/kreuzung.js';
-import { zugleich } from '../../skript/zugleich.js';
-import { grussVon } from '../../skript/gruss.js';
+import { zugleich, alleBlicken } from '../../skript/zugleich.js';
+import { grussVon, winktUnd } from '../../skript/gruss.js';
 import { raetselHier, gruessRaetsel } from '../raetsel.js';
 import { erzaehltGeschichte, gastFragt } from '../../gruendlich.js';
 
@@ -41,12 +41,12 @@ export async function baue(b, kr, grau = [], { morgen = false } = {}) {
 }
 
 const schauen = async (b, kr, ziel, ausser = null) => {
-  for (const w of [...kr.da, ...(kr.wartet ? [kr.gast] : [])]) if (w !== ziel && w !== ausser) await b.schaue(w, ziel);
+  await alleBlicken(b, [...kr.da, ...(kr.wartet ? [kr.gast] : [])].filter((w) => w !== ziel && w !== ausser), ziel);
 };
 export const alleSchauen = (r, kr, ziel, ausser) => schauen(r.b, kr, ziel, ausser);
 // Alle schauen wieder geradeaus.
 export async function schautAuf(r, kr) {
-  for (const w of kr.da) await r.b.schaue(w);
+  await alleBlicken(r.b, kr.da);
 }
 
 // Eule und Spieler kommen von links, die Eule fliegt voraus. Ein Gast, der nicht auf der Bank wartet, kommt mit.
@@ -92,8 +92,7 @@ export async function morgen(r, kr, merk, zufall, spiel = null) {
   }
   const g = waehleFassung(merk, 'gast', zufall);
   if (g === 'A') {
-    await b.geste(G, 'winken');
-    await sagt(G, grussVon(G), w());
+    await winktUnd(b, G, () => sagt(G, grussVon(G), w()));
     await sagt(G, 'gast.A1', w());
     await schauen(b, kr, G);
     await sagt('eule', 'gast.A2', w());
@@ -101,8 +100,7 @@ export async function morgen(r, kr, merk, zufall, spiel = null) {
   } else {
     await schauen(b, kr, G);
     await sagt('eule', 'gast.B1', w());
-    await b.geste(G, 'winken');
-    await sagt(G, grussVon(G), w());
+    await winktUnd(b, G, () => sagt(G, grussVon(G), w()));
     await sagt('eule', 'gast.B4', w());
     await spielerGruesst();
     await sagt(G, 'gast.B2', w());

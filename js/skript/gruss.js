@@ -20,6 +20,11 @@ export function merkeGruesse(s, zufall) {
 // kommt das nächste Wort des Musters.
 export const grussVon = (figur, art = 'gruss') => `${art}.${stand?.gruesse ? sprich(stand.gruesse, tier(figur), art) : tier(figur)}`;
 
+// Wer winkt und dabei grüßt, fängt mit beidem zugleich an: Erst zu winken und dann zu sprechen hielt jeden
+// Gruß gut eine Sekunde auf. Der Wink wird zuerst aufgerufen, damit man ihn sieht, bevor jemand spricht.
+// sag: () => Promise, der Satz (oder mehrere nacheinander).
+export const winktUnd = (b, wer, sag) => Promise.all([b.geste(wer, 'winken'), sag()]);
+
 // Mehrere grüßen nacheinander, jeder mit seinem Wort. sag: (Figur, Schlüssel) => Promise.
 export async function gruessen(sag, wer, art = 'gruss') {
   for (const w of wer.filter(Boolean)) await sag(w, grussVon(w, art));

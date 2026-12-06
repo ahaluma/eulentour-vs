@@ -4,6 +4,13 @@ Was sich für Kinder, Eltern und Mitarbeitende geändert hat, neueste zuerst. Da
 
 ## Unveröffentlicht
 
+### Weniger Warten bei Nebensachen
+
+- Schauen alle zu jemandem hin oder wieder nach vorn, drehen sie den Kopf fast gleichzeitig statt einer nach dem anderen.
+- Am Eiswagen geht ein Spielplatzkind schon los, während es „Danke schön“ sagt, und der Verkäufer ruft den Nächsten, während die Schlange noch vorrückt.
+- Wer winkt und dabei grüßt oder sich verabschiedet, tut beides zugleich, statt erst zu winken und dann zu sprechen. Die Grüße selbst bleiben einzeln hörbar, weil das Begrüßungs-Rätsel an ihnen hängt.
+- Über die Brücke am Bach gehen Gast und Spieler zusammen, der Spieler ein Stück dahinter.
+
 ### Picknick und Kinderzimmer: wechselnde Dinge
 
 - Beim Picknick gibt es nicht mehr nur Kekse oder Weintrauben, sondern eine von sieben Sorten: dazu Erdbeeren, Kirschen, Heidelbeeren, Apfelstücke und Mandarinenstücke. Dieselbe Sorte kommt frühestens nach zwei anderen Besuchen wieder. Ablauf, Fragen und Gespräche bleiben gleich.

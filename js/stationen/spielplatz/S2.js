@@ -14,7 +14,7 @@ import { tier } from '../../besetzung.js';
 import { dreiKarten, wertungZaehlen } from '../picknick/gespraech.js';
 import { hoere, werteAntwort } from '../picknick/teile/fragen.js';
 import saetze from './saetze.js';
-import { gruessen, grussVon } from '../../skript/gruss.js';
+import { gruessen, grussVon, winktUnd } from '../../skript/gruss.js';
 import { regieVon, spielVon, raetselHier, gruessRaetsel } from '../raetsel.js';
 import { zweiSeiten, hatZweiSeiten, rolle } from '../erstklasse.js';
 import { geld, glas } from '../erstklasse-alltag.js';
@@ -93,13 +93,25 @@ async function ankommen(k, lage) {
 // ---------- Teil 2: Anstellen und warten
 
 // Der Verkäufer ruft den Nächsten. Wer vorn steht, bekommt sein Eis und geht, alle rücken vor.
-async function bediene(k, t) {
+// Die Spielplatzkinder gehören nicht zur Gruppe; das Kind wartet hier nur. Darum geht, wer sein Eis hat,
+// schon los, während er „Danke“ sagt, und der Verkäufer ruft den Nächsten, während die Schlange noch
+// vorrückt. unterwegs: das Vorrücken des vorigen Kindes. Liefert { geht }, das Vorrücken dieses Kindes.
+async function bediene(k, t, unterwegs = null) {
   const { b } = k, kind = t.reihe.shift();
   await sagt(k, t.V, 'e.bitte');
+  await unterwegs;
   const d = await b.hole('eis', 'halter:1', { i: eis(Math.floor(k.zufall() * 3), 1) });
   await b.nimm(kind, d);
+  const geht = Promise.all([b.geheZu(kind, 'hinten'), ruecke(k)]);
   await sagt(k, kind, 'e.danke');
-  await Promise.all([b.geheZu(kind, 'hinten'), ruecke(k)]);
+  return { geht };
+}
+
+// Bedient, bis fertig() gilt, und wartet am Ende, bis die Schlange steht: Danach wird sie gelesen.
+async function bedieneBis(k, t, fertig) {
+  let unterwegs = null;
+  while (!fertig()) ({ geht: unterwegs } = await bediene(k, t, unterwegs));
+  await unterwegs;
 }
 
 // Wer an der Stelle p steht, mit seinem Namen: „An dritter Stelle steht der Hase.“ Spieler und Eule sagen es anders.
@@ -198,10 +210,10 @@ async function warten(k, lage) {
     while (offen.length && t.gefragt < FRAGEN_MAX) if (await IN_DER_SCHLANGE[offen.shift()](k, t)) { await schautAuf(k); return; }
   };
   await stell();
-  await bediene(k, t);
+  await (await bediene(k, t)).geht;
   t.bedient = true;
   await stell();
-  while (!t.gruppe.includes(t.reihe[0])) await bediene(k, t);
+  await bedieneBis(k, t, () => t.gruppe.includes(t.reihe[0]));
   await sagt(k, S, 'e.wirDran');
   await schautAuf(k);
 }
@@ -456,7 +468,7 @@ async function bank(k, lage) {
   // Wir gehen zur Bank. Wer hinter uns stand, rückt vor und bekommt sein Eis.
   t.reihe = t.reihe.filter((w) => !t.gruppe.includes(w));
   await Promise.all([alleGehen(k, (w, i) => `bank:${i}`), ruecke(k)]);
-  while (t.reihe.length) await bediene(k, t);
+  await bedieneBis(k, t, () => !t.reihe.length);
   await sagt(k, 'G', 'e.kalt');
   await sagt(k, S, 'e.meins', { Sorte: sorte(t.sorte) });
   // Der Gast hat schon eine Kugel gegessen: Wer hat mehr?
@@ -515,8 +527,7 @@ const kaugummi = (k) => glas(k, { e13: 'S2.glas', ort: VOR_BANK[1], orte: VOR_BA
 async function weiter(k, lage) {
   const { b } = k, t = lage.t;
   // Der Verkäufer verabschiedet sich, und alle verabschieden ihn.
-  await b.geste(t.V, 'winken');
-  await gruessen((w, s) => sagt(k, w, s), [t.V, S, t.gast, 'eule'], 'tschuess');
+  await winktUnd(b, t.V, () => gruessen((w, s) => sagt(k, w, s), [t.V, S, t.gast, 'eule'], 'tschuess'));
   await gleichzeitig(k, [...t.sorten, ...t.theke], (d) => b.packe(d, 'wagen', { ms: 150 }), 60);
   Object.assign(t, { sorten: [], theke: [] });
   await b.wandle(t.wagen, 'eiswagenzu');

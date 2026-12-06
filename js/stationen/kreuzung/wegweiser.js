@@ -4,7 +4,7 @@
 import { SPIELER } from '../../lernstand.js';
 import { satz, ALLGEMEIN, anDich } from '../../skript/saetze.js';
 import RAETSEL from '../../skript/raetsel-saetze.js';
-import { grussVon } from '../../skript/gruss.js';
+import { grussVon, winktUnd } from '../../skript/gruss.js';
 import { neueRede, merkeRede, redner } from '../../skript/redeanteil.js';
 import saetze from './saetze.js';
 import { daumenBild } from '../../quer/dinge.js';
@@ -174,11 +174,8 @@ export class Wegweiser {
   async abschied() {
     const { b, r, kr } = this, G = kr.gast && kr.da.includes(kr.gast) ? kr.gast : null;
     if (G) {
-      await b.geste(G, 'winken');
-      await r.sagt(G, 'heim.gast');
-      await r.sagt(G, grussVon(G, 'tschuess'));
-      await b.geste(S, 'winken');
-      await r.sagt(S, grussVon(S, 'tschuess'));
+      await winktUnd(b, G, async () => { await r.sagt(G, 'heim.gast'); await r.sagt(G, grussVon(G, 'tschuess')); });
+      await winktUnd(b, S, () => r.sagt(S, grussVon(S, 'tschuess')));
       await r.sagt('eule', 'heim.gastEule');
       await b.geheZu(G, 'rechts');
       kr.da = kr.da.filter((x) => x !== G);
