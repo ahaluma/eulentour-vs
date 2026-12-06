@@ -78,6 +78,16 @@ export default {
       "fragen": [
         "R3·An"
       ]
+    },
+    {
+      "id": "teich-9",
+      "handlung": "Eine Schar Enten landet weit draußen.",
+      "lage": "Zu viele zum schnellen Zählen.",
+      "fragen": [
+        "Z22·Er",
+        "Z22·Vo",
+        "Z22·Pr"
+      ]
     }
   ]
 };

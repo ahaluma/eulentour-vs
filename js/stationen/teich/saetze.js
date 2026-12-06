@@ -2,6 +2,7 @@
 // Bitten an ihn. Platzhalter: {name} der Spieler, {n} und {Z} Zahlen, {a} und {b} zwei Teilmengen,
 // {te} eine Ordnungszahl („dritte“).
 import ERSTE_KLASSE from '../erstklasse-saetze.js';
+import VORSCHULE from '../vorschule-saetze.js';
 
 import { gruppiere, uebersetze } from '../../skript/saetze.js';
 import EN from './saetze.en.js';
@@ -10,6 +11,7 @@ import { KLEIN, GROSS, SCHULE } from './saetze-alter.js';
 
 export default uebersetze(gruppiere({
   ...ERSTE_KLASSE,
+  ...VORSCHULE,
   // ---------- T1 Teil 1: Ankommen, die Enten kommen
   'ankommen.A1': ['Da ist der Teich. Die Enten sind weit draußen.'], 'ankommen.A2': ['Ich sehe sie. Dort draußen schwimmen sie.'],
   'ankommen.A3': ['Ich habe Brot dabei.'], 'ankommen.A4': ['{Schau|Schaut}, sie kommen schon.'],

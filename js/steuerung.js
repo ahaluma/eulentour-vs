@@ -34,11 +34,24 @@ const TAG = 24 * 60 * 60 * 1000;
 
 // Der Wissensstand: je Fähigkeit die letzten Antworten, mehr nicht.
 //   wissen[faehigkeit] = [{ r: 1|0, p: 'Er', tag: '2026-12-04' }, …]   höchstens MERKEN, die neueste zuletzt
+// Dazu, nur wo es zutrifft, drei Merkzeichen:
+//   z: 1  die Frage hatte nur zwei Möglichkeiten (Ja/Nein, zwei Karten): Raten gelingt zur Hälfte
+//   l: 1  richtig, aber langsam (erst nach dem ganzen Zeitrahmen, js/schaetzung.js LANGSAM)
+//   k: 1  falsch, aber selbst verbessert (Art 'k')
+//   v: 1  falsch und vorschnell: schneller als das halbe Tempo des Kindes, eher getippt als gedacht
 export const MERKEN = 8;
 // Sicher: von den letzten vier Antworten mindestens drei richtig, an mindestens zwei Tagen (wie A11).
+// Hatte mindestens die Hälfte davon nur zwei Möglichkeiten, braucht es vier von fünf, weil Raten dort zur Hälfte
+// gelingt (bloßes Raten schafft drei von vier in fast jedem dritten Fall). Ist nur eine solche Antwort dabei,
+// müssen die anderen ohnehin gekonnt sein.
+// Langsame Antworten zählen nicht als richtig.
 export const SICHER = { aus: 4, richtig: 3, tage: 2 };
-// Wackelt: die letzten zwei Antworten falsch. Dann gilt die Fähigkeit nicht mehr als gekonnt.
+export const SICHER_ZWEI = { aus: 5, richtig: 4, tage: 2 };
+// Wackelt: die letzten zwei echten Fehler hintereinander. Vorschnelles Tippen zählt dabei nicht mit, und wer
+// sich selbst verbessert hat, hat keinen echten Fehler gemacht. Dann gilt die Fähigkeit nicht mehr als gekonnt.
 export const WACKELT = 2;
+// Antwortformen des Katalogs mit nur zwei Möglichkeiten.
+export const ZWEI = new Set(['JN', 'A2']);
 
 const zm = Object.fromEntries(zustandsmodelle.map((z) => [z.vorhaben, z]));
 const RANG = { Ma: 0, Er: 0, Vo: 1, Pr: 1, An: 2 };
@@ -117,18 +130,25 @@ export const zaehlenGeprueft = (m, anker = {}) => fertig(ankerStand(m, anker).za
 export function wieSteht(wissen = {}, faehigkeit) {
   const a = wissen[faehigkeit] ?? [];
   if (!a.length) return 'neu';
-  const letzte = a.slice(-SICHER.aus);
-  const tage = new Set(letzte.filter((x) => x.r).map((x) => x.tag));
-  if (letzte.filter((x) => x.r).length >= SICHER.richtig && tage.size >= SICHER.tage) return 'sicher';
-  if (a.length >= WACKELT && a.slice(-WACKELT).every((x) => !x.r)) return 'wackelt';
+  const regel = a.slice(-SICHER.aus).filter((x) => x.z).length * 2 >= SICHER.aus ? SICHER_ZWEI : SICHER;
+  const gezaehlt = a.slice(-regel.aus).filter((x) => x.r && !x.l);
+  if (gezaehlt.length >= regel.richtig && new Set(gezaehlt.map((x) => x.tag)).size >= regel.tage) return 'sicher';
+  const ohneVorschnell = a.filter((x) => !x.v);
+  if (ohneVorschnell.length >= WACKELT && ohneVorschnell.slice(-WACKELT).every((x) => !x.r && !x.k)) return 'wackelt';
   return 'uebt';
 }
 
 // Trägt eine Antwort in den Wissensstand ein (jede gewertete Frage, auch Ankerfragen). Gibt einen neuen Stand zurück.
-export function merkeWissen(m, wissen, frageId, richtig, tag) {
+//   wie  { langsam, art, vorschnell }: wie die Antwort kam (siehe die Merkzeichen oben); ohne Angabe nichts davon
+export function merkeWissen(m, wissen, frageId, richtig, tag, { langsam = false, art = null, vorschnell = false } = {}) {
   const q = m.frage[frageId];
   const alt = wissen[q.faehigkeit] ?? [];
-  return { ...wissen, [q.faehigkeit]: [...alt, { r: richtig ? 1 : 0, p: q.perspektive, tag }].slice(-MERKEN) };
+  const eintrag = { r: richtig ? 1 : 0, p: q.perspektive, tag };
+  if (ZWEI.has(q.antwort)) eintrag.z = 1;
+  if (richtig && langsam) eintrag.l = 1;
+  if (!richtig && art === 'k') eintrag.k = 1;
+  if (!richtig && vorschnell) eintrag.v = 1;
+  return { ...wissen, [q.faehigkeit]: [...alt, eintrag].slice(-MERKEN) };
 }
 
 // Welche Frage des neuen Modells eine Antwort im laufenden Spiel war. Die Stationen melden noch den bisherigen
@@ -165,11 +185,12 @@ export function lernschritt(stand, key, m = modell) {
 // (stand.wissen, stand.anker). Gibt die Frage zurück, oder null, wenn es sie im Modell nicht gibt.
 //   frage  die Frage des Modells, wenn die Steuerung sie selbst gewählt hat (Schritt mit modellFrage); sie gilt,
 //          wenn Lernschritt und Perspektive passen. Sonst wird sie aus key, Perspektive und Satz bestimmt.
-export function merkeImStand(m, stand, { frage = null, key, perspektive, richtig, text, tag }) {
+//   langsam, art, vorschnell  wie die Antwort kam (merkeWissen)
+export function merkeImStand(m, stand, { frage = null, key, perspektive, richtig, text, tag, langsam = false, art = null, vorschnell = false }) {
   const passt = frage && m.frage[frage]?.perspektive === perspektive && m.faehigkeit[m.frage[frage].faehigkeit].frueher === key;
   const q = passt ? frage : frageAusFrueher(m, { key, perspektive, text });
   if (!q) return null;
-  stand.wissen = merkeWissen(m, stand.wissen ?? {}, q, richtig, tag);
+  stand.wissen = merkeWissen(m, stand.wissen ?? {}, q, richtig, tag, { langsam, art, vorschnell });
   stand.anker = merkeAnker(m, stand.anker ?? {}, q, richtig);
   return q;
 }

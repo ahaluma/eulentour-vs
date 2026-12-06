@@ -558,6 +558,27 @@ export default [
     "szene": "Die Eule tippt sichtbar, lässt manchmal eins aus oder tippt eins doppelt."
   },
   {
+    "faehigkeit": "Z22",
+    "perspektive": "Er",
+    "antwort": "A3",
+    "satz": "„Wie viele {D} sind das ungefähr: fünf, zehn oder zwanzig?“",
+    "szene": "Zu viele Dinge, um sie schnell zu zählen; drei Zahlenkarten fünf, zehn, zwanzig. Danach zählt die Eule nach."
+  },
+  {
+    "faehigkeit": "Z22",
+    "perspektive": "Vo",
+    "antwort": "A3",
+    "satz": "„Gleich kommen noch einmal so viele. Wie viele sind es dann ungefähr?“",
+    "szene": "Ungefähr fünf oder zehn Dinge; gleich kommen noch einmal so viele. Drei Zahlenkarten fünf, zehn, zwanzig."
+  },
+  {
+    "faehigkeit": "Z22",
+    "perspektive": "Pr",
+    "antwort": "JN",
+    "satz": "„Der Gast sagt: Das sind ungefähr zwanzig. Stimmt das?“",
+    "szene": "Viele Dinge und eine Behauptung, die weit daneben liegt oder passt. Danach zählt die Eule nach."
+  },
+  {
     "faehigkeit": "M1",
     "perspektive": "Ma",
     "antwort": "H",
@@ -1052,6 +1073,27 @@ export default [
     "antwort": "A3",
     "satz": "„Wie viele Schritte ist der Weg lang?“",
     "szene": "Andere Einheit (Fußspuren) und ein Weg."
+  },
+  {
+    "faehigkeit": "G6",
+    "perspektive": "Er",
+    "antwort": "A3",
+    "satz": "„Was machen wir zuerst?“",
+    "szene": "Drei Dinge aus einem Ablauf (Eierkarton, Backform, Kuchenstück) liegen durcheinander. Danach legt die Eule sie der Reihe nach."
+  },
+  {
+    "faehigkeit": "G6",
+    "perspektive": "Vo",
+    "antwort": "A3",
+    "satz": "„Das haben wir schon gemacht. Was kommt als Nächstes?“",
+    "szene": "Dieselben drei Dinge; der erste Schritt ist genannt."
+  },
+  {
+    "faehigkeit": "G6",
+    "perspektive": "Pr",
+    "antwort": "JN",
+    "satz": "„Die Eule sagt: Zuerst essen wir den Kuchen, dann backen wir ihn. Stimmt das?“",
+    "szene": "Zwei Schritte in richtiger oder vertauschter Reihenfolge."
   },
   {
     "faehigkeit": "E1",

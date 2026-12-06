@@ -3,6 +3,7 @@
 // {Essen} das Gericht, {wo} ein Ort mit Lagewort, {gast} der versteckte Gast. a.* gehört zum Aufräumen, v.* zum Verstecken, b.* zum Backen,
 // t.* zum Essen am Tisch, z.* zu allen.
 import ERSTE_KLASSE from '../erstklasse-saetze.js';
+import VORSCHULE from '../vorschule-saetze.js';
 
 import { gruppiere, uebersetze } from '../../skript/saetze.js';
 import EN from './saetze.en.js';
@@ -11,6 +12,7 @@ import { KLEIN, GROSS, SCHULE } from './saetze-alter.js';
 
 export default uebersetze(gruppiere({
   ...ERSTE_KLASSE,
+  ...VORSCHULE,
   'zahl': ['{Z}.'], 'stimmt': ['{du}Stimmt das?'],
 
   // ---------- Hereinkommen und Gehen

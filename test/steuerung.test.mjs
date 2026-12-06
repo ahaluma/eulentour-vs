@@ -64,6 +64,35 @@ test('Wissensstand: neu, übt, sicher erst an zwei Tagen, wackelt nach zwei Fehl
   assert.deepEqual(w['Z6-5'].at(-1), { r: 0, p: 'Er', tag: 't11' });
 });
 
+test('Wissensstand: zwei Möglichkeiten brauchen vier von fünf, Langsames zählt nicht', () => {
+  const mit = (...r) => r.map(([richtig, tag, extra = {}]) => ({ r: richtig, p: 'Pr', tag, ...extra }));
+  // Drei von vier reichen bei drei Karten, bei Ja/Nein nicht.
+  assert.equal(wieSteht({ f: mit([1, 'a'], [0, 'a'], [1, 'b'], [1, 'b']) }, 'f'), 'sicher');
+  assert.equal(wieSteht({ f: mit([1, 'a', { z: 1 }], [0, 'a', { z: 1 }], [1, 'b', { z: 1 }], [1, 'b', { z: 1 }]) }, 'f'), 'uebt');
+  assert.equal(wieSteht({ f: mit([1, 'a', { z: 1 }], [0, 'a', { z: 1 }], [1, 'b', { z: 1 }], [1, 'b', { z: 1 }], [1, 'c', { z: 1 }]) }, 'f'), 'sicher');
+  // Eine langsame Antwort ist richtig, zählt aber nicht für „sicher“.
+  assert.equal(wieSteht({ f: mit([1, 'a'], [1, 'a', { l: 1 }], [1, 'b'], [0, 'b']) }, 'f'), 'uebt');
+  // merkeWissen setzt die Merkzeichen nach der Frage und nach dem, wie die Antwort kam.
+  const jn = m.fragen.find((q) => q.antwort === 'JN');
+  const a3 = m.fragen.find((q) => q.antwort === 'A3');
+  assert.equal(merkeWissen(m, {}, jn.id, true, 'a')[jn.faehigkeit].at(-1).z, 1);
+  assert.equal(merkeWissen(m, {}, a3.id, true, 'a')[a3.faehigkeit].at(-1).z, undefined);
+  assert.equal(merkeWissen(m, {}, a3.id, true, 'a', { langsam: true })[a3.faehigkeit].at(-1).l, 1);
+  assert.equal(merkeWissen(m, {}, a3.id, false, 'a', { art: 'k', vorschnell: true })[a3.faehigkeit].at(-1).k, 1);
+  assert.equal(merkeWissen(m, {}, a3.id, false, 'a', { vorschnell: true })[a3.faehigkeit].at(-1).v, 1);
+});
+
+test('Wissensstand: wackelt nur bei echten Fehlern', () => {
+  const mit = (...r) => r.map(([richtig, tag, extra = {}]) => ({ r: richtig, p: 'Er', tag, ...extra }));
+  assert.equal(wieSteht({ f: mit([1, 'a'], [0, 'b'], [0, 'b']) }, 'f'), 'wackelt');
+  // Vorschnell getippt: zählt nicht als Fehler für das Wackeln.
+  assert.equal(wieSteht({ f: mit([1, 'a'], [0, 'b', { v: 1 }], [0, 'b', { v: 1 }]) }, 'f'), 'uebt');
+  assert.equal(wieSteht({ f: mit([1, 'a'], [0, 'b'], [0, 'b', { v: 1 }]) }, 'f'), 'uebt');
+  assert.equal(wieSteht({ f: mit([0, 'a'], [0, 'b'], [0, 'b', { v: 1 }]) }, 'f'), 'wackelt');
+  // Selbst verbessert ist kein echter Fehler.
+  assert.equal(wieSteht({ f: mit([1, 'a'], [0, 'b', { k: 1 }], [0, 'b']) }, 'f'), 'uebt');
+});
+
 test('Der Wissensstand ist stärker als Alter und Ankerprobe', () => {
   const sicher = antworten([1, 'a'], [1, 'b'], [1, 'b']);
   const kann = koennen(m, { alter: 3, wissen: { 'Z8-mehr-5': sicher } });

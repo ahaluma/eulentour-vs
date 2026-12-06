@@ -306,4 +306,23 @@ export default {
     gross: ['Das sind viele. Hat {Wer} jedes einmal gezählt?', '{Wer} zeigt beim Zählen auf die {D}. Hat {Wer} jedes einmal gezählt?'],
     schule: ['Schau {Wer} beim Zählen genau zu. Hat {Wer} jedes {D} genau einmal gezählt?', '{Wer} zählt alle {D}. Hat {Wer} jedes genau einmal gezählt?'],
   },
+  // Z22 Ungefähr schätzen. Begriffe: wie viele (Er), keine (Pr). Die Karten sind immer fünf, zehn und zwanzig.
+  'Z22·Er': {
+    klein: ['Wie viele {D} sind das ungefähr?', 'Ungefähr wie viele {D}?'],
+    mittel: ['Wie viele {D} sind das ungefähr? Fünf, zehn oder zwanzig?', 'Nur schauen, ohne zählen: Wie viele sind das ungefähr?'],
+    gross: ['Ohne zu zählen: Wie viele {D} sind das ungefähr?', 'Schau nur kurz hin. Wie viele {D} sind das ungefähr?'],
+    schule: ['Ohne zu zählen: Sind das ungefähr fünf, zehn oder zwanzig? Wie viele?', 'Schätz einmal, ohne zu zählen. Wie viele {D} sind das ungefähr?'],
+  },
+  'Z22·Vo': {
+    klein: ['Noch mal so viele. Wie viele ungefähr?', 'Gleich doppelt. Wie viele ungefähr?'],
+    mittel: ['Gleich kommen noch einmal so viele. Wie viele sind es dann ungefähr?', 'Noch einmal so viele kommen. Wie viele sind es dann ungefähr?'],
+    gross: ['Gleich kommen noch einmal so viele {D}. Wie viele sind es dann ungefähr?', 'Noch einmal so viele {D} kommen. Wie viele sind es dann ungefähr?'],
+    schule: ['Gleich landen noch einmal so viele {D}. Wie viele sind es dann ungefähr?', 'Stell dir vor, es kommen noch einmal so viele {D}. Wie viele sind es dann ungefähr?'],
+  },
+  'Z22·Pr': {
+    klein: ['{Wer} sagt: ungefähr {n}. Stimmt das?', '{Wer} meint: so {n}. Stimmt das?'],
+    mittel: ['{Wer} sagt: Das sind ungefähr {n}. Stimmt das?', '{Wer} schaut kurz hin: ungefähr {n}. Stimmt das?'],
+    gross: ['{Wer} schaut nur kurz hin und sagt: ungefähr {n}. Stimmt das?', '{Wer} schätzt, ohne zu zählen: ungefähr {n}. Stimmt das?'],
+    schule: ['{Wer} schätzt, ohne zu zählen, und sagt: ungefähr {n}. Stimmt das?', '{Wer} behauptet: Das sind ungefähr {n} {D}. Stimmt das?'],
+  },
 };

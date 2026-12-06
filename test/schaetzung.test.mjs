@@ -142,6 +142,17 @@ test('Spielfluss: zügig bei schnellem eigenem Tempo und meist richtig, ruhig be
   assert.equal(S.spielfluss(L.leererStand('Ben')), 'normal');
 });
 
+test('Vorschnell: ein Fehler schneller als das halbe eigene Tempo, erst wenn das Tempo bekannt ist', () => {
+  const s = neu(5);
+  assert.equal(S.vorschnell(s, { richtig: false, ms: 300, antwortart: 'tippen' }), false); // Tempo noch unbekannt
+  s.schaetzung.bereiche.raum.staerke = 6;
+  for (let i = 0; i < 6; i += 1) ein(s, 'R1', true, { ms: 2000, antwortart: 'tippen' });
+  assert.equal(S.vorschnell(s, { richtig: false, ms: 900, antwortart: 'tippen' }), true);
+  assert.equal(S.vorschnell(s, { richtig: false, ms: 1100, antwortart: 'tippen' }), false);
+  assert.equal(S.vorschnell(s, { richtig: true, ms: 300, antwortart: 'tippen' }), false);
+  assert.equal(S.vorschnell(s, { richtig: false, antwortart: 'tippen' }), false);
+});
+
 test('Spielfluss: Pausen und Warten je Stufe, die Sprache bleibt gleich', async () => {
   const { takt, dauer } = await import('../js/quer/werkzeug.js');
   const vorher = { ...takt };

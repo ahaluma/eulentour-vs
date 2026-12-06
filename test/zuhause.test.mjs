@@ -45,8 +45,9 @@ async function besuch(id, { saat = 1, kind = [], antwort = stumm, gast = 'hase',
   if (!vorher) nachAlter(inhalt, stand, alter);
   let lage;
   const rahmen = ZUHAUSE[id].rahmen, vorhaben = inhalt.vorhaben[id], b = attrappeQuer(Array.from({ length: 300 }, () => (m, a) => antwort(m, a, lage)));
-  // 'alle' meint die Schritte ohne den Stoff der ersten Klasse; den prüft test/erstklasse.test.mjs.
-  const erste = (s) => s.fragen.some((fr) => inhalt.faehigkeit[fr.split('·')[0]].klasse === 1);
+  // 'alle' meint die Schritte ohne die eingeschobenen Szenen: den Stoff der ersten Klasse prüft
+  // test/erstklasse.test.mjs, Schätzen und Reihenfolge (Z22, G6) test/vorschule.test.mjs.
+  const erste = (s) => s.fragen.some((fr) => inhalt.faehigkeit[fr.split('·')[0]].klasse === 1 || ['Z22', 'G6'].includes(fr.split('·')[0]));
   const eigen = kind === 'alle' ? vorhaben.schritte.filter((s) => !erste(s)).map((s) => s.id) : kind.map((x) => `${id}.${x}`);
   const schritte = vorhaben.schritte.map((s, i) => {
     const fr = frage[s.id.split('.')[1]] ?? s.fragen[(saat + i) % s.fragen.length], [f, p] = fr.split('·'), fa = inhalt.faehigkeit[f];

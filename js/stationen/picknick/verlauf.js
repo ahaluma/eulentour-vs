@@ -14,7 +14,7 @@ import saetze from './saetze.js';
 import { losePicknick, gedaechtnis, anzahl } from './besuch.js';
 import { ankommen, decke } from './teile/ankommen.js';
 import { auspacken, tablett } from './teile/auspacken.js';
-import { erste, verteilen, zehnerHeute } from './teile/verteilen.js';
+import { erste, verteilen, zehnerHeute, schaetzenHeute, schaetzMenge } from './teile/verteilen.js';
 import { reden } from './teile/reden.js';
 import { essen } from './teile/essen.js';
 import { aufraeumen, weiter } from './teile/aufraeumen.js';
@@ -34,6 +34,8 @@ export default {
     Object.assign(lage.pk, { merk: gedaechtnis(besuch.stand), zufall: besuch.zufall, heute: besuch.tag?.datum ?? null });
     // Erste Klasse (E1): Für „Zehner bündeln“ liegen elf bis neunzehn Stück auf dem Tablett.
     if (zehnerHeute(besuch)) lage.pk.menge = 11 + Math.floor(besuch.zufall() * 9);
+    // Schätzen (Z22): ungefähr zehn oder ungefähr zwanzig.
+    else if (schaetzenHeute(besuch)) lage.pk.menge = schaetzMenge(besuch.zufall);
   },
 
   // Der Anfangszustand, ohne dass Zeit vergeht: Alle warten links außerhalb des Bildes mit ihren Sachen.

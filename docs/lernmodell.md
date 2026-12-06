@@ -5,9 +5,9 @@ Was das Kind lernt, wie das Spiel weiß, was es schon kann, und wie es die näch
 ## Überblick
 
 ```
-Fähigkeit (55)  ──  Zahlenraum (3, 5, 10)  ──►  Lernschritt (79), etwa „Z5@3“ oder „M3“
+Fähigkeit (57)  ──  Zahlenraum (3, 5, 10)  ──►  Lernschritt (81), etwa „Z5@3“ oder „M3“
      │
-     └─ Perspektiven Ma Er Vo Pr An  ──►  Frage (196), etwa „Z16·Vo“: Antwortform und Satzvorlage
+     └─ Perspektiven Ma Er Vo Pr An  ──►  Frage (202), etwa „Z16·Vo“: Antwortform und Satzvorlage
                                               │
 Vorhaben ── Schritt ── Varianten ◄────────────┘   (inhalt/welt.js)
 ```
@@ -21,7 +21,7 @@ Zwei Modelle liefen bisher nebeneinander und ergänzten sich:
 
 ## Bereiche und Fähigkeiten
 
-Vier Bereiche: **Zahl und Menge** (32 Fähigkeiten, der Kern), **Muster** (8), **Raum und Form** (9), **Größen und Messen** (6). Dazu kommt in der Schätzung ein fünfter Bereich **Begriffe** für Wörter wie „mehr“ oder „hinter“.
+Vier Bereiche: **Zahl und Menge** (33 Fähigkeiten, der Kern), **Muster** (8), **Raum und Form** (9), **Größen und Messen** (7). Dazu kommt in der Schätzung ein fünfter Bereich **Begriffe** für Wörter wie „mehr“ oder „hinter“.
 
 Jede Fähigkeit hat:
 
@@ -68,6 +68,7 @@ Der kleinere Zahlenraum derselben Fähigkeit ist immer Vorstufe des größeren. 
 | Z19 | Unterschied | Zahl | 5 | Konzept | 6 (bis 3), 6 (bis 5), 6 (bis 10) | Z8, Z15 | Ma Er Vo Pr An | 3, 5, 10 | T1, S2, H1, H3, B2 |
 | Z20 | Ziffern ¹ | Zahl | 5 | Konzept | 5,5 | Z6@10 | Ma Er Pr An | – | W1, S3, H3 |
 | Z21 | Zählen bis 20 ¹ | Zahl | 5 | Ablauf | 6 | Z3@10, Z4@10, Z5@10 | Ma Pr | – | PK, T1, W1, H3 |
+| Z22 | Ungefähr schätzen ¹ | Zahl | 4 | Konzept | 5 | Z1, Z6@5 | Er Vo Pr | – | PK, T1 |
 | M1 | Sortieren | Muster | 1 | Konzept | 3 | – | Ma Er Pr An | – | W1, H2, B1 |
 | M2 | Muster nachlegen | Muster | 2 | Ablauf | 3,5 | M1 | Ma Pr | – | W1 |
 | M3 | AB-Muster fortsetzen | Muster | 2 | Konzept | 4 | M2 | Ma Er Vo Pr | – | W1, S2 |
@@ -86,6 +87,7 @@ Der kleinere Zahlenraum derselben Fähigkeit ist immer Vorstufe des größeren. 
 | G3 | Gewicht vergleichen | Größen | 2 | Konzept | 4 | – | Er Vo Pr An | – | S4, H3 |
 | G4 | Inhalt vergleichen | Größen | 3 | Konzept | 4,5 | Z1 | Er Vo Pr An | – | S4, H1 |
 | G5 | Mit Einheiten messen | Größen | 5 | Konzept | 5,5 | G1, Z6@10 | Ma Er Vo Pr An | – | T2, W1 |
+| G6 | Was zuerst, was dann | Größen | 2 | Konzept | 4 | – | Er Vo Pr | – | H1, H3 |
 
 #### Stoff der ersten Klasse (`klasse: 1`)
 
@@ -260,7 +262,7 @@ Die neueren Stationen (Verlauf-Format) fragen über eigene Hilfen (`frage` in `s
 
 ## Die Mathe-Wortliste
 
-Die Eule benutzt immer dieselben Wörter für dasselbe (`inhalt/woerter.js`, mit der Fähigkeit, in der ein Wort eingeführt wird): mehr, weniger (Z1) · eins bis zehn (Z3) · wie viele (Z6) · gleich viele (Z8) · dazu, jetzt (Z16) · weg, übrig (Z17) · erster, zweiter, dritter, letzter (Z11) · gleich, jeder (Z12) · zusammen, und (Z14) · als Nächstes (M3) · fehlt (M4) · auf, unter, in, neben (R1) · vor, hinter, zwischen (R2) · links, rechts (R3) · Kreis, Dreieck, Quadrat, Rechteck (R4) · länger, kürzer, gleich lang (G1) · schwerer, leichter (G3).
+Die Eule benutzt immer dieselben Wörter für dasselbe (`inhalt/woerter.js`, mit der Fähigkeit, in der ein Wort eingeführt wird): mehr, weniger (Z1) · eins bis zehn (Z3) · wie viele (Z6) · gleich viele (Z8) · dazu, jetzt (Z16) · weg, übrig (Z17) · erster, zweiter, dritter, letzter (Z11) · gleich, jeder (Z12) · zusammen, und (Z14) · als Nächstes (M3) · fehlt (M4) · auf, unter, in, neben (R1) · vor, hinter, zwischen (R2) · links, rechts (R3) · Kreis, Dreieck, Quadrat, Rechteck (R4) · länger, kürzer, gleich lang (G1) · schwerer, leichter (G3) · ungefähr (Z22) · zuerst, dann, zum Schluss (G6).
 
 Zahlen sagt die Eule bis zwölf als Wort. Rechenzeichen gibt es nicht.
 

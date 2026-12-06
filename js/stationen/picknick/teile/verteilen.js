@@ -5,6 +5,7 @@ import { lernschritt } from '../../../steuerung.js';
 import { anzahl, stuecke, legeStueck, GESCHLECHT } from '../besuch.js';
 import { dreiKarten, wertungZaehlen, wertung } from '../gespraech.js';
 import { behauptung } from '../../erstklasse.js';
+import { SCHAETZ_KARTEN, UM, ungefaehr, schaetzBehauptung } from '../../vorschule.js';
 import { zahl } from '../../../sprache.js';
 import { fassungen, teil } from './bau.js';
 import { frage, sagt, zaehle, Z } from './fragen.js';
@@ -66,9 +67,38 @@ async function zehnerFrage(k, lage, p) {
   });
 }
 
+// Schätzen (Z22): Gehört dem Spieler heute „ungefähr schätzen“, liegen ungefähr zehn oder ungefähr zwanzig
+// Stück auf dem Tablett. Erst schätzt er, dann zählt die Eule nach; die erste Frage entfällt.
+export const SCHAETZEN = 'PK.schaetzen';
+export const schaetzenHeute = (k) => k.rollen.schritte.find((s) => s.id === SCHAETZEN && s.wer === 'kind')?.frage?.split('·')[1] ?? null;
+export const schaetzMenge = (zufall) => { const l = [...UM[10], ...UM[20]]; return l[Math.floor(zufall() * l.length)]; };
+
+async function schaetzFrage(k, lage, p) {
+  const pk = lage.pk, n = pk.menge, ziel = ungefaehr(n), dinge = stuecke(lage, 'tablett'), w = (x) => zahl(x) ?? String(x);
+  const nach = async () => {
+    await sagt(k, 'eule', 'vs.zaehlen');
+    await zaehle(k, 'eule', dinge);
+    await sagt(k, 'eule', n === ziel ? 'vs.genau' : 'vs.sind', { a: w(n), b: w(ziel) });
+  };
+  await sagt(k, 'eule', 'vs.pk.vor');
+  if (p === 'Pr') {
+    // Ohne Gast schätzt die Eule selbst.
+    const m = schaetzBehauptung(ziel, k.zufall);
+    await sagt(k, pk.gast ?? 'eule', 'vs.meint', { a: w(m) });
+    await frage(k, { fragt: 'eule', satz: 'vs.stimmt', antwort: { art: 'daumen', richtig: m === ziel }, wertung: wertung(k, SCHAETZEN, [['Z22', 'Pr']], n), passt: nach, zeige: nach });
+    return;
+  }
+  await frage(k, {
+    fragt: 'eule', satz: 'vs.wieviel', antwort: { art: 'karten', karten: SCHAETZ_KARTEN, richtig: ziel, sagt: (x) => ['vs.ungefaehr', { a: w(x) }] },
+    wertung: wertung(k, SCHAETZEN, [['Z22', 'Er']], n), passt: nach, zeige: nach,
+  });
+}
+
 async function ersteOderZehner(k, lage) {
   const p = zehnerHeute(k);
   if (p && lage.pk.menge > 10 && lage.pk.menge < 20) return zehnerFrage(k, lage, p);
+  const s = schaetzenHeute(k);
+  if (s && ['Er', 'Pr'].includes(s)) return schaetzFrage(k, lage, s);
   return ersteFrage(k, lage);
 }
 

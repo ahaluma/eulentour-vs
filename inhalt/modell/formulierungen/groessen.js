@@ -137,4 +137,23 @@ export default {
     gross: ['Auf dem Weg sind Fußspuren. Wie viele Schritte ist er lang?', 'Zähl die Fußspuren. Wie viele Schritte ist der Weg lang?'],
     schule: ['Der Weg ist mit Fußspuren gemessen. Wie viele Schritte ist er lang?', 'Zähl die Fußspuren auf dem Weg. Wie viele Schritte ist er lang?'],
   },
+  // G6 Was zuerst, was dann. Begriffe: keine (Er, Pr), als Nächstes (Vo)
+  'G6·Er': {
+    klein: ['Was machen wir zuerst?', 'Was kommt zuerst?'],
+    mittel: ['Was machen wir zuerst?', 'Schau dir die Sachen an. Was kommt zuerst?'],
+    gross: ['Hier liegt alles durcheinander. Was machen wir zuerst?', 'Schau dir die drei Sachen an. Womit fangen wir an?'],
+    schule: ['Alles liegt durcheinander. Womit fangen wir an, was kommt zuerst?', 'Überleg dir die Reihenfolge. Was machen wir ganz zuerst?'],
+  },
+  'G6·Vo': {
+    klein: ['Das ist fertig. Was als Nächstes?', 'Und was kommt als Nächstes?'],
+    mittel: ['Das haben wir schon gemacht. Was kommt als Nächstes?', 'Das ist fertig. Was machen wir als Nächstes?'],
+    gross: ['Das haben wir schon gemacht. Was kommt jetzt als Nächstes?', 'Der Anfang ist geschafft. Was machen wir als Nächstes?'],
+    schule: ['Den Anfang haben wir geschafft. Was kommt jetzt als Nächstes?', 'Das ist erledigt. Welcher Schritt kommt als Nächstes dran?'],
+  },
+  'G6·Pr': {
+    klein: ['{Wer} sagt: Erst essen, dann backen. Stimmt das?', '{Wer} meint: Erst backen, dann essen. Stimmt das?'],
+    mittel: ['{Wer} sagt: Zuerst essen wir, dann backen wir. Stimmt das?', '{Wer} meint: Zuerst backen, dann essen. Stimmt das?'],
+    gross: ['{Wer} sagt: Zuerst essen wir den Kuchen, dann backen wir ihn. Stimmt das?', '{Wer} ist sich sicher: Zuerst backen, dann essen. Stimmt das?'],
+    schule: ['{Wer} behauptet: Zuerst essen wir den Kuchen, danach backen wir ihn. Stimmt das?', '{Wer} erklärt die Reihenfolge: Zuerst backen, dann essen. Stimmt das?'],
+  },
 };

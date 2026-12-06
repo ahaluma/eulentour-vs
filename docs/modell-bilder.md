@@ -65,6 +65,7 @@ flowchart LR
   Z19_10["Z19-10<br/>Unterschied bis 10"]
   Z20["Z20<br/>Ziffern"]
   Z21["Z21<br/>Zählen bis 20"]
+  Z22["Z22<br/>Ungefähr schätzen"]
   E1["E1<br/>Zehner bündeln"]
   E2["E2<br/>Zehnerfreunde"]
   E3["E3<br/>Zahlenreihe bis 20"]
@@ -177,6 +178,8 @@ flowchart LR
   Z15_10 --> Z19_10
   Z6_10 --> Z20
   Z5_10 --> Z21
+  Z1_mehr --> Z22
+  Z6_5 --> Z22
   Z21 --> E1
   Z13 --> E1
   Z15_10 --> E2
@@ -257,6 +260,7 @@ flowchart LR
   G3["G3<br/>Gewicht vergleichen"]
   G4["G4<br/>Inhalt vergleichen"]
   G5["G5<br/>Mit Einheiten messen"]
+  G6["G6<br/>Was zuerst, was dann"]
   E11["E11<br/>Die Uhr: volle Stunden"]
   G1 --> G2
   Z1_mehr --> G4
@@ -278,7 +282,7 @@ flowchart LR
 | Vorhaben | Proben | Zustände ohne Zusammenführen (größte Probe) | zusammengeführt | im Bild | längster Weg | Fragen auf einem Weg | Fähigkeiten |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | [K1 Wer kommt mit?](#k1-wer-kommt-mit) | 4 | 105 | 83 | 14 | 7 | höchstens 5 | 15 |
-| [PK Picknick](#pk-picknick) | 5 | 64530 | 161 | 7 | 7 | höchstens 5 | 35 |
+| [PK Picknick](#pk-picknick) | 5 | 64530 | 161 | 7 | 7 | höchstens 5 | 36 |
 | [P3 Saft einschenken](#p3-saft-einschenken) | 2 | 35 | 35 | 10 | 5 | höchstens 3 | 1 |
 | [P5 Schmuck fürs Fest](#p5-schmuck-fürs-fest) | 2 | 111 | 111 | 14 | 7 | höchstens 5 | 6 |
 | [P6 Äpfel pflücken](#p6-äpfel-pflücken) | 3 | 488 | 130 | 22 | 11 | höchstens 5 | 16 |
@@ -286,12 +290,12 @@ flowchart LR
 | [S2 Eisstand](#s2-eisstand) | 3 | 151 | 151 | 30 | 15 | höchstens 5 | 16 |
 | [S3 Froschteich](#s3-froschteich) | 2 | 918 | 224 | 26 | 13 | höchstens 5 | 14 |
 | [S4 Wippe und Sandkasten](#s4-wippe-und-sandkasten) | 2 | 67 | 67 | 16 | 8 | höchstens 5 | 6 |
-| [T1 Enten füttern](#t1-enten-füttern) | 6 | 715 | 553 | 42 | 21 | höchstens 5 | 43 |
+| [T1 Enten füttern](#t1-enten-füttern) | 6 | 757 | 585 | 44 | 22 | höchstens 5 | 44 |
 | [T2 Über den Graben](#t2-über-den-graben) | 2 | 56 | 56 | 16 | 8 | höchstens 5 | 6 |
 | [W1 Brücke bauen](#w1-brücke-bauen) | 3 | 103 | 103 | 22 | 13 | höchstens 5 | 19 |
-| [H1 Essen zu Hause](#h1-essen-zu-hause) | 4 | 151 | 151 | 24 | 13 | höchstens 5 | 19 |
+| [H1 Essen zu Hause](#h1-essen-zu-hause) | 4 | 169 | 169 | 26 | 14 | höchstens 5 | 20 |
 | [H2 Kinderzimmer aufräumen](#h2-kinderzimmer-aufräumen) | 2 | 172 | 172 | 22 | 11 | höchstens 5 | 8 |
-| [H3 Eier für den Kuchen](#h3-eier-für-den-kuchen) | 4 | 184 | 115 | 28 | 14 | höchstens 5 | 17 |
+| [H3 Eier für den Kuchen](#h3-eier-für-den-kuchen) | 4 | 202 | 125 | 30 | 15 | höchstens 5 | 18 |
 | [U1 Krümel versteckt sich](#u1-krümel-versteckt-sich) | 2 | 55 | 55 | 12 | 6 | höchstens 4 | 2 |
 | [B1 Baumhaus: erst aufräumen](#b1-baumhaus-erst-aufräumen) | 3 | 15 | 15 | 6 | 5 | höchstens 3 | 6 |
 | [B2 Baumhaus: spielen und danach](#b2-baumhaus-spielen-und-danach) | 3 | 71 | 43 | 8 | 7 | höchstens 5 | 17 |
@@ -356,7 +360,7 @@ flowchart TD
   ende(["Essen"])
   mehrRest(["nicht gleich viele, Rest auf dem Tablett"])
   gleichRest(["gleich viele, Rest auf dem Tablett"])
-  anfang -->|menge, zehner| verteilen
+  anfang -->|menge, schaetzen, zehner| verteilen
   verteilen -->|verteilen| mehrRest
   verteilen -->|verteilen| mehrLeer
   verteilen -->|verteilen| gleichRest
@@ -382,13 +386,13 @@ So bleibt der Baum klein: Die genauen Zahlen wachsen mit den Stellschrauben, die
 | --- | --- | --- | --- | --- | --- | --- |
 | stuecke 4, gaeste 0 | 958 | 161 | 7 | 7 | höchstens 5 | 22 |
 | stuecke 6, gaeste 1 | 4743 | 161 | 7 | 7 | höchstens 5 | 31 |
-| stuecke 9, gaeste 1 | 14322 | 161 | 7 | 7 | höchstens 5 | 31 |
-| stuecke 12, gaeste 0 | 8198 | 161 | 7 | 7 | höchstens 5 | 33 |
+| stuecke 9, gaeste 1 | 14322 | 161 | 7 | 7 | höchstens 5 | 32 |
+| stuecke 12, gaeste 0 | 8198 | 161 | 7 | 7 | höchstens 5 | 34 |
 | stuecke 15, gaeste 1 | 64530 | 161 | 7 | 7 | höchstens 5 | 33 |
 
 | Lage | Fähigkeiten, die sich zeigen lassen |
 | --- | --- |
-| Anfang: Tablett voll | E1, Z3-10, Z3-5, Z4-10, Z4-5, Z6-10, Z6-5 |
+| Anfang: Tablett voll | E1, Z22, Z3-10, Z3-5, Z4-10, Z4-5, Z6-10, Z6-5 |
 | Kind verteilt frei | – |
 | nicht gleich viele, Tablett leer | Z1-mehr, Z1-weniger, Z12, Z17-10, Z17-5, Z3-10, Z3-3, Z3-5, Z4-10, Z4-3, Z4-5, Z5-10, Z5-5, Z6-10, Z6-3, Z6-5, Z8-gleich-10, Z8-gleich-3, Z8-gleich-5, Z8-mehr-10, Z8-mehr-3, Z8-mehr-5, Z8-weniger-10, Z8-weniger-3, Z8-weniger-5, Z9-mehr-10, Z9-mehr-5 |
 | gleich viele, Tablett leer | Z1-mehr, Z1-weniger, Z3-10, Z3-3, Z3-5, Z4-10, Z4-3, Z4-5, Z6-10, Z6-3, Z6-5, Z7-10, Z7-3, Z7-5, Z8-gleich-10, Z8-gleich-3, Z8-gleich-5, Z8-mehr-10, Z8-mehr-3, Z8-mehr-5, Z8-weniger-10, Z8-weniger-3, Z8-weniger-5 |
@@ -874,6 +878,7 @@ flowchart TD
   aufteilen__2_(["aufteilen (2)"])
   rest__2_(["rest (2)"])
   falter__2_(["falter (2)"])
+  schaetzen__2_(["schaetzen (2)"])
   striche__2_(["striche (2)"])
   fertig__2_(["fertig (2)"])
   ende(["ende"])
@@ -895,6 +900,7 @@ flowchart TD
   aufteilen__1_(["aufteilen (1)"])
   rest__1_(["rest (1)"])
   falter__1_(["falter (1)"])
+  schaetzen__1_(["schaetzen (1)"])
   striche__1_(["striche (1)"])
   fertig__1_(["fertig (1)"])
   anfang -->|beginn| wieviele__1_
@@ -917,7 +923,8 @@ flowchart TD
   gruppen__2_ -->|gruppen, weiter| aufteilen__2_
   aufteilen__2_ -->|aufteilen, weiter| rest__2_
   rest__2_ -->|rest, weiter| falter__2_
-  falter__2_ -->|falter, weiter| striche__2_
+  falter__2_ -->|falter, weiter| schaetzen__2_
+  schaetzen__2_ -->|schaetzen, weiter| striche__2_
   striche__2_ -->|striche, weiter| fertig__2_
   fertig__2_ -->|ende| ende
   wieviele__1_ -->|weiter, wieviele| brot__1_
@@ -938,7 +945,8 @@ flowchart TD
   gruppen__1_ -->|gruppen, weiter| aufteilen__1_
   aufteilen__1_ -->|aufteilen, weiter| rest__1_
   rest__1_ -->|rest, weiter| falter__1_
-  falter__1_ -->|falter, weiter| striche__1_
+  falter__1_ -->|falter, weiter| schaetzen__1_
+  schaetzen__1_ -->|schaetzen, weiter| striche__1_
   striche__1_ -->|striche, weiter| fertig__1_
   fertig__1_ -->|ende| ende
 ```
@@ -963,6 +971,7 @@ flowchart TD
 | aufteilen (2) | E15 |
 | rest (2) | E16 |
 | falter (2) | E7 |
+| schaetzen (2) | Z22 |
 | striche (2) | E12 |
 | wieviele (1) | Z4-10, Z4-3, Z4-5, Z6-10, Z6-3, Z6-5 |
 | brot (1) | Z19-10, Z19-3, Z19-5, Z5-10, Z5-3, Z5-5, Z8-gleich-10, Z8-gleich-3, Z8-gleich-5 |
@@ -982,6 +991,7 @@ flowchart TD
 | aufteilen (1) | E15 |
 | rest (1) | E16 |
 | falter (1) | E7 |
+| schaetzen (1) | Z22 |
 | striche (1) | E12 |
 
 ### T2 Über den Graben
@@ -1122,6 +1132,7 @@ flowchart TD
   servietten__2_(["servietten (2)"])
   klingel__2_(["klingel (2)"])
   kuchen__2_(["kuchen (2)"])
+  reihenfolge__2_(["reihenfolge (2)"])
   uhr__2_(["uhr (2)"])
   fertig__2_(["fertig (2)"])
   ende(["ende"])
@@ -1134,6 +1145,7 @@ flowchart TD
   loeffel__1_(["loeffel (1)"])
   servietten__1_(["servietten (1)"])
   saft__1_(["saft (1)"])
+  reihenfolge__1_(["reihenfolge (1)"])
   uhr__1_(["uhr (1)"])
   fertig__1_(["fertig (1)"])
   anfang -->|beginn| teller__1_
@@ -1149,7 +1161,8 @@ flowchart TD
   loeffel__2_ -->|loeffel, weiter| servietten__2_
   servietten__2_ -->|servietten, weiter| klingel__2_
   klingel__2_ -->|klingel, weiter| kuchen__2_
-  kuchen__2_ -->|kuchen, weiter| uhr__2_
+  kuchen__2_ -->|kuchen, weiter| reihenfolge__2_
+  reihenfolge__2_ -->|reihenfolge, weiter| uhr__2_
   uhr__2_ -->|uhr, weiter| fertig__2_
   fertig__2_ -->|ende| ende
   teller__1_ -->|teller| stuehle__1_
@@ -1163,7 +1176,8 @@ flowchart TD
   kuchen__1_ -->|kuchen, weiter| loeffel__1_
   loeffel__1_ -->|loeffel, weiter| servietten__1_
   servietten__1_ -->|servietten, weiter| saft__1_
-  saft__1_ -->|saft, weiter| uhr__1_
+  saft__1_ -->|saft, weiter| reihenfolge__1_
+  reihenfolge__1_ -->|reihenfolge, weiter| uhr__1_
   uhr__1_ -->|uhr, weiter| fertig__1_
   fertig__1_ -->|ende| ende
 ```
@@ -1179,6 +1193,7 @@ flowchart TD
 | servietten (2) | R4 |
 | klingel (2) | Z9-mehr-3, Z9-mehr-5 |
 | kuchen (2) | Z12 |
+| reihenfolge (2) | G6 |
 | uhr (2) | E11 |
 | teller (1) | Z5-3, Z5-5, Z6-3, Z6-5 |
 | fehlen (1) | Z19-3, Z19-5 |
@@ -1189,6 +1204,7 @@ flowchart TD
 | loeffel (1) | R3 |
 | servietten (1) | R4 |
 | saft (1) | G4 |
+| reihenfolge (1) | G6 |
 | uhr (1) | E11 |
 
 ### H2 Kinderzimmer aufräumen
@@ -1278,6 +1294,7 @@ flowchart TD
   zweiter__2_(["zweiter (2)"])
   zehner__2_(["zehner (2)"])
   zehn__2_(["zehn (2)"])
+  reihenfolge__2_(["reihenfolge (2)"])
   uhr__2_(["uhr (2)"])
   fertig__2_(["fertig (2)"])
   ende(["ende"])
@@ -1292,6 +1309,7 @@ flowchart TD
   schwer__1_(["schwer (1)"])
   zehner__1_(["zehner (1)"])
   zehn__1_(["zehn (1)"])
+  reihenfolge__1_(["reihenfolge (1)"])
   uhr__1_(["uhr (1)"])
   fertig__1_(["fertig (1)"])
   anfang -->|beginn| holen__1_
@@ -1307,7 +1325,8 @@ flowchart TD
   neu__2_ -->|neu, weiter| zweiter__2_
   zweiter__2_ -->|weiter, zweiter| zehner__2_
   zehner__2_ -->|weiter, zehner| zehn__2_
-  zehn__2_ -->|weiter, zehn| uhr__2_
+  zehn__2_ -->|weiter, zehn| reihenfolge__2_
+  reihenfolge__2_ -->|reihenfolge, weiter| uhr__2_
   uhr__2_ -->|uhr, weiter| fertig__2_
   fertig__2_ -->|ende| ende
   holen__1_ -->|holen| noch__1_
@@ -1321,7 +1340,8 @@ flowchart TD
   zerlegen__1_ -->|weiter, zerlegen| schwer__1_
   schwer__1_ -->|schwer, weiter| zehner__1_
   zehner__1_ -->|weiter, zehner| zehn__1_
-  zehn__1_ -->|weiter, zehn| uhr__1_
+  zehn__1_ -->|weiter, zehn| reihenfolge__1_
+  reihenfolge__1_ -->|reihenfolge, weiter| uhr__1_
   uhr__1_ -->|uhr, weiter| fertig__1_
   fertig__1_ -->|ende| ende
 ```
@@ -1339,6 +1359,7 @@ flowchart TD
 | zweiter (2) | Z21 |
 | zehner (2) | E1 |
 | zehn (2) | E2 |
+| reihenfolge (2) | G6 |
 | uhr (2) | E11 |
 | holen (1) | Z20, Z5-10 |
 | noch (1) | Z13, Z6-10 |
@@ -1351,6 +1372,7 @@ flowchart TD
 | schwer (1) | G3 |
 | zehner (1) | E1 |
 | zehn (1) | E2 |
+| reihenfolge (1) | G6 |
 | uhr (1) | E11 |
 
 ### U1 Krümel versteckt sich
