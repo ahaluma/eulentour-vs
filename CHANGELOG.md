@@ -11,6 +11,11 @@ Was sich für Kinder, Eltern und Mitarbeitende geändert hat, neueste zuerst. Da
 - Wer winkt und dabei grüßt oder sich verabschiedet, tut beides zugleich, statt erst zu winken und dann zu sprechen. Die Grüße selbst bleiben einzeln hörbar, weil das Begrüßungs-Rätsel an ihnen hängt.
 - Über die Brücke am Bach gehen Gast und Spieler zusammen, der Spieler ein Stück dahinter.
 
+### Picknick und Kinderzimmer: wechselnde Dinge
+
+- Beim Picknick gibt es nicht mehr nur Kekse oder Weintrauben, sondern eine von sieben Sorten: dazu Erdbeeren, Kirschen, Heidelbeeren, Apfelstücke und Mandarinenstücke. Dieselbe Sorte kommt frühestens nach zwei anderen Besuchen wieder. Ablauf, Fragen und Gespräche bleiben gleich.
+- Im Kinderzimmer liegen je Besuch drei von sieben Sorten Spielsachen herum: Autos, Bälle, Kuscheltiere, Puppen, Dinos, Flugzeuge oder Kreisel, möglichst andere als beim letzten Mal. Die Kisten zeigen die Sorte, und wer falsch einräumt, hört, wohin es gehört.
+
 ### Sandkasten: deutlicher und ohne Leerlauf
 
 - Im Sandkasten fährt die Ansicht nah heran. Eimer und Kuchenform sind durchsichtig: Man sieht, wie hoch der Sand steht. Die Form hat einen Strich für jedes Teil.
