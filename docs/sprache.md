@@ -92,7 +92,7 @@ Vier Gruppen, nur nach dem Alter im Profil, nie nach der Mathe-Einstufung (`js/s
 
 ## Stimmen
 
-Alle Figuren sprechen mit derselben deutschen Stimme des Geräts (die erste lokale, sonst die erste deutsche). Jede Figur bekommt daraus eine eigene Stimme nur über Tonhöhe und Tempo, damit es auch auf Geräten mit einer einzigen deutschen Stimme klappt.
+Alle Figuren sprechen mit derselben Stimme des Geräts in der Sprache des Kindes (die erste lokale, sonst die erste in dieser Sprache; mehr unter [Mehrere Sprachen](#mehrere-sprachen)). Jede Figur bekommt daraus eine eigene Stimme nur über Tonhöhe und Tempo, damit es auch auf Geräten mit einer einzigen deutschen Stimme klappt.
 
 | Figur | Tonhöhe | Tempo |
 | --- | --- | --- |
@@ -121,3 +121,25 @@ Alle Figuren sprechen mit derselben deutschen Stimme des Geräts (die erste loka
 - **Spielerstimme nach Geschlecht:** Steht im Profil Junge oder Mädchen, spricht die Figur des Spielers wie ein Junge oder ein Mädchen. Hat das Gerät eine passende deutsche Stimme (am Namen erkannt), nimmt sie diese mit Tonhöhe 0,95 (Junge) oder 1,2 (Mädchen); sonst bleibt die Gerätestimme mit Tonhöhe 0,5 oder 1,65. Das Tempo bleibt das des Tiers. Gäste halten dann zu dieser Tonhöhe Abstand.
 - Die Sprachgruppe streckt oder kürzt das Tempo jeder Figur mit ihrem Faktor; die Unterschiede zwischen den Figuren bleiben.
 - Ohne Ton (Papierknopf oder `?stumm`) steht jeder Satz zum Lesen oben links.
+
+## Mehrere Sprachen
+
+Die Eule spricht Deutsch, Englisch oder Nepali. Eltern wählen die Sprache je Kind beim Anlegen und im Profil („Sprache des Spiels“), für ihren eigenen Spielstand beim Start von „Eltern spielen“. Sie steht in `profil.spielsprache`; ohne Angabe ist es Deutsch, wie bisher. Eine neue Sprache gilt ab dem nächsten Spielstart. Deutsch bleibt die Sprache, in der das Spiel geschrieben wird: Jede neue Zeile entsteht auf Deutsch und wird übersetzt.
+
+**Wo die Sprache gilt.** `js/sprachen.js` hält die Sprache, die gerade gilt, wie die Besetzung einen Wert, der gilt, bis er neu gesetzt wird. Der Rahmen setzt beim Spielstart die Sprache des Kindes und auf der Startseite die des Geräts (`einstellungen.sprache`). Spiellogik, Lernmodell und Stationen bleiben, wie sie sind; nur was gesprochen und geschrieben wird, fragt nach der Sprache.
+
+**Sätze.** Jede Satztabelle (`saetze.js`) hat daneben `saetze.en.js` und `saetze.ne.js` mit denselben Schlüsseln. `uebersetze(tabelle, { en, ne })` hängt sie an die deutschen Listen; `fassung()` nimmt dann die Liste der Sprache. Übersetzt ist die mittlere Sprachgruppe; Kinder unter 4 und ab 6 hören in Englisch und Nepali vorerst dieselben Sätze. Die Regeln gelten je Sprache (`pruefeSatz(text, code)`): höchstens zehn Wörter und zwei Sätze, kein „gut gemacht“ (good job, राम्रो), kein „richtig“, keine verneinte Frage und keine Oder-Frage. Platzhalter einer Übersetzung kommen aus dem deutschen Satz oder seiner Familie ({dem} statt {gast} …), `{du}` steht, wo es im deutschen Satz steht. Nicht übersetzt sind nur die alten Vorhaben P1 und P2a bis P2d, die allein mit `?quer=P1` … spielbar sind ([Altlasten](architektur.md#altlasten)).
+
+**Wörter, die Stationen einsetzen.** Farben, Ordnungszahlen, Verstecke, Essen, Eissorten, Froschnamen und Ähnliches rechnen die Stationen weiter mit ihren deutschen Kennungen; das gesprochene Wort kommt aus `js/wortschatz.js` (`wort(gruppe, deutsch)`). Fehlt dort ein Wort, bricht das Spiel in Englisch und Nepali ab, statt deutsch zu sprechen.
+
+**Zahlen.** `zahl(n)` gibt das Zahlwort der Sprache bis zwanzig. Auf Nepali stehen größere Zahlen und alle Ziffern auf der Bühne in Devanagari (१ २ ३): Ein Beobachter (`js/quer/ziffern.js`) wandelt jeden Text, der auf die Bühne kommt, nie Maße in SVG. Gezählt wird mit „वटा“ (Dinge) und „जना“ (Personen).
+
+**Figuren und Anrede.** Die Figuren heißen in jeder Sprache anders (Owl, the Queen; उल्लु, रानी). Die Eule spricht auf Nepali von sich in der weiblichen Form und redet das Kind mit „तिमी“ an. Im Englischen werden eingesetzte Wörter am Satzanfang groß („The Queen usually says hello.“).
+
+**Grüße.** Auf Englisch grüßen die Figuren auf ihre Art (Howdy, Hiya, Ahoy …), auf Nepali in Sprachen Nepals (नमस्ते, ज्वजलपा auf Newari, सेवारो auf Limbu, ताशी देलेक …). Das Grußrätsel nutzt die Grüße der Sprache.
+
+**Stimmen.** Je Sprache nimmt das Spiel eine lokale Stimme des Geräts. Englisch bevorzugt die Region des Browsers (en-US, en-GB …). Für Nepali haben viele Geräte keine Stimme; dann liest eine Hindi-Stimme (gleiche Schrift). Die Spielerstimme nach Geschlecht erkennt auch englische und nepalische Namen von Stimmen.
+
+**Was deutsch bleibt.** Der Elternbereich (Eltern-Blick, Lernbericht, Hilfe, Sicherung, Elternsperre) ist noch deutsch. Kinder sehen davon nichts; die Startseite, „Bis morgen“ und die Knöpfe im Spiel stehen in `js/oberflaeche.js` in allen Sprachen. Die Schätzung und die Steuerung erkennen Begriffe einer Bitte („mehr“, „hinter“) an deutschen Wörtern; sie bekommen darum zu jeder Bitte ihre deutsche Fassung (`formuliere()` gibt `deutsch` mit).
+
+**Neue Sprache.** In `SPRACHEN` eintragen (`fertig: false`), Zahlwörter, Dinge, Namen und Laute in `js/sprache.js`, Satzregeln in `REGEL`, alle Tabellen übersetzen, `js/wortschatz.js` und `js/oberflaeche.js` ergänzen. `node werkzeuge/sprachprobe.mjs <code>` spielt alle Tests in der Sprache und listet, was noch fehlt oder deutsch klingt. Erst wenn nichts mehr fehlt, `fertig: true`: Dann steht sie in der Wahl.

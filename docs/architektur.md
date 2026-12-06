@@ -140,16 +140,16 @@ Laden verzeiht: Was `ladeNeubau` nicht versteht, gilt als „kein Stand“, und 
 { version: 3,
   profile: [{ stand, minuten }],   // bis zu sechs Kinder (js/kinder.js)
   eltern: { stand } | null,        // Spielstand im Elternmodus, getrennt von den Kindern
-  einstellungen: { minuten: 10, untertitel: false, zeitlimit: true, lautstaerke: 1 } }
+  einstellungen: { minuten: 10, untertitel: false, zeitlimit: true, lautstaerke: 1, sprache? } }
 ```
 
-`einstellungen.minuten` ist nur noch der Vorschlag beim Anlegen.
+`einstellungen.minuten` ist nur noch der Vorschlag beim Anlegen. `einstellungen.sprache` (`de`, `en` oder `ne`) ist die Sprache der Startseite und der Vorschlag für das nächste Kind; sie ist die Sprache des zuletzt angelegten Kindes, vorher die des Browsers ([Sprache](sprache.md#mehrere-sprachen)).
 
 ### Der Lernstand, Version 3
 
 ```js
 { version: 3,
-  profil: { name, figur, alter, angelegt, geschlecht?, sprache?, eltern?, zaehltBis?, eingestuft,
+  profil: { name, figur, alter, angelegt, geschlecht?, sprache?, spielsprache?, eltern?, zaehltBis?, eingestuft,
             gezeigt: { schritte: {}, bewegungen: { tippen: true, … } },
             baumhaus: { tag, folge, nr, paare, ziel, kette } },
   stand: { 'Z5@3': { perspektiven, gelungen, gemeistert, angenommen, vorgemacht, wiederholung }, … },
@@ -169,7 +169,7 @@ Laden verzeiht: Was `ladeNeubau` nicht versteht, gilt als „kein Stand“, und 
   sitzungen: [] }
 ```
 
-`profil.zaehltBis` (3, 5, 10 oder 20) ist der freiwillige Starthinweis der Eltern für die Ankerprobe ([A59](entscheidungen.md#lernmodell)); fehlt er, beginnt die Probe beim Alter. `wissen` und `anker` gehören zur [Steuerung](steuerung.md) und nutzen die Fähigkeiten des neuen Datenmodells. Sie kamen ohne neue Version dazu, weil sie nur ergänzen: Fehlen sie in einem älteren Stand, beginnen sie leer.
+`profil.spielsprache` (`en` oder `ne`) ist die Sprache, in der die Eule mit dem Kind spricht; fehlt sie, ist es Deutsch. `profil.sprache` ist etwas anderes: die Sprachgruppe nach dem Alter. `profil.zaehltBis` (3, 5, 10 oder 20) ist der freiwillige Starthinweis der Eltern für die Ankerprobe ([A59](entscheidungen.md#lernmodell)); fehlt er, beginnt die Probe beim Alter. `wissen` und `anker` gehören zur [Steuerung](steuerung.md) und nutzen die Fähigkeiten des neuen Datenmodells. Sie kamen ohne neue Version dazu, weil sie nur ergänzen: Fehlen sie in einem älteren Stand, beginnen sie leer.
 
 Einen alten Stand migriert das Spiel nicht: Ein Stand mit anderer Version gilt als „kein Stand“.
 

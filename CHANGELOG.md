@@ -4,6 +4,14 @@ Was sich für Kinder, Eltern und Mitarbeitende geändert hat, neueste zuerst. Da
 
 ## Unveröffentlicht
 
+### Englisch und Nepali
+
+- Die Eule spricht jetzt auch Englisch und Nepali. Eltern wählen die Sprache je Kind beim Anlegen und im Profil, für sich selbst bei „Eltern spielen“. Alle Stationen, Grüße, Rätsel und Zahlwörter sind übersetzt; die Figuren haben Namen in jeder Sprache.
+- Auf Nepali stehen Ziffern in Devanagari (१ २ ३). Hat das Gerät keine nepalische Stimme, liest eine Hindi-Stimme.
+- Startseite, „Bis morgen“ und die Knöpfe im Spiel folgen der Sprache. Der Elternbereich ist noch deutsch.
+- Namen in Devanagari bleiben beim Anlegen ganz.
+- Für Mitarbeitende: `node werkzeuge/sprachprobe.mjs en|ne` findet, was noch deutsch ist; neue Sätze brauchen eine Zeile in `saetze.en.js` und `saetze.ne.js` ([Sprache](docs/sprache.md#mehrere-sprachen), A66).
+
 ### Trennung von der Schule
 
 - Die Eulentour ist jetzt nur noch die Vorschule, unter der neuen Adresse https://ahaluma.github.io/eulentour-vs/. Die Schule für Kinder ab 7 ist eine eigene Seite, die [Eulentour Schule](https://ahaluma.github.io/eulentour-gs/) im Repository `eulentour-gs`.

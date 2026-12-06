@@ -63,6 +63,7 @@ Das Kind-Modell in `werkzeuge/kindmodell.mjs` ist eine Annahme, keine Messung.
 | `npm run simuliere:welt` | Simulierte Kinder (3 bis 6 Jahre, verschieden weit, treu oder wechselhaft) spielen Tag für Tag, bis sie den mit den gebauten Vorhaben erreichbaren Kern können, höchstens ein Jahr; das für jeden Bauschritt (`STAENDE`) und mit allen Vorhaben als gebaut. Prüft, dass niemand festhängt, die Eule jede Lücke erreicht, der Platz wechselt und sich nichts wiederholt. Endet mit Fehlercode, wenn etwas nicht trägt. `--md` schreibt [berichte/simulation-welt.md](berichte/simulation-welt.md). |
 | `node werkzeuge/simuliere-schaetzung.mjs` | Wie schnell die Schätzung den wahren Stand findet, für drei Schrittweiten. `--md` schreibt [berichte/simulation-schaetzung.md](berichte/simulation-schaetzung.md). |
 | `node werkzeuge/redeanteile.mjs` | Wer wie viel spricht (Eule, Gast, Spieler), je Station, in Sätzen und Wörtern. `--json` für Zahlen. |
+| `node werkzeuge/sprachprobe.mjs en` | Spielt alle Tests auf Englisch (oder `ne` für Nepali) und listet Sätze ohne Übersetzung und gesprochene Sätze, die noch deutsch klingen (auf Nepali: lateinische Buchstaben). Die Tests selbst schlagen dabei fehl, weil sie deutsche Sätze erwarten; es zählt nur der Bericht. |
 | `node werkzeuge/beispiel-bericht.mjs [Tage]` | ein Beispielstand für den Lernbericht, als JSON für `localStorage['eulentour-v3']` |
 
 ## Im Browser ausprobieren
