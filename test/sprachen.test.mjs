@@ -6,7 +6,7 @@ import { inhalt } from '../inhalt/index.js';
 import * as L from '../js/lernstand.js';
 import { nachAlter } from '../js/einstufung.js';
 import { SPRACHEN, WAEHLBAR, UEBERSETZT, inSprache, sprache, spracheVon, spracheAusBrowser, devanagari } from '../js/sprachen.js';
-import { ALLGEMEIN, pruefeUebersetzung, fuelle, uebersetzung, FEHLT } from '../js/skript/saetze.js';
+import { ALLGEMEIN, pruefeSatz, pruefeUebersetzung, fuelle, uebersetzung, FEHLT } from '../js/skript/saetze.js';
 import { zahl, figurName, anrede, menge } from '../js/sprache.js';
 import { wort, ordnungswort, anzahl, WOERTER } from '../js/wortschatz.js';
 import { waehleGeraetestimme, waehleSpielerstimme } from '../js/stimmen.js';
@@ -77,7 +77,7 @@ test('Sätze füllen: Anrede, große Satzanfänge im Englischen, Namen der Figur
     assert.equal(anrede('koenigin'), 'Queen');
   });
   inSprache('ne', () => {
-    assert.equal(fuelle('{du}हाँस कहाँ छ?', { du: 'Mia' }), 'Mia, हाँस कहाँ छ?');
+    assert.equal(fuelle('{du}कहाँ छ हाँस?', { du: 'Mia' }), 'Mia, कहाँ छ हाँस?');
     assert.equal(figurName('eule'), 'उल्लु');
   });
 });
@@ -157,4 +157,11 @@ test('Namen in Devanagari bleiben ganz', () => {
 test('Übersetzungen hängen an der deutschen Liste, nicht an einer Kopie', () => {
   assert.ok(uebersetzung(ALLGEMEIN['gruss.eule'], 'en'));
   assert.equal(uebersetzung(['Hallo.'], 'en'), null);
+});
+
+test('Nepali: Eine Frage beginnt mit dem Fragewort', () => {
+  for (const s of ['{du}के यो मिल्छ?', '{du}कति वटा हाँस छन् अब?', '{ruf}, कति वटा छन् तिमीसँग?', 'कहाँ छन् हाँसहरू?', 'के त्यो {gast} होइन र?'])
+    assert.deepEqual(pruefeSatz(s, 'ne'), [], s);
+  for (const s of ['{du}यो मिल्छ?', '{du}अब कति वटा हाँस छन्?', 'केही बाँकी छ?', '{du}कुनालाई बराबर दिन्छौ?'])
+    assert.deepEqual(pruefeSatz(s, 'ne'), ['Frage ohne Fragewort am Anfang'], s);
 });
