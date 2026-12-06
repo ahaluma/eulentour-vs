@@ -4,6 +4,11 @@ Was sich für Kinder, Eltern und Mitarbeitende geändert hat, neueste zuerst. Da
 
 ## Unveröffentlicht
 
+### Picknick und Kinderzimmer: wechselnde Dinge
+
+- Beim Picknick gibt es nicht mehr nur Kekse oder Weintrauben, sondern eine von sieben Sorten: dazu Erdbeeren, Kirschen, Heidelbeeren, Apfelstücke und Mandarinenstücke. Dieselbe Sorte kommt frühestens nach zwei anderen Besuchen wieder. Ablauf, Fragen und Gespräche bleiben gleich.
+- Im Kinderzimmer liegen je Besuch drei von sieben Sorten Spielsachen herum: Autos, Bälle, Kuscheltiere, Puppen, Dinos, Flugzeuge oder Kreisel, möglichst andere als beim letzten Mal. Die Kisten zeigen die Sorte, und wer falsch einräumt, hört, wohin es gehört.
+
 ### Sandkasten: deutlicher und ohne Leerlauf
 
 - Im Sandkasten fährt die Ansicht nah heran. Eimer und Kuchenform sind durchsichtig: Man sieht, wie hoch der Sand steht. Die Form hat einen Strich für jedes Teil.

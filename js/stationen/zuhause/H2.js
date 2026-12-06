@@ -8,7 +8,7 @@
 // alle hinüber. Sonst fragt die Eule, ob es noch einmal hinausgeht.
 import { zimmerstelle, VERSTECKE } from '../../quer/kulissen/zuhause.js';
 import { wort } from '../../wortschatz.js';
-import { BUECHER } from '../../quer/hausdinge.js';
+import { BUECHER, SPIELSACHEN } from '../../quer/hausdinge.js';
 import { bildspiel, tafelWert } from './bildspiel.js';
 import { inhalt } from '../../../inhalt/index.js';
 import { hoere, werteAntwort } from '../picknick/teile/fragen.js';
@@ -28,6 +28,15 @@ export const SUCHEN = ['suchen', 'raet', 'hinweis', 'ohne'];
 const KLOETZE = [0, 4, 5, 1];
 const steh = (t) => (w) => `steh:${t.da.indexOf(w)}`;
 const sorte = (d) => d.sorte, form = (d) => d.form;
+// Welche drei Sorten Spielsachen heute herumliegen: drei der sieben, möglichst keine vom letzten Besuch.
+// Die Abläufe, Fragen und Gespräche bleiben gleich, nur die Dinge wechseln.
+export function waehleSpielsachen(letzte, zufall) {
+  const alle = SPIELSACHEN.map((_, i) => i), neu = mische(alle.filter((i) => !(letzte ?? []).includes(i)), zufall);
+  const rest = mische(alle.filter((i) => !neu.includes(i)), zufall);
+  return [...neu, ...rest].slice(0, 3);
+}
+// Die Kennung der Sorte, die in Kiste j gehört („auto“, „puppe“ …).
+const sorteIn = (t, j) => SPIELSACHEN[t.sorten[j]];
 
 // ---------- Teil 1: Ins Zimmer gehen
 
@@ -87,7 +96,7 @@ async function kisten(k, t) {
         // Der Gast nimmt es wieder heraus und legt es in die passende Kiste.
         falsch += 1;
         await b.schiebe(w.ding, `box:${j}`, { ms: 250 });
-        await sagt(k, 'G', `a.falsch.${sorte(w.ding)}`);
+        await sagt(k, 'G', `a.falsch.${sorteIn(t, sorte(w.ding))}`);
       }
       await rein(k, w.ding);
     }
@@ -95,15 +104,15 @@ async function kisten(k, t) {
     if (getan) { k.tag.ohneAntwort = 0; werteAntwort(k, zaehltFuer(k, 'H2.kisten', 3, ([, q]) => q === 'Ma'), !t.zeug.length && !falsch); } else k.tag.ohneAntwort = (k.tag.ohneAntwort ?? 0) + 1;
     if (t.zeug.length) await sagt(k, 'eule', 'a.rest');
   } else if (t.kistenWie === 'wohin') {
-    const d = t.zeug[0], zeig = () => sagt(k, 'eule', `a.zu.${sorte(d)}`);
+    const d = t.zeug[0], zeig = () => sagt(k, 'eule', `a.zu.${sorteIn(t, sorte(d))}`);
     await b.zeigeTipp(d, 500);
     await sagt(k, 'G', 'a.wohin');
     await frage(k, { fragt: 'eule', satz: 'a.welcheKiste', antwort: { art: 'tippen', ziele: [0, 1, 2].map((j) => ({ ort: `box:${j}`, wert: j })), richtig: sorte(d), sagt: 'a.ichKiste' }, zaehlt: zaehltFuer(k, 'H2.kisten', 3, ([, q]) => q === 'An'), passt: () => nickt(k), zeige: zeig });
     await rein(k, d);
     await sagt(k, 'eule', 'a.rest');
   } else {
-    await sagt(k, 'G', 'a.ohne1');
-    await sagt(k, S, 'a.ohne2');
+    await sagt(k, 'G', `a.ohne.${sorteIn(t, 0)}`);
+    await sagt(k, S, `a.ohne.${sorteIn(t, 1)}`);
   }
   while (t.zeug.length) await rein(k, t.zeug[0]);
   if (t.kistenWie !== 'ohne') await b.ansicht('weit');
@@ -391,8 +400,10 @@ export default {
     const geplant = ['wo', 'stimmt', 'gesehen'].findIndex(hat);
     if (geplant >= 0) t.merk.suchen = geplant;
     const suchen = t.gast ? SUCHEN[t.merk.suchen] : 'ohne';
+    const sorten = lage_.sorten ?? waehleSpielsachen(t.merk.spielsachen, zufall);
+    t.merk.spielsachen = sorten;
     Object.assign(t, {
-      flur: true, kistenWie: lage_.kistenWie ?? wie.kistenWie, boxWie: lage_.boxWie ?? wie.boxWie, buchWie: lage_.buchWie ?? wie.buchWie, lageWie: lage_.lageWie ?? wie.lageWie, suchen: lage_.suchen ?? suchen,
+      flur: true, sorten, kistenWie: lage_.kistenWie ?? wie.kistenWie, boxWie: lage_.boxWie ?? wie.boxWie, buchWie: lage_.buchWie ?? wie.buchWie, lageWie: lage_.lageWie ?? wie.lageWie, suchen: lage_.suchen ?? suchen,
       folge: mische(['box', 'buecher', 'lage'], zufall), zuerstFrage: lage_.zuerstFrage ?? zufall() < 0.4, versteck: lage_.versteck ?? Math.floor(zufall() * VERSTECKE.length),
       zeug: [], kloetze: [], buecher: [], alle: [], regal: Array(BUECHER).fill(null), ball: null, teddy: null, weg: false, gespielt: false,
       // Gleiches Bild finden: ohne Gast immer, mit Gast nach dem Verstecken in etwa jedem dritten Besuch.
@@ -410,9 +421,13 @@ export default {
     await b.setzeFigur('eule', 'eule', { draussen: 'rechts' });
     await b.setzeFigur(S, 'spieler', { draussen: 'rechts' });
     if (t.gast) await b.setzeFigur(t.gast, 0, { draussen: 'rechts' });
-    for (let j = 0; j < 3; j += 1) await b.hole('spielkiste', `box:${j}`, { i: j });
-    // Neun Spielsachen, drei von jeder Sorte, durcheinander.
-    for (const [i, n] of [0, 4, 8, 1, 5, 6, 2, 3, 7].entries()) { const d = await b.hole('spielzeug', `zeug:${i}`, { i: n }); d.sorte = n % 3; t.zeug.push(d); }
+    for (let j = 0; j < 3; j += 1) await b.hole('spielkiste', `box:${j}`, { i: t.sorten[j] });
+    // Neun Spielsachen, drei von jeder Sorte in drei Farben, durcheinander. d.sorte ist die Kiste, in die es gehört.
+    for (const [i, n] of [0, 4, 8, 1, 5, 6, 2, 3, 7].entries()) {
+      const j = n % 3, d = await b.hole('spielzeug', `zeug:${i}`, { i: t.sorten[j] + 10 * Math.floor(n / 3) });
+      d.sorte = j;
+      t.zeug.push(d);
+    }
     await b.hole('formenbox', 'formenbox');
     for (const [i, n] of KLOETZE.entries()) { const d = await b.hole('klotz', `klotz:${i}`, { i: n }); Object.assign(d, { form: n % 3, gedreht: n >= 3 }); t.kloetze.push(d); }
     for (const [i, h] of [2, 0, 4, 1, 3].entries()) { const d = await b.hole('buch', `buch:${i}`, { i: h }); d.hoch = h; t.buecher.push(d); }
