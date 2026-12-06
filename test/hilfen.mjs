@@ -208,8 +208,8 @@ export function attrappeQuer(antworten = []) {
     zeigeBild(wer) { figur(wer); },
     ansicht(name) {
       // weit und nah am Picknick; im Kinderzimmer kommt beim Sortieren ein Bereich nah heran, in der Küche
-      // die Eierkartons, am Teich das Brotbrett, auf dem Spielplatz der Sandkasten. Im Baumhaus kommt für den Stern eine der drei Tafeln nah heran.
-      if (!['weit', 'nah', 'kisten', 'box', 'buecher', 'saft', 'karten', 'tafel', 'zelt', 'eier', 'brot', 'buchten', 'sand'].includes(name) && !/^tafel:[0-2]$/.test(name)) throw new Error(`Unbekannte Ansicht: ${name}`);
+      // die Eierkartons, am Teich das Brotbrett, auf dem Spielplatz der Sandkasten und die Kette am Eiswagen. Im Baumhaus kommt für den Stern eine der drei Tafeln nah heran.
+      if (!['weit', 'nah', 'kisten', 'box', 'buecher', 'saft', 'karten', 'tafel', 'zelt', 'eier', 'brot', 'buchten', 'sand', 'kette'].includes(name) && !/^tafel:[0-2]$/.test(name)) throw new Error(`Unbekannte Ansicht: ${name}`);
       b.ansichtName = name;
     },
     hole(art, ort) { return neuesDing(art, ort); },
