@@ -1,6 +1,7 @@
 // Eine eigene Stimme je Figur (docs/architektur.md). Sie entsteht nur aus Tonhöhe und Sprechtempo,
 // damit es auch auf Geräten mit einer einzigen deutschen Stimme klappt. Die Werte stehen nur hier.
 import { mitSpieler } from './besetzung.js';
+import { SPRACHEN } from './sprachen.js';
 
 export const STIMMEN = mitSpieler({
   baer: { pitch: 0.5, rate: 0.7 },
@@ -49,25 +50,40 @@ export function stimmeVon(figur) {
 export const TONHOEHE_SPIELER = { junge: 0.5, maedchen: 1.65 };
 export const TONHOEHE_EIGENE = { junge: 0.95, maedchen: 1.2 };
 
-// Bekannte deutsche Stimmen (Apple, Microsoft) und Wörter für das Geschlecht im Namen.
+// Bekannte Stimmen (Apple, Microsoft, Google) und Wörter für das Geschlecht im Namen, für alle Sprachen des
+// Spiels: Deutsch, Englisch, Nepali (Microsoft Sagar und Hemkala) und Hindi als Ersatz für Nepali.
 const STIMMNAMEN = {
-  junge: /(^|[^a-zäöü])(male|männlich|mann|man|markus|yannick|martin|viktor|hans|reed|rocko|eddy|grandpa|opa|stefan|conrad|florian|killian|kasper|ralf|bernd|christoph|jonas|jan|klaus)([^a-zäöü]|$)/i,
-  maedchen: /(^|[^a-zäöü])(female|weiblich|frau|woman|anna|petra|helena|hedda|katja|marlene|vicki|sandy|shelley|grandma|oma|amala|louisa|seraphina|elke|klarissa|maja|tanja|gisela|ingrid|leni)([^a-zäöü]|$)/i,
+  junge: /(^|[^a-zäöü])(male|männlich|mann|man|markus|yannick|martin|viktor|hans|reed|rocko|eddy|grandpa|opa|stefan|conrad|florian|killian|kasper|ralf|bernd|christoph|jonas|jan|klaus|daniel|alex|fred|arthur|oliver|thomas|guy|ryan|george|david|mark|james|aaron|rishi|sagar|madhur|hemant|prabhat)([^a-zäöü]|$)/i,
+  maedchen: /(^|[^a-zäöü])(female|weiblich|frau|woman|anna|petra|helena|hedda|katja|marlene|vicki|sandy|shelley|grandma|oma|amala|louisa|seraphina|elke|klarissa|maja|tanja|gisela|ingrid|leni|samantha|karen|moira|tessa|serena|kate|susan|zira|hazel|libby|sonia|jenny|aria|martha|emma|hemkala|lekha|swara|kalpana|neerja)([^a-zäöü]|$)/i,
 };
 
-// Eine deutsche Stimme des Geräts, die nach Junge oder Mädchen klingt, sonst null. Lokale Stimmen zuerst.
-export function waehleSpielerstimme(stimmen, geschlecht) {
+// Stimmen des Geräts, die eine Sprache sprechen: erst die eigenen, dann die Ersatzsprachen (js/sprachen.js).
+function inSprache(stimmen, code) {
+  const passt = (c) => (stimmen ?? []).filter((s) => new RegExp(`^${c}([-_]|$)`, 'i').test(s.lang ?? ''));
+  const eigene = passt(code);
+  if (eigene.length) return eigene;
+  for (const c of SPRACHEN[code]?.ersatz ?? []) if (passt(c).length) return passt(c);
+  return [];
+}
+
+// Eine Stimme des Geräts in der Sprache, die nach Junge oder Mädchen klingt, sonst null. Lokale Stimmen zuerst.
+export function waehleSpielerstimme(stimmen, geschlecht, code = 'de') {
   const muster = STIMMNAMEN[geschlecht];
   if (!muster) return null;
-  const passend = (stimmen ?? []).filter((s) => /^de([-_]|$)/i.test(s.lang ?? '') && muster.test(`${s.name ?? ''} ${s.voiceURI ?? ''}`));
+  const passend = inSprache(stimmen, code).filter((s) => muster.test(`${s.name ?? ''} ${s.voiceURI ?? ''}`));
   return passend.find((s) => s.localService) ?? passend[0] ?? null;
 }
 
 // Die Gäste müssen auch zur Stimme eines Jungen oder Mädchens in der Tonhöhe Abstand halten.
 export const klingtAndersAlsKind = (figur, geschlecht) => !TONHOEHE_SPIELER[geschlecht] || weit(STIMMEN[figur].pitch, TONHOEHE_SPIELER[geschlecht], ABSTAND_TONHOEHE);
 
-// Die eine Stimme des Geräts für alle Figuren: die erste lokale deutsche, sonst die erste deutsche.
-export function waehleGeraetestimme(stimmen) {
-  const deutsch = (stimmen ?? []).filter((s) => /^de([-_]|$)/i.test(s.lang ?? ''));
-  return deutsch.find((s) => s.localService) ?? deutsch[0] ?? null;
+// Die eine Stimme des Geräts für alle Figuren: die erste lokale in der Sprache, sonst die erste in der Sprache.
+// Englisch: die Region aus der Sprache des Browsers zuerst (en-GB, en-US, en-IN …). Nepali: Hat das Gerät keine
+// nepalesische Stimme, liest eine Hindi-Stimme, denn beide schreiben Devanagari. Ohne passende Stimme null.
+export function waehleGeraetestimme(stimmen, code = 'de', bevorzugt = []) {
+  const alle = inSprache(stimmen, code);
+  const region = bevorzugt.map((b) => String(b).toLowerCase().replace('_', '-')).filter((b) => b.startsWith(`${code}-`));
+  const vorn = alle.filter((s) => region.includes(String(s.lang).toLowerCase().replace('_', '-')));
+  const reihe = [...vorn, ...alle.filter((s) => !vorn.includes(s))];
+  return reihe.find((s) => s.localService) ?? reihe[0] ?? null;
 }

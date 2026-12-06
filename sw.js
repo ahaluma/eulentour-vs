@@ -5,7 +5,7 @@
 // Vorschule und Schule liegen auf derselben Domain (ahaluma.github.io) und teilen sich darum den Speicher der
 // Vorräte. Jede räumt nur Vorräte mit ihrem eigenen Vorsatz weg.
 const VORSATZ = 'eulentour-vs-';
-const VORRAT = `${VORSATZ}1`;
+const VORRAT = `${VORSATZ}2`;
 const GEDULD = 3000; // so lange wartet das Spiel auf das Netz
 const DATEIEN = [
   './',
@@ -127,6 +127,13 @@ const DATEIEN = [
   'js/quer/baumhausdinge.js', 'js/quer/kulissen/baumhaus.js', 'js/stationen/baumhaus/saetze.js', 'js/stationen/baumhaus/saetze-alter.js', 'js/stationen/baumhaus/szene.js', 'js/stationen/baumhaus/spiele.js', 'js/stationen/baumhaus/B1.js', 'js/stationen/baumhaus/B2.js',
   'js/stationen/picknick/gespraech.js', 'js/stationen/picknick/teile/fragen.js', 'js/stationen/picknick/teile/verteilen.js', 'js/stationen/picknick/teile/reden.js',
   'js/quer/erstklassedinge.js', 'js/stationen/erstklasse.js', 'js/stationen/erstklasse-raum.js', 'js/stationen/erstklasse-alltag.js', 'js/stationen/erstklasse-saetze.js', 'js/stationen/erstklasse-saetze-alter.js',
+  // Mehrere Sprachen (docs/sprache.md)
+  'js/sprachen.js', 'js/wortschatz.js', 'js/oberflaeche.js', 'js/quer/ziffern.js',
+  'js/skript/saetze.en.js', 'js/skript/saetze.ne.js', 'js/skript/raetsel-saetze.en.js', 'js/skript/raetsel-saetze.ne.js',
+  'js/stationen/erstklasse-saetze.en.js', 'js/stationen/erstklasse-saetze.ne.js', 'js/stationen/picknick/saetze.en.js', 'js/stationen/picknick/saetze.ne.js',
+  'js/stationen/kreuzung/saetze.en.js', 'js/stationen/kreuzung/saetze.ne.js', 'js/stationen/teich/saetze.en.js', 'js/stationen/teich/saetze.ne.js',
+  'js/stationen/bach/saetze.en.js', 'js/stationen/bach/saetze.ne.js', 'js/stationen/spielplatz/saetze.en.js', 'js/stationen/spielplatz/saetze.ne.js',
+  'js/stationen/zuhause/saetze.en.js', 'js/stationen/zuhause/saetze.ne.js', 'js/stationen/baumhaus/saetze.en.js', 'js/stationen/baumhaus/saetze.ne.js',
 ];
 
 self.addEventListener('install', (ev) => {

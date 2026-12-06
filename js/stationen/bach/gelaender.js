@@ -7,6 +7,7 @@
 //   soll[i]  die Latte, die am Ende an Platz i steht (als Zahl, siehe js/quer/bachdinge.js)
 //   plan[i]  was der Bauplan an Platz i zeigt (bei „Andere Farben“ die alte Farbe)
 //   kand     was aus der Kiste kommt: [{ code, art, d, wo }]
+import { wort } from '../../wortschatz.js';
 import { latte, teile } from '../../quer/bachdinge.js';
 import { werteAntwort } from '../picknick/teile/fragen.js';
 import { dreiKarten } from '../picknick/gespraech.js';
@@ -248,7 +249,7 @@ async function erklaere(k, i) {
   }
   await b.zeigeTipp(`plan:${i}`, 600);
   await b.zeigeTipp(`latte:${i}`, 600);
-  if (g.f === 'formen' || g.f === 'drehen') return sagt(k, 'eule', 'gel.kopfHier', { kopf: KOPF[teile(g.soll[i]).kopf] });
+  if (g.f === 'formen' || g.f === 'drehen') return sagt(k, 'eule', 'gel.kopfHier', { kopf: wort('kopf', KOPF[teile(g.soll[i]).kopf]) });
   if (g.f === 'material' && teile(g.plan[i]).farbe === g.alt) {
     if (g.erklaert) return null;
     g.erklaert = true;

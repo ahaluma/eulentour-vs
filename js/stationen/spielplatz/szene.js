@@ -8,9 +8,10 @@ import { sagt, gleichzeitig, alleGehen } from '../teich/szene.js';
 export { S, Z, z, aus, sagt, nickt, ichSage, gastOder, alleSchauen, schautAuf, zaehle, zaehltFuer, frage, fragtSpieler, gleichzeitig, alleGehen, FRAGEN_MAX, teil } from '../teich/szene.js';
 export { ORDNUNG } from '../bach/szene.js';
 import { ORDNUNG } from '../bach/szene.js';
+import { ordnungswort } from '../../wortschatz.js';
 
 // Die Wörter für eine Stelle in der Reihe: { te: 'dritte', ter: 'dritter' }.
-export const stelle = (n) => ({ te: ORDNUNG[n], ter: `${ORDNUNG[n]}r` });
+export const stelle = (n) => { const w = ordnungswort(n); return w ? { te: w, ter: w } : { te: ORDNUNG[n], ter: `${ORDNUNG[n]}r` }; };
 
 // Was das Spiel sich über den Spielplatz merkt.
 export function gedaechtnis(stand) {

@@ -5,6 +5,7 @@
 // schon am Tisch); die Teller stehen im Schrank. Endzustand: Der Tisch ist abgeräumt, der Besuch ist gegangen,
 // und die Eule hat gefragt, ob es noch einmal hinausgeht.
 import { kuechenstelle, PLAETZE } from '../../quer/kulissen/zuhause.js';
+import { wort } from '../../wortschatz.js';
 import { inhalt } from '../../../inhalt/index.js';
 import { hoere, werteAntwort } from '../picknick/teile/fragen.js';
 import saetze from './saetze.js';
@@ -55,7 +56,7 @@ async function setzt(k, w) {
 // ---------- Teil 1: Hereinkommen, Hände waschen
 
 async function ankommen(k, lage) {
-  const t = lage.t, mit = { Essen: t.essen }, ohne = t.angesagt ? '' : 'ohne';
+  const t = lage.t, mit = { Essen: wort('essen', t.essen) }, ohne = t.angesagt ? '' : 'ohne';
   // Aus dem Kinderzimmer kommen sie von links durch den Flur, sonst durch die Haustür.
   if (t.vomZimmer) await alleGehen(k, hinter(t));
   else if (!t.nachBacken) await kommHerein(k, t.da, hinter(t));

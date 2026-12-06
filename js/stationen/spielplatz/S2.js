@@ -6,6 +6,9 @@
 // weitergefahren, alle sind aus dem Bild gegangen.
 import { spielplatzstelle, EISWAGEN } from '../../quer/kulissen/spielplatz.js';
 import { SORTEN, eis } from '../../quer/spielplatzdinge.js';
+import { wort } from '../../wortschatz.js';
+// Der Name einer Sorte in der Sprache des Spiels.
+const sorte = (i) => wort('sorte', SORTEN[i]);
 import { inhalt } from '../../../inhalt/index.js';
 import { tier } from '../../besetzung.js';
 import { dreiKarten, wertungZaehlen } from '../picknick/gespraech.js';
@@ -280,7 +283,7 @@ const BESTELLE = {
     await sagt(k, t.V, 'e.welche');
     await frage(k, {
       fragt: 'eule', satz: 'e.naechste', antwort: { art: 'tippen', ziele: [t.sorten[a], t.sorten[c]], richtig: t.sorten[a] }, zaehlt: zaehltFuer(k, 'S2.stapel', 2), passt: legt,
-      zeige: async () => { await sagt(k, 'eule', 'e.muster', { A: SORTEN[a], a: SORTEN[a], b: SORTEN[c] }); await legt(); },
+      zeige: async () => { await sagt(k, 'eule', 'e.muster', { A: sorte(a), a: sorte(a), b: sorte(c) }); await legt(); },
     });
     t.theke = reihe;
     await reihum(k, t, 1);
@@ -301,8 +304,8 @@ const BESTELLE = {
     // So klingt das Muster: Der Verkäufer zeigt die ersten sechs Plätze und sagt den Kern zweimal, dann die gesuchte Kugel.
     const sprich = async () => {
       for (let j = 0; j < 6; j += 1) await b.zeigeTipp(`muster:${j}`, 220);
-      await sagt(k, V, 'e.kernZwei', { a: SORTEN[kern[0]], b: SORTEN[kern[1]], c: SORTEN[kern[2]] });
-      await sagt(k, V, { weiter: 'e.dannKommt', luecke: 'e.inDieLuecke', falsch: 'e.hierhin' }[wie], { Sorte: SORTEN[soll[stelle]] });
+      await sagt(k, V, 'e.kernZwei', { a: sorte(kern[0]), b: sorte(kern[1]), c: sorte(kern[2]) });
+      await sagt(k, V, { weiter: 'e.dannKommt', luecke: 'e.inDieLuecke', falsch: 'e.hierhin' }[wie], { Sorte: sorte(soll[stelle]) });
     };
     await alleSchauen(k, 'theke:3');
     const zaehlt = zaehltFuer(k, 'S2.muster', 2, ([f, q]) => MUSTER_P[`${f}·${q}`] === wie);
@@ -424,14 +427,14 @@ async function bestellen(k, lage) {
     if (w === S) {
       await b.schaue(t.V, S);
       await sagt(k, t.V, 'e.sorte');
-      const wahl = await hoere(k, { art: 'tippen', ziele: t.sorten, sagt: (w) => (t.sorten.includes(w) ? ['e.ichNehme', { Sorte: SORTEN[t.sorten.indexOf(w)] }] : null) });
+      const wahl = await hoere(k, { art: 'tippen', ziele: t.sorten, sagt: (w) => (t.sorten.includes(w) ? ['e.ichNehme', { Sorte: sorte(t.sorten.indexOf(w)) }] : null) });
       await b.raeumeAntworten();
       if (t.sorten.includes(wahl)) { t.sorte = t.sorten.indexOf(wahl); k.tag.ohneAntwort = 0; }
       t.wahl[S] = t.sorte;
-      await sagt(k, t.V, 'e.gern', { Sorte: SORTEN[t.sorte] });
+      await sagt(k, t.V, 'e.gern', { Sorte: sorte(t.sorte) });
     } else {
       await b.zeigeTipp(t.sorten[t.wahl[w]], 400);
-      await sagt(k, w, 'e.ichNehme', { Sorte: SORTEN[t.wahl[w]] });
+      await sagt(k, w, 'e.ichNehme', { Sorte: sorte(t.wahl[w]) });
     }
   }
   // Die Waffeln kommen in den Halter.
@@ -455,7 +458,7 @@ async function bank(k, lage) {
   await Promise.all([alleGehen(k, (w, i) => `bank:${i}`), ruecke(k)]);
   while (t.reihe.length) await bediene(k, t);
   await sagt(k, 'G', 'e.kalt');
-  await sagt(k, S, 'e.meins', { Sorte: SORTEN[t.sorte] });
+  await sagt(k, S, 'e.meins', { Sorte: sorte(t.sorte) });
   // Der Gast hat schon eine Kugel gegessen: Wer hat mehr?
   if (G && t.bestellen !== 'mehr' && t.kugeln[iS] >= 2 && t.gefragt < FRAGEN_MAX) {
     await b.geste(G, 'kauen');

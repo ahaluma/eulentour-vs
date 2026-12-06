@@ -2,6 +2,7 @@
 // Ereignis ist eine vollständige Handlung: Erst geschieht es, dann sieht es jemand, dann fragt jemand, und am
 // Ende sieht man, wie es ist. Gehört der Schritt nicht dem Spieler, ist es ein Gespräch zwischen Eule und Gast.
 import { dreiKarten, gastZahl } from '../picknick/gespraech.js';
+import { ordnungswort, istDeutsch } from '../../wortschatz.js';
 import { werteAntwort } from '../picknick/teile/fragen.js';
 import { S, Z, z, aus, sagt, nickt, alleSchauen, schautAuf, zaehle, zaehltFuer, frage, gleichzeitig, prueft, pruefAn, FRAGEN_MAX } from './szene.js';
 import { reihe, lande, fliegWeg, brote, legeBrot } from './enten.js';
@@ -13,6 +14,7 @@ export const EREIGNISSE = {
   kueken: ['T1.kueken', 'T1.auseinander'], schar: ['T1.schar'],
 };
 const ORDNUNG = ['', 'erste', 'zweite', 'dritte', 'vierte', 'fünfte'];
+const ordnung = (n) => ({ te: ordnungswort(n) ?? ORDNUNG[n] });
 const GRENZE = { 3: 3, 5: 5, 10: 10, 20: 10 };
 
 // Zwei oder drei Ereignisse für diesen Besuch: zuerst die, in denen der Spieler etwas lernt, dann andere,
@@ -99,7 +101,7 @@ async function schilf(k, t, schritt) {
   for (const [i, e] of weg.entries()) await b.schiebe(e, `schilf:${i}`, { ms: 1400 });
   await alleSchauen(k, 'schilf:0');
   await sagt(k, S, 'schilf.wohin');
-  await sagt(k, 'eule', 'schilf.waren', { Z: Z(m), B: m - v === 1 ? 'Eine' : Z(m - v) });
+  await sagt(k, 'eule', 'schilf.waren', { Z: Z(m), B: m - v === 1 && istDeutsch() ? 'Eine' : Z(m - v) });
   let pruef = null; // nach einer Behauptung, die nicht stimmt: wer prüft und ob sie doch stimmt
   if (schritt && t.kind.get('T1.schilf')?.perspektive === 'Pr') {
     // Prüfen: Jemand vermutet eine Zahl, manchmal eine daneben. Die Enten kommen danach heraus, und man sieht es.
@@ -110,7 +112,7 @@ async function schilf(k, t, schritt) {
     if (!g.passt || !r.richtig) {
       pruef = { wer: prueft(k), stimmt: g.passt };
       await pruefAn(k, pruef.wer);
-      if (nenntRegel(k.stand)) await sagt(k, pruef.wer, v === 1 ? 'schilf.regel1' : 'schilf.regel', { A: Z(m), B: m - v === 1 ? 'eine' : z(m - v), c: z(v) });
+      if (nenntRegel(k.stand)) await sagt(k, pruef.wer, v === 1 ? 'schilf.regel1' : 'schilf.regel', { A: Z(m), B: m - v === 1 && istDeutsch() ? 'eine' : z(m - v), c: z(v) });
     }
   } else if (schritt) await frage(k, { fragt: 'eule', satz: 'schilf.frage', antwort: { art: 'karten', karten: dreiKarten(v, k.zufall, { max: 5 }), richtig: v }, zaehlt: zaehltFuer(k, 'T1.schilf', m, ([, q]) => q !== 'Pr') });
   else if (t.gast) await sagt(k, t.gast, v === 1 ? 'schilf.glaube1' : 'schilf.glaube', { n: v });
@@ -267,11 +269,11 @@ async function kueken(k, t, schritt) {
   await sagt(k, S, 'kueken.schaut');
   await sagt(k, 'G', 'kueken.hinter');
   if (schritt === 'T1.kueken' || (schritt && !t.kind.has('T1.auseinander'))) {
-    const pos = 2 + Math.floor(k.zufall() * (Math.min(c, 5) - 1)), te = ORDNUNG[pos];
+    const pos = 2 + Math.floor(k.zufall() * (Math.min(c, 5) - 1)), te = ordnung(pos).te;
     await frage(k, {
       fragt: 'eule', satz: 'kueken.welches', mit: { te }, antwort: { art: 'tippen', ziele: kl, richtig: kl[pos - 1], sagt: () => ['kueken.das', { te }] }, zaehlt: zaehltFuer(k, 'T1.kueken', c),
       passt: async () => { await b.zeigeTipp(kl[pos - 1], 500); await nickt(k); },
-      zeige: async () => { for (let i = 0; i < pos; i += 1) { await b.zeigeTipp(kl[i], 400); await sagt(k, 'eule', 'kueken.zeige', { te: ORDNUNG[i + 1] }); } },
+      zeige: async () => { for (let i = 0; i < pos; i += 1) { await b.zeigeTipp(kl[i], 400); await sagt(k, 'eule', 'kueken.zeige', { te: ordnung(i + 1).te }); } },
     });
   } else await sagt(k, 'eule', 'kueken.sind', { n: c });
   if (t.kind.get('T1.auseinander')?.perspektive === 'Vo' && t.gefragt < FRAGEN_MAX && schritt) {

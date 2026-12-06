@@ -7,6 +7,7 @@
 // nach im Regal, der Ball liegt unter dem Bett, der Teddy sitzt zwischen den Kissen. Folgt die Küche, gehen
 // alle hinüber. Sonst fragt die Eule, ob es noch einmal hinausgeht.
 import { zimmerstelle, VERSTECKE } from '../../quer/kulissen/zuhause.js';
+import { wort } from '../../wortschatz.js';
 import { BUECHER } from '../../quer/hausdinge.js';
 import { bildspiel, tafelWert } from './bildspiel.js';
 import { inhalt } from '../../../inhalt/index.js';
@@ -15,7 +16,7 @@ import { wertung } from '../picknick/gespraech.js';
 import saetze from './saetze.js';
 import { grussVon } from '../../skript/gruss.js';
 import { geld, glas } from '../erstklasse-alltag.js';
-import { S, aus, sagt, nickt, alleSchauen, schautAuf, zaehltFuer, frage, teil, neueLage, kommHerein, geheHinaus, schluss, mische } from './szene.js';
+import { S, Z, aus, sagt, nickt, alleSchauen, schautAuf, zaehltFuer, frage, teil, neueLage, kommHerein, geheHinaus, schluss, mische } from './szene.js';
 
 export const VORHABEN = inhalt.vorhaben.H2;
 export const SKRIPT = { id: 'H2', ersetzt: [], lagen: {}, saetze: {} };
@@ -238,14 +239,14 @@ export const versuche = (zufall) => { const r = zufall(); return r < 0.25 ? 2 : 
 async function verstecken(k, lage_) {
   const { b } = k, t = lage_.t, G = t.gast;
   if (!G) return;
-  const v = t.versteck, wo = VERSTECKE[v].wo, plaetze = VERSTECKE.map((_, i) => ({ ort: `versteck:${i}`, wert: i }));
+  const v = t.versteck, wo = wort('versteck', VERSTECKE[v].wo), plaetze = VERSTECKE.map((_, i) => ({ ort: `versteck:${i}`, wert: i }));
   // Die leeren Verstecke in zufälliger Reihenfolge: Dort schaut der Suchende zuerst nach.
   const leer = (i) => mische(VERSTECKE.map((_, j) => j).filter((j) => j !== i), k.zufall);
   await sagt(k, G, 'v.spielen');
   await sagt(k, 'eule', 'v.zaehlen');
   for (const w of ['eule', S]) await b.dreheUm(w, true);
   const laeuft = b.geheZu(G, `in:${v}`);
-  for (let i = 1; i <= 3; i += 1) await sagt(k, 'eule', 'zahl', { Z: ['Eins', 'Zwei', 'Drei'][i - 1] });
+  for (let i = 1; i <= 3; i += 1) await sagt(k, 'eule', 'zahl', { Z: Z(i) });
   await laeuft;
   for (const w of ['eule', S]) await b.dreheUm(w, false);
   // Niemand findet sofort: Die Eule fliegt erst zu leeren Verstecken. Insgesamt wird zwei- bis viermal
@@ -275,7 +276,7 @@ async function verstecken(k, lage_) {
   if (t.suchen === 'suchen') {
     await frage(k, { fragt: 'eule', satz: 'v.wo', mit: { gast: G }, antwort: { art: 'tippen', ziele: plaetze, richtig: v, sagt: 'v.ichDort' }, zaehlt: zaehlt('H2.wo', 'Er'), passt: gefunden, zeige: daneben });
   } else if (t.suchen === 'raet') {
-    await sagt(k, 'eule', 'v.glaube', { wo: VERSTECKE[meint].wo, gast: G });
+    await sagt(k, 'eule', 'v.glaube', { wo: wort('versteck', VERSTECKE[meint].wo), gast: G });
     await frage(k, { fragt: 'eule', satz: 'stimmt', antwort: { art: 'daumen', richtig: meint === v }, zaehlt: zaehlt('H2.stimmt', 'Pr'), passt: async () => {
       // Die Eule schaut dort nach, wo sie es vermutet hat. War es falsch, fliegt sie zum richtigen Versteck.
       await b.fliegeZu('eule', `bei:${meint}`);
@@ -311,7 +312,7 @@ async function verstecken(k, lage_) {
       await sagt(k, G, 'v.nichtHier');
     }
     await b.geheZu(G, `bei:${wahl}`);
-    await sagt(k, G, 'v.duWarst', { wo: VERSTECKE[wahl].wo });
+    await sagt(k, G, 'v.duWarst', { wo: wort('versteck', VERSTECKE[wahl].wo) });
     await b.geheZu(S, 'steh:1');
     await b.geheZu(G, 'steh:2');
   }

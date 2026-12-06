@@ -4,10 +4,12 @@
 // e.* zum Eiswagen, w.* zu Wippe und Sandkasten. {Sorte} ist eine Eissorte.
 import ERSTE_KLASSE from '../erstklasse-saetze.js';
 
-import { gruppiere } from '../../skript/saetze.js';
+import { gruppiere, uebersetze } from '../../skript/saetze.js';
+import EN from './saetze.en.js';
+import NE from './saetze.ne.js';
 import { KLEIN, GROSS, SCHULE } from './saetze-alter.js';
 
-export default gruppiere({
+export default uebersetze(gruppiere({
   ...ERSTE_KLASSE,
   'zahl': ['{Z}.'], 'stimmt': ['{du}Stimmt das?'],
 
@@ -190,4 +192,4 @@ export default gruppiere({
   // ---------- Teil 5: Weitergehen
   'w.weiter.A1': ['Ich habe Sand in den Schuhen.'], 'w.weiter.A2': ['{Klopf dich|Klopft euch} ab. Dann gehen wir weiter.'], 'w.weiter.A2Z': ['{Klopf dich|Klopft euch} ab. Dann gehen wir zurück.'],
   'w.weiter.B1': ['Die Kuchen bleiben hier stehen.'], 'w.weiter.B2': ['Vielleicht freut sich jemand darüber. {Komm|Kommt} weiter.'], 'w.weiter.B2Z': ['Vielleicht freut sich jemand darüber. Zurück zur Brücke.'],
-}, { klein: KLEIN, gross: GROSS, schule: SCHULE });
+}, { klein: KLEIN, gross: GROSS, schule: SCHULE }), { en: EN, ne: NE });

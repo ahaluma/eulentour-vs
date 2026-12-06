@@ -2,18 +2,19 @@
 // (docs/architektur.md). Verbotene Laute kommen nie beim Lautsprecher an.
 import { stimmeVon, waehleGeraetestimme, waehleSpielerstimme, TONHOEHE_SPIELER, TONHOEHE_EIGENE } from '../stimmen.js';
 import { SPIELER } from '../besetzung.js';
-import { VERBOTENE_LAUTE } from '../sprache.js';
+import { LAUTE } from '../sprache.js';
 import { REGELN } from '../sprachgruppe.js';
+import { sprache, SPRACHEN } from '../sprachen.js';
 
-const LAUT_VORN = new RegExp(`(^|[.!?…]\\s+)(?:${VERBOTENE_LAUTE.join('|')})(?![\\p{L}\\p{N}])[,!.?…]*\\s*(\\p{L})?`, 'giu');
-const LAUT_MITTEN = new RegExp(`[,]?\\s*(?<![\\p{L}\\p{N}])(?:${VERBOTENE_LAUTE.join('|')})(?![\\p{L}\\p{N}]),?`, 'giu');
+const LAUT_VORN = Object.fromEntries(Object.entries(LAUTE).map(([c, l]) => [c, new RegExp(`(^|[.!?…।]\\s+)(?:${l.join('|')})(?![\\p{L}\\p{M}\\p{N}])[,!.?…।]*\\s*(\\p{L})?`, 'giu')]));
+const LAUT_MITTEN = Object.fromEntries(Object.entries(LAUTE).map(([c, l]) => [c, new RegExp(`[,]?\\s*(?<![\\p{L}\\p{M}\\p{N}])(?:${l.join('|')})(?![\\p{L}\\p{M}\\p{N}]),?`, 'giu')]));
 
 // Der Filter für Laute: nimmt sie aus dem Satz und schreibt das nächste Wort groß. Kein Satz im Spiel sollte
 // einen enthalten (das prüfen die Tests); der Filter ist das Netz darunter.
-export function bereinige(text) {
+export function bereinige(text, code = sprache()) {
   return String(text)
-    .replace(LAUT_VORN, (_, davor, buchstabe) => davor + (buchstabe ? buchstabe.toUpperCase() : ''))
-    .replace(LAUT_MITTEN, '')
+    .replace(LAUT_VORN[code], (_, davor, buchstabe) => davor + (buchstabe ? buchstabe.toUpperCase() : ''))
+    .replace(LAUT_MITTEN[code], '')
     .replace(/\s+([,.!?])/g, '$1')
     .replace(/\s{2,}/g, ' ')
     .trim();
@@ -35,10 +36,12 @@ export class Sprecher {
     return Boolean(this.an && !this.stumm && this.tempo === 1 && this.synth && this.Aeusserung);
   }
 
-  // Die eine Stimme des Geräts, einmal je Sitzung gewählt.
+  // Die eine Stimme des Geräts in der Sprache des Spiels, einmal je Sitzung und Sprache gewählt.
   geraetestimme() {
-    if (this.stimme === undefined || this.stimme === null) this.stimme = waehleGeraetestimme(this.synth?.getVoices?.() ?? []);
-    return this.stimme;
+    this.stimmen ??= {};
+    const code = sprache();
+    if (!this.stimmen[code]) this.stimmen[code] = waehleGeraetestimme(this.synth?.getVoices?.() ?? [], code, globalThis.navigator?.languages ?? []);
+    return this.stimmen[code];
   }
 
   // Stimme und Tonhöhe einer Figur. Die Figur des Spielers klingt nach Junge oder Mädchen, wenn das Profil es
@@ -46,7 +49,7 @@ export class Sprecher {
   klang(figur) {
     const stimme = this.geraetestimme(), { pitch } = stimmeVon(figur), g = this.geschlecht;
     if (figur !== SPIELER || !TONHOEHE_SPIELER[g]) return { stimme, pitch };
-    const eigene = waehleSpielerstimme(this.synth?.getVoices?.() ?? [], g);
+    const eigene = waehleSpielerstimme(this.synth?.getVoices?.() ?? [], g, sprache());
     if (eigene && eigene.name !== stimme?.name) return { stimme: eigene, pitch: TONHOEHE_EIGENE[g] };
     return { stimme, pitch: TONHOEHE_SPIELER[g] };
   }
@@ -95,7 +98,7 @@ export class Sprecher {
       }
       try {
         const u = new this.Aeusserung(satz);
-        u.lang = 'de-DE';
+        u.lang = stimme?.lang ?? SPRACHEN[sprache()].bcp;
         if (stimme) u.voice = stimme;
         u.pitch = pitch;
         u.rate = rate;

@@ -3,9 +3,11 @@
 // {gast} wessen Gruß erraten wird, {er} sein Fürwort, {wort} ein Grußwort („Moin moin“), {a} {b} {c} die Wörter
 // seines Musters, {B} und {Bdem} das Tier, dem das Wort {b} gehört, {naechstes} sein Wort beim nächsten Mal.
 // In „…Du“ geht es um die Figur des Spielers selbst.
-import { gruppiere } from './saetze.js';
+import { gruppiere, uebersetze } from './saetze.js';
+import EN from './raetsel-saetze.en.js';
+import NE from './raetsel-saetze.ne.js';
 
-export default gruppiere({
+export default uebersetze(gruppiere({
   // ---------- Vor dem ersten Rätsel. Ahnung: Jemand grüßt mit einem geliehenen Wort, {von} sagt es sonst.
   'raetsel.ahnung': ['{wort} sagt doch sonst {von}.', 'So grüßt doch sonst {von}.'],
   'raetsel.ahnungAntwort': ['Das Wort gefällt mir.', 'Das habe ich mir ausgeliehen.'],
@@ -97,4 +99,4 @@ export default gruppiere({
     'raetsel.rausgerutscht': ['Das ist mir einfach so herausgerutscht. Mein Muster war schneller als ich.'],
     'raetsel.neues': ['Ab jetzt grüße ich mit einem neuen Muster. Das wird nicht so leicht.'],
   },
-});
+}), { en: EN, ne: NE });

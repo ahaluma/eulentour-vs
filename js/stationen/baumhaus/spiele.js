@@ -7,6 +7,7 @@
 import { KUGELN, restKarten, kugelZiel, merkeKugeln, memoryPaare, merkeMemory, eulenzug, ketteLaenge, merkePerlen, klauHoechstens, euleRaet } from '../../baumhaus.js';
 import { FARBEN } from '../../quer/baumhausdinge.js';
 import { hoere, werteAntwort } from '../picknick/teile/fragen.js';
+import { anzahl } from '../../wortschatz.js';
 import { S, Z, z, aus, sagt, alleSchauen, schautAuf, mische, sternAnDieTafel } from './szene.js';
 
 // So lange wartet die Eule im Spiel auf einen Zug. Kommt keiner, zieht sie für den Spieler.
@@ -82,7 +83,7 @@ export async function kugeln(k) {
 
 // ---------- Memory
 
-const paarText = (n) => (n === 0 ? 'noch kein Paar' : n === 1 ? 'ein Paar' : `${z(n)} Paare`);
+const paarText = (n) => anzahl('paar', n, z(n)) ?? (n === 0 ? 'noch kein Paar' : n === 1 ? 'ein Paar' : `${z(n)} Paare`);
 
 // Verdeckte Würfelbilder, immer zwei gleiche. Abwechselnd deckt jeder zwei Karten auf, der Spieler fängt an.
 export async function memory(k) {
@@ -142,7 +143,7 @@ export async function memory(k) {
 
 // ---------- Perlen verstecken
 
-const sternText = (n) => (n === 0 ? 'noch keinen Stern' : n === 1 ? 'einen Stern' : `${z(n)} Sterne`);
+const sternText = (n) => anzahl('stern', n, z(n)) ?? (n === 0 ? 'noch keinen Stern' : n === 1 ? 'einen Stern' : `${z(n)} Sterne`);
 
 // Zwei Runden. Erst versteckt die Eule Perlen unter dem Tuch, und der Spieler sagt, wie viele fehlen. Dann
 // versteckt der Spieler welche, während die Eule sich umdreht, und die Eule rät. Wer es trifft, bekommt
