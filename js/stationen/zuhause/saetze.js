@@ -68,6 +68,8 @@ export default uebersetze(gruppiere({
   'b.an.A1': ['Heute backen wir einen Kuchen.'], 'b.an.A2': ['Ich backe gern.'],
   'b.an.B1': ['Wir backen einen Kuchen.'], 'b.an.B2': ['Was brauchen wir dafür?'], 'b.an.B3': ['Das steht im Rezept.'],
   // Teil 2: Eier holen
+  'b.angefangen': ['Ich habe schon angefangen, aber ich bin nicht fertig geworden. Mehl, Zucker, Butter und Salz sind schon in der Schüssel.'],
+  'b.nurEier': ['Jetzt fehlen nur noch die Eier.'],
   'b.rezept': ['Das Rezept zeigt, wie viele Eier wir brauchen.'], 'b.holst': ['{du}Holst du so viele Eier aus dem Karton?'],
   'b.welche': ['Welche Zahl steht da?'], 'b.wieViele': ['{du}Wie viele Eier brauchen wir?'], 'b.brauchen': ['Wir brauchen {zahl} Eier.'],
   'b.ichHole': ['Ich hole sie.'], 'b.zuWenig': ['Es fehlen noch welche. Ich hole sie.'], 'b.zuViel': ['Das sind zu viele. Ich lege welche zurück.'],

@@ -2,7 +2,8 @@
 // Eier nach dem Rezept holen, aufschlagen und rühren, der Kuchen kommt in den Ofen und wieder heraus.
 //
 // Anlass: Heute wird gebacken. Anfangszustand: Alle warten vor der Tür; auf dem Tisch liegen Rezept, Eierkarton
-// und Schüssel. Endzustand: Der Kuchen steht auf dem Tisch, alles Backzeug ist weggeräumt. Folgt das Essen,
+// und Schüssel. In der Schüssel sind schon Mehl, Zucker, Butter und Salz, der Spieler hat angefangen; es fehlen
+// nur die Eier. Endzustand: Der Kuchen steht auf dem Tisch, alles Backzeug ist weggeräumt. Folgt das Essen,
 // bleiben alle da. Sonst isst jeder ein Stück, und die Eule fragt, ob es noch einmal hinausgeht.
 import { kuechenstelle } from '../../quer/kulissen/zuhause.js';
 import { inhalt } from '../../../inhalt/index.js';
@@ -68,6 +69,10 @@ async function ankommen(k, lage) {
     await sagt(k, 'G', 'b.an.B2', {}, S);
     await sagt(k, 'eule', 'b.an.B3');
   }
+  // Der Teig ist schon angefangen, damit das Rezept vollständig ist: Nur die Eier fehlen noch.
+  await alleSchauen(k, 'schuessel');
+  await sagt(k, S, 'b.angefangen');
+  await sagt(k, S, 'b.nurEier');
   await sagt(k, 'eule', 'z.haende');
   await wasche(k, t.da, am(t));
   await schautAuf(k);
@@ -506,7 +511,7 @@ export default {
     t.rezept = await b.hole('rezept', 'rezept', { i: t.n <= 5 && t.holen !== 'ziffer' ? t.n : t.n + 20 });
     t.kartons[0] = { ding: await b.hole('eikarton', 'karton:0'), eier: Array(10).fill(null) };
     for (let j = 0; j < t.K; j += 1) t.kartons[0].eier[j] = await b.hole('ei', `k:0:${j}`);
-    t.schuessel = await b.hole('schuessel', 'schuessel');
+    t.schuessel = await b.hole('schuessel', 'schuessel', { i: 3 });
   },
 
   teile: [teil('ankommen', ankommen), teil('reihenfolge', (k, lage) => reihenfolge(k, reiheBacken(lage.t))), teil('eier', eier), teil('aufschlagen', aufschlagen), teil('ofen', ofen), teil('abkuehlen', abkuehlen)],

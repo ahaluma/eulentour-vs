@@ -109,6 +109,8 @@ Code: `js/stationen/zuhause/`. Das Zuhause ist das Haus des Spielers („Komm, w
 
 ### H3 „Eier für den Kuchen“ (Kuchen backen)
 
+- **Angefangen** (gleich nach dem Hereinkommen): Der Spieler hat schon mit dem Teig angefangen. Mehl, Zucker, Butter und Salz liegen sichtbar in der Schüssel, es fehlen nur die Eier. So ist das Rezept vollständig, und Eier holen ist der erste Schritt, der noch fehlt.
+
 - **Was zuerst, was dann** (G6, gleich nach dem Händewaschen): Eierkarton, Schüssel und Ofen. Was machen wir zuerst (Er)? Die Eier holen wir zuerst, was kommt als Nächstes (Vo)? Jemand sagt die Reihenfolge, manchmal vertauscht (Pr). Danach zeigt die Eule: Zuerst holen wir die Eier, dann rühren wir den Teig, zum Schluss backt der Kuchen im Ofen.
 - Hereinkommen, Hände waschen, Eier nach dem Rezept holen (Z5, Z20), wie viele noch im Karton (Z6, Z13), zwei in die Schüssel (Z17), reichen die Eier (Z8; Folgefrage: wie viele fehlen), ein neuer Karton (Z16), Eier aus zwei Kartons (Z14, auch als Tauschaufgabe ohne Zeichen), alle zählen (Z21), was ist schwerer zu tragen (G3; die Schüssel ist dann schon an der Spüle, auf dem Tisch liegen nur Rezept und Eierkarton).
 - Erste Klasse: ein voller und ein halber Karton (E1), wie viele bis voll (E2), der Kuchen braucht eine Stunde (E11).
