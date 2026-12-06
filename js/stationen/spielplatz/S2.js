@@ -5,7 +5,8 @@
 // Wagen rechts. Endzustand: Alle haben ihr Eis gegessen, die Servietten sind im Mülleimer, der Wagen ist
 // weitergefahren, alle sind aus dem Bild gegangen.
 import { spielplatzstelle, EISWAGEN } from '../../quer/kulissen/spielplatz.js';
-import { SORTEN, eis } from '../../quer/spielplatzdinge.js';
+import { SORTEN, KETTE_FARBEN, eis } from '../../quer/spielplatzdinge.js';
+import { sprache } from '../../sprachen.js';
 import { wort } from '../../wortschatz.js';
 // Der Name einer Sorte in der Sprache des Spiels.
 const sorte = (i) => wort('sorte', SORTEN[i]);
@@ -48,7 +49,7 @@ export const LANG = 9;
 export const TIERE_MIN = 5, TIERE_MAX = 9;
 // Was beim Bestellen gefragt werden kann.
 export const BESTELLEN = ['waffel', 'verteilen', 'vorhersagen', 'stapel', 'muster', 'mehr', 'ohne'];
-// Muster in der Theke (M4, M5): weiter, Lücke, vertauscht. Die Kerne sind länger als AB.
+// Muster in der langen Kette (M4, M5): weiter, Lücke, vertauscht. Die Kerne sind länger als AB.
 export const MUSTER = ['weiter', 'luecke', 'falsch'];
 const MUSTER_P = { 'M5·Er': 'weiter', 'M4·Ma': 'luecke', 'M4·Er': 'falsch' };
 const KERNE = [[0, 0, 1], [0, 1, 1], [0, 1, 2]];
@@ -74,6 +75,7 @@ async function ankommen(k, lage) {
   await Promise.all([b.schiebe(t.wagen, 'wagen', { ms: 2400 }), b.gleite(t.V, 'hinter', { ms: 2400 })]);
   await b.wandle(t.wagen, 'eiswagen');
   for (let i = 0; i < 3; i += 1) t.sorten.push(await b.hole('sorte', `sorte:${i}`, { i }));
+  if (t.muster) await haengeKette(k, t);
   await alleSchauen(k, 'wagen');
   if (t.fassung.ankommen === 'A') {
     await sagt(k, 'G', 'e.ankommen.A1', {}, S);
@@ -286,85 +288,9 @@ const BESTELLE = {
     await reihum(k, t, je);
     await jederHat(k, je);
   },
-  // In der Theke liegen die Kugeln im Muster. Eine fehlt: Welche kommt als nächste?
-  async stapel(k, t) {
-    const { b } = k, a = Math.floor(k.zufall() * 3), c = (a + 1 + Math.floor(k.zufall() * 2)) % 3, reihe = [];
-    for (let j = 0; j < 4; j += 1) reihe.push(await b.hole('kugel', `theke:${j}`, { i: j % 2 ? c : a }));
-    const legt = async () => { reihe.push(await b.hole('kugel', 'theke:4', { i: a })); };
-    await alleSchauen(k, 'theke:4');
-    await sagt(k, t.V, 'e.welche');
-    await frage(k, {
-      fragt: 'eule', satz: 'e.naechste', antwort: { art: 'tippen', ziele: [t.sorten[a], t.sorten[c]], richtig: t.sorten[a] }, zaehlt: zaehltFuer(k, 'S2.stapel', 2), passt: legt,
-      zeige: async () => { await sagt(k, 'eule', 'e.muster', { A: sorte(a), a: sorte(a), b: sorte(c) }); await legt(); },
-    });
-    t.theke = reihe;
-    await reihum(k, t, 1);
-  },
-  // Der Verkäufer legt sieben Kugeln in einer langen Reihe vorn in die Theke, in einem Muster mit drei Stücken.
-  // weiter: Sechs liegen, welche kommt als siebte? luecke: Eine fehlt, der Spieler zieht die passende hinein.
-  // falsch: Eine ist vertauscht, der Spieler tippt sie an. Danach gibt es für jeden eine Kugel.
-  async muster(k, t) {
-    const { b } = k, V = t.V, wie = t.musterWie, farben = mische([0, 1, 2], k.zufall);
-    const kern = KERNE[Math.floor(k.zufall() * (wie === 'weiter' ? 3 : KERNE.length))].map((x) => farben[x]), N = 7;
-    const soll = Array.from({ length: N }, (_, j) => kern[j % 3]), reihe = [];
-    const stelle = wie === 'weiter' ? 6 : 3 + Math.floor(k.zufall() * 3), anders = [0, 1, 2].filter((x) => x !== soll[stelle]);
-    const falsch = wie === 'falsch' ? anders[Math.floor(k.zufall() * anders.length)] : null;
-    t.muster = { kern, soll, stelle, falsch };
-    const lege = async (j, sorte) => { reihe[j] = await b.hole('kugel', `muster:${j}`, { i: sorte, s: 0.9 }); };
-    await sagt(k, V, 'e.reihe');
-    for (let j = 0; j < N; j += 1) if (j !== stelle || wie === 'falsch') await lege(j, j === stelle ? falsch : soll[j]);
-    // So klingt das Muster: Der Verkäufer zeigt die ersten sechs Plätze und sagt den Kern zweimal, dann die gesuchte Kugel.
-    const sprich = async () => {
-      for (let j = 0; j < 6; j += 1) await b.zeigeTipp(`muster:${j}`, 220);
-      await sagt(k, V, 'e.kernZwei', { a: sorte(kern[0]), b: sorte(kern[1]), c: sorte(kern[2]) });
-      await sagt(k, V, { weiter: 'e.dannKommt', luecke: 'e.inDieLuecke', falsch: 'e.hierhin' }[wie], { Sorte: sorte(soll[stelle]) });
-    };
-    await alleSchauen(k, 'theke:3');
-    const zaehlt = zaehltFuer(k, 'S2.muster', 2, ([f, q]) => MUSTER_P[`${f}·${q}`] === wie);
-    if (wie === 'weiter') {
-      await b.zeigeTipp('muster:6', 600);
-      await frage(k, {
-        fragt: 'eule', satz: 'e.naechste', antwort: { art: 'tippen', ziele: [...t.sorten], richtig: t.sorten[soll[6]] }, zaehlt,
-        passt: () => lege(6, soll[6]), zeige: async () => { await sprich(); await lege(6, soll[6]); },
-      });
-    } else if (wie === 'falsch') {
-      await sagt(k, 'G', 'e.stimmtNicht', {}, null);
-      const zeig = async () => { await b.zeigeTipp(reihe[stelle], 600); await sagt(k, V, 'e.vertan'); };
-      await frage(k, { fragt: 'eule', satz: 'e.wo', antwort: { art: 'tippen', ziele: [...reihe], richtig: reihe[stelle] }, zaehlt, passt: zeig, zeige: async () => { await sprich(); await zeig(); } });
-      await b.packe(reihe[stelle], 'hinter', { ms: 250 });
-      await lege(stelle, soll[stelle]);
-    } else {
-      // Drei Kugeln liegen auf den Bechern bereit, eine von jeder Sorte. Der Spieler zieht eine in die Lücke.
-      await sagt(k, V, 'e.luecke');
-      const bereit = [];
-      for (let x = 0; x < 3; x += 1) bereit.push(await b.hole('kugel', `sorte:${x}`, { i: x }));
-      await b.zeigeTipp(`muster:${stelle}`, 600);
-      await b.schaue('eule', S);
-      await sagt(k, 'eule', 'e.legstDu');
-      t.gefragt += 1;
-      const w = await b.ziehe([...bereit], [`muster:${stelle}`], { ms: 12000 });
-      await b.raeumeAntworten();
-      const ding = w?.ziel === `muster:${stelle}` && bereit.includes(w.ding) ? w.ding : null;
-      if (ding) { k.tag.ohneAntwort = 0; werteAntwort(k, zaehlt, ding === bereit[soll[stelle]]); } else k.tag.ohneAntwort = (k.tag.ohneAntwort ?? 0) + 1;
-      if (ding === bereit[soll[stelle]]) {
-        await b.packe(ding, `muster:${stelle}`, { ms: 200 });
-        reihe[stelle] = ding;
-        bereit.splice(bereit.indexOf(ding), 1);
-        await sagt(k, V, 'e.passt');
-      } else {
-        // Passt sie nicht, legt der Verkäufer sie zurück, spricht das Muster und nimmt die richtige.
-        if (ding) { await b.packe(ding, `muster:${stelle}`, { ms: 200 }); await b.pause(400); await b.packe(ding, `sorte:${bereit.indexOf(ding)}`, { ms: 250 }); }
-        await sprich();
-        const recht = bereit[soll[stelle]];
-        await b.packe(recht, `muster:${stelle}`, { ms: 300 });
-        reihe[stelle] = recht;
-        bereit.splice(bereit.indexOf(recht), 1);
-      }
-      await gleichzeitig(k, bereit, (d) => b.packe(d, 'hinter', { ms: 200 }), 60);
-    }
-    t.theke = reihe;
-    await reihum(k, t, 1);
-  },
+  // Nach der Kette (S2.stapel, S2.muster) gibt es für jeden eine Kugel, geschenkt.
+  stapel: (k, t) => reihum(k, t, 1),
+  muster: (k, t) => reihum(k, t, 1),
   // Der andere möchte weniger Kugeln als der Spieler. Die Waffeln stehen nebeneinander im Halter: Man sieht, was übersteht.
   async mehr(k, t) {
     const { b } = k, G = t.gast, iS = t.esser.indexOf(S), iO = t.esser.indexOf(G ?? 'eule'), mit = G ? 'G' : 'E', wie = t.mehrWie;
@@ -419,6 +345,116 @@ const BESTELLE = {
   },
 };
 
+// ---------- Die kaputte Kette (S2.stapel, S2.muster)
+//
+// Vorn am Kasten hängt eine Kette aus bunten Ringen in einem Muster, und sie ist kaputt. Der Verkäufer sagt:
+// Wer sie repariert, bekommt so viele Eis, wie wir sind (Spieler, Gast und Eule). Die Eule nimmt immer an.
+// Die Ansicht kommt nah heran, dann gehört die Reparatur dem Spieler:
+//   stapel   kurz, zwei Stücke im Muster: Der letzte Ring fehlt. Welcher kommt als nächster? (M3)
+//   muster   lang, drei Stücke im Muster. weiter: Der letzte Ring fehlt (M5). luecke: Einer in der Mitte fehlt,
+//            der Spieler zieht den passenden hinein (M4·Ma). falsch: Der Verkäufer hat sie schon geflickt, aber
+//            ein Ring ist vertauscht, der Spieler tippt ihn an (M4·Er).
+// Passt es nicht oder kommt keine Antwort, spricht der Verkäufer das Muster und hängt den passenden Ring ein.
+// Das Eis gibt es in jedem Fall: Die Gruppe hat die Kette zusammen repariert, es ist keine Belohnung für eine
+// Antwort. Danach ist die Kette ganz und fährt am Ende mit dem Wagen weiter.
+
+// Die Farbe eines Rings als Wort. Auf Deutsch ein Hauptwort („Rot“), sonst klein („red“), am Satzanfang groß.
+const farbe = (i, anfang = false) => {
+  const w = wort('farbe', KETTE_FARBEN[i]);
+  return anfang || sprache() === 'de' ? w[0].toUpperCase() + w.slice(1) : w;
+};
+const kettenOrt = (t, j) => `kette:${j}:${t.muster.soll.length}`;
+
+// Die Kette, wie sie schon hängt, wenn der Wagen hält: an zwei Haken, ein Ring fehlt oder ist vertauscht.
+function planeKette(t, zufall) {
+  const kurz = t.bestellen === 'stapel', wie = kurz ? 'weiter' : t.musterWie, farben = mische([0, 1, 2], zufall);
+  const kern = kurz ? [farben[0], farben[1]] : KERNE[Math.floor(zufall() * KERNE.length)].map((x) => farben[x]), N = kurz ? 5 : 7;
+  const soll = Array.from({ length: N }, (_, j) => kern[j % kern.length]);
+  const stelle = wie === 'weiter' ? N - 1 : 3 + Math.floor(zufall() * 3), anders = [0, 1, 2].filter((x) => x !== soll[stelle]);
+  const falsch = wie === 'falsch' ? anders[Math.floor(zufall() * anders.length)] : null;
+  return { kurz, wie, kern, soll, stelle, falsch };
+}
+
+async function haengeKette(k, t) {
+  const { b } = k, m = t.muster, N = m.soll.length;
+  t.ringe = [];
+  t.kette = [await b.hole('haken', `haken:0:${N}`), await b.hole('haken', `haken:1:${N}`)];
+  for (let j = 0; j < N; j += 1) {
+    if (j === m.stelle && m.wie !== 'falsch') continue;
+    t.ringe[j] = await b.hole('glied', kettenOrt(t, j), { i: j === m.stelle ? m.falsch : m.soll[j] });
+    t.kette.push(t.ringe[j]);
+  }
+}
+
+async function repariere(k, t, P) {
+  const { b } = k, V = t.V, m = t.muster, { kurz, wie, kern, soll, stelle } = m, ort = (j) => kettenOrt(t, j);
+  await b.schaue(V, S);
+  await sagt(k, V, wie === 'falsch' ? 'e.geflickt' : 'e.kaputt');
+  await sagt(k, V, 'e.angebot', { zahl: z(P) });
+  await b.schaue('eule', V);
+  await sagt(k, 'eule', 'e.annehmen');
+  await b.ansicht('kette');
+  await alleSchauen(k, ort(stelle));
+  // Der Verkäufer legt Ersatzringe auf die Theke: beim kurzen Muster seine zwei Farben, sonst alle drei.
+  const farbenLose = kurz ? [...kern].sort() : wie === 'falsch' ? [] : [0, 1, 2], lose = [];
+  for (const [x, f] of farbenLose.entries()) lose.push(await b.hole('glied', `lose:${x}`, { i: f }));
+  const passend = lose[farbenLose.indexOf(soll[stelle])];
+  const leer = wie === 'falsch' ? null : await b.hole('gliedLeer', ort(stelle));
+  const haenge = async (d) => {
+    await b.packe(d, ort(stelle), { ms: 300 });
+    t.ringe[stelle] = d;
+    t.kette.push(d);
+    lose.splice(lose.indexOf(d), 1);
+  };
+  // So klingt das Muster: Der Verkäufer zeigt die Ringe davor und spricht es, dann nennt er den gesuchten Ring.
+  const sprich = async () => {
+    for (let j = 0; j < Math.min(6, soll.length - 1); j += 1) await b.zeigeTipp(ort(j), 220);
+    if (kurz) return sagt(k, V, 'e.muster', { A: farbe(kern[0], true), a: farbe(kern[0]), b: farbe(kern[1]) });
+    await sagt(k, V, 'e.kernZwei', { A: farbe(kern[0], true), a: farbe(kern[0]), b: farbe(kern[1]), c: farbe(kern[2]) });
+    await sagt(k, V, { weiter: 'e.dannKommt', luecke: 'e.inDieLuecke', falsch: 'e.hierhin' }[wie], { Farbe: farbe(soll[stelle]) });
+  };
+  const zaehlt = zaehltFuer(k, 'S2.muster', 2, ([f, q]) => MUSTER_P[`${f}·${q}`] === wie);
+  if (wie === 'weiter') {
+    await b.zeigeTipp(ort(stelle), 600);
+    await frage(k, {
+      fragt: 'eule', satz: 'e.naechste', antwort: { art: 'tippen', ziele: [...lose], richtig: passend }, zaehlt: kurz ? zaehltFuer(k, 'S2.stapel', 2) : zaehlt,
+      passt: () => haenge(passend), zeige: async () => { await sprich(); await haenge(passend); },
+    });
+  } else if (wie === 'falsch') {
+    await sagt(k, 'G', 'e.stimmtNicht', {}, null);
+    const falsch = t.ringe[stelle], zeig = async () => { await b.zeigeTipp(falsch, 600); await sagt(k, V, 'e.vertan'); };
+    await frage(k, { fragt: 'eule', satz: 'e.wo', antwort: { art: 'tippen', ziele: [...t.ringe], richtig: falsch }, zaehlt, passt: zeig, zeige: async () => { await sprich(); await zeig(); } });
+    await b.packe(falsch, 'hinter', { ms: 250 });
+    t.kette.splice(t.kette.indexOf(falsch), 1);
+    t.ringe[stelle] = await b.hole('glied', ort(stelle), { i: soll[stelle] });
+    t.kette.push(t.ringe[stelle]);
+  } else {
+    // Die Ersatzringe liegen auf der Theke, einer von jeder Farbe. Der Spieler zieht einen in die Lücke.
+    await sagt(k, V, 'e.luecke');
+    await b.zeigeTipp(ort(stelle), 600);
+    await b.schaue('eule', S);
+    await sagt(k, 'eule', 'e.legstDu');
+    t.gefragt += 1;
+    const w = await b.ziehe([...lose], [ort(stelle)], { ms: 12000 });
+    await b.raeumeAntworten();
+    const ding = w?.ziel === ort(stelle) && lose.includes(w.ding) ? w.ding : null;
+    if (ding) { k.tag.ohneAntwort = 0; werteAntwort(k, zaehlt, ding === passend); } else k.tag.ohneAntwort = (k.tag.ohneAntwort ?? 0) + 1;
+    if (ding === passend) await haenge(ding);
+    else {
+      // Passt er nicht, legt der Verkäufer ihn zurück, spricht das Muster und hängt den passenden ein.
+      if (ding) { const x = lose.indexOf(ding); await b.packe(ding, ort(stelle), { ms: 200 }); await b.pause(400); await b.packe(ding, `lose:${x}`, { ms: 250 }); }
+      await sprich();
+      await haenge(passend);
+    }
+  }
+  if (leer) await b.packe(leer, 'hinter', { ms: 150 });
+  await gleichzeitig(k, lose, (d) => b.packe(d, 'hinter', { ms: 200 }), 60);
+  await sagt(k, V, 'e.ganz');
+  await b.ansicht('weit');
+  await sagt(k, V, 'e.geschenkt', { zahl: z(P) });
+  t.geschenkt = true;
+}
+
 async function bestellen(k, lage) {
   const { b } = k, t = lage.t, P = t.esser.length;
   await b.schaue(t.V, S);
@@ -432,6 +468,7 @@ async function bestellen(k, lage) {
     else if (um === 'selbst' && w === S) await gruessRaetsel(regieVon(k), { wer: S, gegenueber: t.V, spiel });
     else await sag(w, grussVon(w));
   }
+  if (t.muster) await repariere(k, t, P);
   await sagt(k, t.V, 'e.gutenTag');
   // Jeder wählt seine Sorte selbst, der Reihe nach, wie sie anstehen. Die Eule erklärt nichts, sie sagt nur ihre
   // Sorte, wie der Gast. Der Spieler tippt seine an; es gibt kein Richtig und kein Falsch.
@@ -519,7 +556,8 @@ async function uebrig(k, lage) {
 
 const P = (x, y) => ({ x: x * 60, y: y * 60 });
 const VOR_BANK = [P(4.6, 5.9), P(7.6, 5.9), P(10.4, 5.9)];
-const bezahlen = (k, lage) => geld(k, { e10: 'S2.bezahlen', ort: VOR_BANK[1], orte: VOR_BANK, wer: lage.t.V, kasse: 'hinter', vor: 'ek.geld.bezahlen', ware: { Was: 'Das Eis' } });
+// Hat die Gruppe die Kette repariert, ist das Eis geschenkt: Dann wird nicht bezahlt.
+const bezahlen = (k, lage) => !lage.t.geschenkt && geld(k, { e10: 'S2.bezahlen', ort: VOR_BANK[1], orte: VOR_BANK, wer: lage.t.V, kasse: 'hinter', vor: 'ek.geld.bezahlen', ware: { Was: 'Das Eis' } });
 const kaugummi = (k) => glas(k, { e13: 'S2.glas', ort: VOR_BANK[1], orte: VOR_BANK, vor: 'ek.glas.eis' });
 
 // ---------- Teil 5: Weitergehen. Der Verkäufer klappt den Schirm zu und fährt weiter.
@@ -528,8 +566,8 @@ async function weiter(k, lage) {
   const { b } = k, t = lage.t;
   // Der Verkäufer verabschiedet sich, und alle verabschieden ihn.
   await winktUnd(b, t.V, () => gruessen((w, s) => sagt(k, w, s), [t.V, S, t.gast, 'eule'], 'tschuess'));
-  await gleichzeitig(k, [...t.sorten, ...t.theke], (d) => b.packe(d, 'wagen', { ms: 150 }), 60);
-  Object.assign(t, { sorten: [], theke: [] });
+  await gleichzeitig(k, [...t.sorten, ...t.kette], (d) => b.packe(d, 'wagen', { ms: 150 }), 60);
+  Object.assign(t, { sorten: [], kette: [], ringe: [] });
   await b.wandle(t.wagen, 'eiswagenzu');
   const faehrt = Promise.all([b.schiebe(t.wagen, 'wagen:aus', { ms: 2600 }), b.gleite(t.V, 'hinter:aus', { ms: 2600 })]);
   await alleSchauen(k, 'wagen');
@@ -574,9 +612,10 @@ export default {
     Object.assign(t, {
       V, stufe, musterWie, kinder, vorne: kinder.slice(0, v), hinten: kinder.slice(v), gruppe, reihe: [], bedient: false,
       fragen: fragen.slice(0, Math.max(zahl, lage.fragen?.length ?? 0)), bestellen, mehrWie: mehrWie === 'pruefen' && !t.gast ? 'erkennen' : mehrWie,
-      sorte: Math.floor(zufall() * 3), wahl, esser: [...t.da.slice(1).reverse(), 'eule'], waffeln: [], kugeln: [], sorten: [], theke: [],
-      wagen: null, gegessen: false, fort: false,
+      sorte: Math.floor(zufall() * 3), wahl, esser: [...t.da.slice(1).reverse(), 'eule'], waffeln: [], kugeln: [], sorten: [],
+      kette: [], ringe: [], muster: null, geschenkt: false, wagen: null, gegessen: false, fort: false,
     });
+    if (bestellen === 'stapel' || bestellen === 'muster') t.muster = planeKette(t, zufall);
   },
 
   async aufbau(b, lage) {

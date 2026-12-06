@@ -143,13 +143,15 @@ export default uebersetze(gruppiere({
   'e.habe': ['Ich habe noch {zahl} Kugeln übrig.'], 'e.gleich': ['{du}Gibst du jedem gleich viele?'], 'e.fuerDich': ['Eine für dich.'],
   'e.jederHat': ['Jetzt hat jeder {zahl}.'], 'e.jederEine': ['Jetzt hat jeder eine.'],
   'e.fuer': ['{Z} Kugeln für {zahl}.'], 'e.wieViele': ['{du}Wie viele bekommt jeder?'],
-  'e.welche': ['Welche kommt jetzt?'], 'e.naechste': ['{du}Welche Kugel kommt als nächste?'], 'e.muster': ['{A}, {b}, {a}, {b}. Dann kommt {a}.'],
-  // Muster in der langen Reihe (M4, M5). {a}, {b}, {c}: die drei Kugeln des Musters, {Sorte} die gesuchte.
-  'e.reihe': ['Ich lege die Kugeln schön in eine Reihe.'], 'e.luecke': ['Eine Kugel fehlt noch in meiner Reihe.'],
-  'e.legstDu': ['{du}Legst du die passende Kugel in die Lücke?'], 'e.passt': ['Danke. Jetzt ist die Reihe ganz.'],
-  'e.stimmtNicht': ['In der Reihe stimmt etwas nicht.'], 'e.wo': ['{du}Welche Kugel ist vertauscht?'], 'e.vertan': ['Da habe ich mich vertan.'],
-  'e.kernZwei': ['{a}, {b}, {c}, {a}, {b}, {c}.'], 'e.dannKommt': ['Dann kommt {Sorte}.'],
-  'e.inDieLuecke': ['In die Lücke kommt {Sorte}.'], 'e.hierhin': ['Hierhin gehört {Sorte}.'],
+  // Die kaputte Kette (M3 bis M5). {A}, {a}, {b}, {c}: die Farben des Musters, {Farbe} die gesuchte.
+  'e.kaputt': ['Meine Kette ist kaputt.'], 'e.geflickt': ['Ich habe meine Kette geflickt. Aber sie sieht komisch aus.'],
+  'e.angebot': ['Wer sie repariert, bekommt {zahl} Eis.'], 'e.annehmen': ['Das machen wir. Wir reparieren sie zusammen.'],
+  'e.naechste': ['{du}Welcher Ring kommt als nächster?'], 'e.muster': ['{A}, {b}, {a}, {b}. Dann kommt {a}.'],
+  'e.luecke': ['In meiner Kette fehlt ein Ring.'], 'e.legstDu': ['{du}Legst du den passenden Ring in die Lücke?'],
+  'e.stimmtNicht': ['In der Kette stimmt etwas nicht.'], 'e.wo': ['{du}Welcher Ring ist vertauscht?'], 'e.vertan': ['Da habe ich mich vertan.'],
+  'e.kernZwei': ['{A}, {b}, {c}, {a}, {b}, {c}.'], 'e.dannKommt': ['Dann kommt {Farbe}.'],
+  'e.inDieLuecke': ['In die Lücke kommt {Farbe}.'], 'e.hierhin': ['Hierhin gehört {Farbe}.'],
+  'e.ganz': ['Jetzt ist meine Kette wieder ganz.'], 'e.geschenkt': ['Danke. Ihr bekommt {zahl} Eis geschenkt.'],
   'e.schmecken': ['{Lass es dir|Lasst es euch} schmecken.'],
 
   // ---------- Teil 4: Auf der Bank

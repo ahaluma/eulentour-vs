@@ -4,6 +4,9 @@
 // Die drei Sorten: Erdbeere, Vanille, Schokolade.
 export const SORTEN = ['Erdbeere', 'Vanille', 'Schokolade'];
 const EIS = ['#f7a1b5', '#fff3c4', '#8a5a3c'], EIS_RAND = ['#d9708a', '#d9c98a', '#5f3a22'];
+// Die drei Farben der Kette am Eiswagen, mit ihrem Wort (js/wortschatz.js): rot, gelb, blau.
+export const KETTE_FARBEN = ['rot', 'gelb', 'blau'];
+const KETTE = ['#e5484d', '#f5c518', '#3d7fd9'], KETTE_RAND = ['#9e2a2e', '#a8820a', '#24508f'];
 const kugel = (f, y = 0, r = 13) => `<circle cx="0" cy="${y}" r="${r}" fill="${EIS[f]}" stroke="${EIS_RAND[f]}" stroke-width="2.5"/><path d="M${-r * 0.5} ${y - r * 0.35} q${r * 0.4} ${-r * 0.5} ${r * 0.9} ${-r * 0.1}" fill="none" stroke="#fff" stroke-width="3" opacity=".6" stroke-linecap="round"/>`;
 const waffel = '<path d="M-12 -8 H12 L0 26Z" fill="#e2b06a" stroke="#a9743c" stroke-width="2.5" stroke-linejoin="round"/><path d="M-7 -2 L5 12 M7 -2 L-5 12" stroke="#a9743c" stroke-width="1.5" opacity=".7"/>';
 // Ein Eis: i = Sorte + 3 · Kugeln (0 bis 3 Kugeln). Der Nullpunkt liegt am Rand der Waffel.
@@ -16,7 +19,8 @@ const eisBild = (i) => {
 };
 
 // Der Eiswagen: ein Fahrrad mit Kühlkasten, die Theke oben bei y = −96. offen: Der Schirm ist aufgespannt.
-// Das gemalte Eis sitzt rechts am Kasten, damit links Platz für eine lange Reihe Kugeln ist (S2.muster).
+// Das gemalte Eis hängt als Schild am Schirmstock, damit die ganze Vorderseite des Kastens frei ist für die
+// Kette des Verkäufers (S2.stapel, S2.muster).
 const wagen = (offen) => {
   const schirm = offen
     ? '<path d="M0 -100 V-236" stroke="#8a6248" stroke-width="7"/><path d="M-150 -214 Q0 -300 150 -214Z" fill="#fff" stroke="#c94a48" stroke-width="4" stroke-linejoin="round"/><path d="M-150 -214 Q-100 -268 -50 -214 M-50 -214 Q0 -276 50 -214 M50 -214 Q100 -268 150 -214" fill="#f25f5c" opacity=".85"/>'
@@ -24,7 +28,7 @@ const wagen = (offen) => {
   return `<ellipse cx="10" cy="4" rx="170" ry="12" fill="#0002"/>${schirm}
     <g fill="none" stroke="#4c5a66" stroke-width="7"><circle cx="-92" cy="-26" r="26"/><circle cx="60" cy="-26" r="26"/><circle cx="172" cy="-26" r="26"/><path d="M118 -52 L172 -26 M118 -52 L150 -112 h26" stroke-linecap="round"/></g>
     <rect x="-128" y="-96" width="246" height="66" rx="10" fill="#bfe6f5" stroke="#3d8bd3" stroke-width="4"/><rect x="-136" y="-104" width="262" height="14" rx="6" fill="#fff" stroke="#3d8bd3" stroke-width="3"/>
-    <g transform="translate(98 -62)">${waffel}${kugel(0, -16, 11)}</g>`;
+    <g transform="translate(0 -150)"><circle cx="0" cy="-4" r="26" fill="#fff" stroke="#3d8bd3" stroke-width="4"/><g transform="scale(.75) translate(0 -4)">${waffel}${kugel(0, -16, 11)}</g></g>`;
 };
 
 // Ein Eimer zum Durchschauen: Man sieht, wie hoch der Sand darin steht. b, h: Breite und Höhe, f: die Farbe,
@@ -53,6 +57,13 @@ export const BILD = {
   // Eine Sorte in der Theke: ein Becher voll Eis.
   sorte: (i = 0) => `<rect x="-20" y="-6" width="40" height="22" rx="5" fill="#dfe7ee" stroke="#8e9ba8" stroke-width="3"/><path d="M-17 -6 Q-10 -26 0 -18 Q10 -28 17 -6Z" fill="${EIS[i % 3]}" stroke="${EIS_RAND[i % 3]}" stroke-width="2.5" stroke-linejoin="round"/>`,
   eiswagen: () => wagen(true), eiswagenzu: () => wagen(false),
+  // Ein Ring der Kette am Eiswagen, groß und kräftig: i = 0 rot, 1 gelb, 2 blau (KETTE). Die Ringe greifen
+  // ineinander, wenn sie 33 auseinander hängen ('kette:…').
+  glied: (i = 0) => `<rect x="-21" y="-14" width="42" height="28" rx="14" fill="none" stroke="${KETTE_RAND[i % 3]}" stroke-width="11"/><rect x="-21" y="-14" width="42" height="28" rx="14" fill="none" stroke="${KETTE[i % 3]}" stroke-width="6.5"/><path d="M-12 -12 q6 -3 14 -2" fill="none" stroke="#fff" stroke-width="2.5" opacity=".6" stroke-linecap="round"/>`,
+  // Wo ein Ring fehlt: ein gestrichelter Umriss, damit man die Lücke sieht.
+  gliedLeer: () => '<rect x="-21" y="-14" width="42" height="28" rx="14" fill="none" stroke="#8e9ba8" stroke-width="4" stroke-dasharray="7 6"/>',
+  // Ein Haken am Kasten, an dem die Kette hängt.
+  haken: () => '<circle cx="0" cy="-8" r="6" fill="#8e9ba8" stroke="#5f6770" stroke-width="2.5"/><path d="M0 -3 v8 q0 9 -8 7" fill="none" stroke="#5f6770" stroke-width="4" stroke-linecap="round"/>',
   // Die Tafel am Wagen zeigt, welche Nummer dran ist.
   tafel: (i = 0) => `<rect x="-26" y="-24" width="52" height="48" rx="6" fill="#33423a" stroke="#8a6248" stroke-width="5"/><text x="0" y="13" text-anchor="middle" font-size="36" font-weight="800" fill="#fff" style="font-family:inherit">${i}</text>`,
   zettel: (i = 0) => `<rect x="-17" y="-20" width="34" height="40" rx="4" fill="#fffaf0" stroke="#c9b48a" stroke-width="3"/><text x="0" y="11" text-anchor="middle" font-size="30" font-weight="800" fill="#2b1a10" style="font-family:inherit">${i}</text>`,

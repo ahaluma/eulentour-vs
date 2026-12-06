@@ -549,7 +549,13 @@ test('S2 läuft mit jeder Frage durch; am Ende ist alles Eis gegessen und der Wa
     for (const x of txt.filter((y) => y.includes('Mia'))) assert.match(x, /^Mia, .*\?$/u);
     if (bestellen === 'waffel') assert.ok(txt.includes('Mia, reichen die Waffeln für alle?') && txt.some((x) => ['Jeder hat eine Waffel.', 'Eine Waffel bleibt übrig.', 'Eine Waffel fehlt noch.'].includes(x)), hier);
     if (bestellen === 'verteilen' || bestellen === 'vorhersagen') assert.ok(txt.some((x) => /^Jetzt hat jeder (eine|zwei)\.$/.test(x)), hier);
-    if (bestellen === 'stapel') assert.ok(txt.includes('Mia, welche Kugel kommt als nächste?'), hier);
+    if (bestellen === 'stapel') assert.ok(txt.includes('Mia, welcher Ring kommt als nächster?'), hier);
+    // Wer die Kette repariert, bekommt so viele Eis, wie die Gruppe groß ist; dann wird nicht bezahlt.
+    if (bestellen === 'stapel' || bestellen === 'muster') {
+      const zahl = gast ? 'drei' : 'zwei';
+      assert.ok(txt.includes(`Wer sie repariert, bekommt ${zahl} Eis.`) && txt.includes('Das machen wir. Wir reparieren sie zusammen.') && txt.includes(`Danke. Ihr bekommt ${zahl} Eis geschenkt.`), hier);
+      assert.ok(t.geschenkt && b.rufe('ansicht').some((a) => a[0] === 'kette'), hier);
+    }
   }
   besetze('baer');
   assert.equal(verkaeufer('igel'), 'fuchs');
@@ -608,36 +614,46 @@ test('S2 Unterschied: Der Spieler hat mehr Kugeln; gefragt wird, wie viele mehr;
   assert.equal(x.t.mehrWie, 'vorhersagen');
 });
 
-test('S2 Muster: welche Kugel als nächste kommt, welche in die Lücke gehört, welche vertauscht ist', async () => {
+test('S2 Kette: Der Verkäufer hat eine kaputte Kette; welcher Ring als nächster kommt, in die Lücke gehört, vertauscht ist', async () => {
   const FRAGE = { weiter: 'M5·Er', luecke: 'M4·Ma', falsch: 'M4·Er' };
   for (const wie of MUSTER) for (let saat = 1; saat <= 16; saat += 1) {
     const recht = saat % 2 === 1, gast = saat % 3 ? 'hase' : null, hier = `${wie} ${saat}`;
-    const { t, txt } = await besuch('S2', { saat, gast, kind: ['muster'], frage: { muster: FRAGE[wie] }, antwort: (m, a, lage) => {
+    const { t, b, txt } = await besuch('S2', { saat, gast, kind: ['muster'], frage: { muster: FRAGE[wie] }, antwort: (m, a, lage) => {
       const mu = lage.t.muster;
-      if (!mu) return null;
+      if (!mu || lage.t.geschenkt) return null;
+      // Die Ersatzringe liegen in der Reihenfolge ihrer Farben auf der Theke.
       if (wie === 'luecke' && m === 'ziehe') return recht ? { ding: a[0][mu.soll[mu.stelle]], ziel: a[1][0] } : saat % 4 === 2 ? null : { ding: a[0].find((_, x) => x !== mu.soll[mu.stelle]), ziel: a[1][0] };
-      if (wie === 'weiter' && m === 'tippe') return recht ? lage.t.sorten[mu.soll[6]] : lage.t.sorten[(mu.soll[6] + 1) % 3];
+      if (wie === 'weiter' && m === 'tippe' && a[0].length === 3) return recht ? a[0][mu.soll[6]] : a[0][(mu.soll[6] + 1) % 3];
       if (wie === 'falsch' && m === 'tippe' && a[0].length === 7) return recht ? a[0][mu.stelle] : a[0][(mu.stelle + 1) % 7];
       return null;
     } });
     assert.equal(t.bestellen, 'muster', hier);
     const { kern, soll, stelle, falsch } = t.muster;
-    // Das Muster hat drei Stücke, und die Reihe wiederholt es.
+    // Das Muster hat drei Stücke, und die Kette wiederholt es.
     assert.equal(kern.length, 3);
     assert.ok(new Set(kern).size >= 2, hier);
     assert.deepEqual(soll, [0, 1, 2, 3, 4, 5, 6].map((j) => kern[j % 3]));
     if (wie === 'weiter') assert.equal(stelle, 6); else assert.ok(stelle >= 3 && stelle <= 5, hier);
     if (wie === 'falsch') assert.notEqual(falsch, soll[stelle]);
-    assert.ok(txt.includes({ weiter: 'Mia, welche Kugel kommt als nächste?', luecke: 'Mia, legst du die passende Kugel in die Lücke?', falsch: 'Mia, welche Kugel ist vertauscht?' }[wie]), `${hier}: ${txt.join(' | ')}`);
-    // Passt die Antwort, geht es weiter. Sonst spricht der Verkäufer das Muster und nennt die richtige Kugel.
-    const muster = `${SORTEN[kern[0]]}, ${SORTEN[kern[1]]}, ${SORTEN[kern[2]]}, ${SORTEN[kern[0]]}, ${SORTEN[kern[1]]}, ${SORTEN[kern[2]]}.`;
+    // Der Verkäufer bietet so viele Eis an, wie die Gruppe groß ist, und die Eule nimmt an.
+    const zahl = gast ? 'drei' : 'zwei';
+    assert.ok(txt.includes(wie === 'falsch' ? 'Ich habe meine Kette geflickt. Aber sie sieht komisch aus.' : 'Meine Kette ist kaputt.'), hier);
+    assert.ok(txt.indexOf(`Wer sie repariert, bekommt ${zahl} Eis.`) < txt.indexOf('Das machen wir. Wir reparieren sie zusammen.'), hier);
+    assert.ok(txt.includes({ weiter: 'Mia, welcher Ring kommt als nächster?', luecke: 'Mia, legst du den passenden Ring in die Lücke?', falsch: 'Mia, welcher Ring ist vertauscht?' }[wie]), `${hier}: ${txt.join(' | ')}`);
+    // Passt die Antwort, geht es weiter. Sonst spricht der Verkäufer das Muster und nennt den passenden Ring.
+    const F = (i) => ['Rot', 'Gelb', 'Blau'][i];
+    const muster = `${F(kern[0])}, ${F(kern[1])}, ${F(kern[2])}, ${F(kern[0])}, ${F(kern[1])}, ${F(kern[2])}.`;
     assert.equal(txt.includes(muster), !recht, hier);
-    const richtig = SORTEN[soll[stelle]];
-    if (!recht) assert.ok(txt.includes({ weiter: `Dann kommt ${richtig}.`, luecke: `In die Lücke kommt ${richtig}.`, falsch: `Hierhin gehört ${richtig}.` }[wie]), hier);
-    if (wie === 'luecke') assert.equal(txt.includes('Danke. Jetzt ist die Reihe ganz.'), recht, hier);
+    if (!recht) assert.ok(txt.includes({ weiter: `Dann kommt ${F(soll[stelle])}.`, luecke: `In die Lücke kommt ${F(soll[stelle])}.`, falsch: `Hierhin gehört ${F(soll[stelle])}.` }[wie]), hier);
     if (wie === 'falsch') assert.ok(txt.includes('Da habe ich mich vertan.'), hier);
-    // Danach bekommt jeder eine Kugel, und die Reihe kommt am Ende zurück in den Wagen.
+    // Die Ansicht kommt nah an die Kette und wieder zurück. Danach ist die Kette ganz, das Eis geschenkt, und jeder bekommt eine Kugel.
+    const ansichten = b.rufe('ansicht').map((x) => x[0]);
+    assert.deepEqual(ansichten.slice(ansichten.indexOf('kette'), ansichten.indexOf('kette') + 2), ['kette', 'weit'], hier);
+    assert.equal(t.ringe.length, 0, hier);
+    assert.ok(txt.indexOf('Jetzt ist meine Kette wieder ganz.') < txt.indexOf(`Danke. Ihr bekommt ${zahl} Eis geschenkt.`), hier);
+    assert.ok(txt.indexOf(`Danke. Ihr bekommt ${zahl} Eis geschenkt.`) < txt.indexOf('Was darf es sein?'), hier);
     assert.ok(txt.includes('Eine für dich.'), hier);
+    assert.ok(!txt.some((x) => /Kugel kommt|Kugel ist vertauscht|Kugeln schön in eine Reihe/.test(x)), hier);
   }
 });
 

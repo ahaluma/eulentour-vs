@@ -4,6 +4,13 @@ Was sich für Kinder, Eltern und Mitarbeitende geändert hat, neueste zuerst. Da
 
 ## Unveröffentlicht
 
+### Eiswagen: die kaputte Kette statt Kugeln im Muster
+
+- Die Musteraufgaben mit den Eiskugeln in der Theke sind weg. Stattdessen hängt vorn am Eiswagen eine Kette aus roten, gelben und blauen Ringen, und sie ist kaputt.
+- Der Verkäufer sagt: „Wer sie repariert, bekommt zwei Eis.“ Er nennt so viele, wie Spieler, Gast und Eule zusammen sind. Die Eule nimmt immer an: „Das machen wir. Wir reparieren sie zusammen.“
+- Die Ansicht fährt nah an die Kette heran, die Ringe sind groß. Das Kind sagt, welcher Ring als nächster kommt, zieht den passenden in die Lücke oder tippt den vertauschten an. Danach ist die Kette ganz, und das Eis ist geschenkt; bezahlt wird dann nicht.
+- Das Eisschild hängt jetzt am Schirmstock, damit die Kette die ganze Vorderseite des Wagens hat. In Deutsch, Englisch und Nepali.
+
 ### Schnelleres Spiel- und Sprechtempo
 
 - Figuren bewegen sich, Pausen sind kürzer und alle Stimmen sprechen etwa 20 % schneller. Ohne Ton bleiben die Sätze entsprechend kürzer stehen.

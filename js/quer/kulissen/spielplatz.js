@@ -13,7 +13,9 @@ import { himmel, blumen } from './teich.js';
 // Im Sand kommt die Ansicht nah heran: Eimer und Form werden groß genug, dass man sieht, wie voll sie sind.
 // Gast, Spieler und die Eule auf ihrem Pfosten bleiben im Bild. x und mitte: die Mitte in Feldern, f: wie
 // stark vergrößert wird.
-export const NAH = { sand: { x: 15.6, mitte: 5.4, f: 1.7 } };
+// Am Eiswagen kommt die Kette nah heran: Kasten, Theke und Verkäufer füllen das Bild, die Ringe sind groß
+// genug zum Antippen und Ziehen.
+export const NAH = { sand: { x: 15.6, mitte: 5.4, f: 1.7 }, kette: { x: 14.4, mitte: 5.85, f: 2.0 } };
 export function ausschnitte(breite, hoehe) {
   const a = alleAusschnitte(breite, hoehe), [x0, y0, b, h] = a.nah, zwischen = (v, min, max) => Math.max(min, Math.min(max, v));
   for (const [name, n] of Object.entries(NAH)) {
@@ -36,7 +38,8 @@ export const SCHLANGE_MAX = 6, WEIT_MAX = 5;
 // wartet. Die Gruppe steht oben am Ufer, die Eule sitzt auf dem Pfahl bei SITZ.
 export const TEICH = { ab: 1.5, breit: 1.7, n: 10, y: 6.45, rx: 0.76, ry: 0.4, wasser: [0.7, 5.05, 19.3, 7.62], sitz: { x: 10.3, y: 2.6 }, ufer: [1.1, 2.7] };
 // Der Eiswagen steht bei WAGEN, seine Theke liegt auf THEKE. Der Verkäufer steht dahinter, die Schlange links davor.
-export const EISWAGEN = { x: 14.6, y: 7.2, theke: 5.47, hinter: { x: 15.7, y: 6.45 }, schlange: 11.0, schritt: 1.25, bank: [6.6, 8.2, 9.8], muell: 11.7 };
+// Die Kette hängt vorn am Kasten bei KETTE.
+export const EISWAGEN = { x: 14.6, y: 7.2, theke: 5.47, hinter: { x: 15.7, y: 6.45 }, schlange: 11.0, schritt: 1.25, bank: [6.6, 8.2, 9.8], muell: 11.7, kette: { x: 14.52, y: 6.15, schritt: 0.55 } };
 // Die Wippe steht bei x; die Sitze sind ARM Felder vom Bock entfernt. Die Messlatte hat ihren Strich zwischen
 // Katze und Eichhörnchen (docs/spielwelt.md): 177 von 250.
 export const WIPPE = { x: 6.0, y: 7.2, arm: 2.3, hoch: 0.85, kipp: 0.37, latte: 10.6, boden: 7.1, strich: 177 };
@@ -112,7 +115,9 @@ function teichOrt(a, x, i) {
 // Am Eiswagen:
 //   'wagen', 'wagen:aus'  der Wagen, und rechts außerhalb   'hinter', 'hinter:aus'  der Verkäufer hinter der Theke
 //   'schlange:1'  ein Platz in der Reihe   'sorte:1'  ein Becher in der Theke   'halter:2'  eine Waffel im Halter
-//   'theke:3'  eine Kugel vorn an der Theke   'muster:5'  eine Kugel in der langen Reihe   'tafel', 'rolle'   'bank:1'  ein Platz auf der Bank   'muell'
+//   'theke:3'  eine Kugel vorn an der Theke   'tafel', 'rolle'   'bank:1'  ein Platz auf der Bank   'muell'
+//   'kette:2:7'  der dritte von sieben Ringen der Kette vorn am Kasten   'haken:0:7', 'haken:1:7'  ihre Haken links und rechts
+//   'lose:1'  ein loser Ring auf der Theke
 function eisOrt(a, x, y, L) {
   const E = EISWAGEN, i = Number(x);
   if (a === 'wagen') return x === 'aus' ? { x: L.rechts, y: E.y * Q, rx: 190, ry: 130 } : { x: E.x * Q, y: E.y * Q, rx: 190, ry: 130 };
@@ -121,8 +126,10 @@ function eisOrt(a, x, y, L) {
   if (a === 'sorte') return feld(15.0 + i * 0.72, E.theke - 0.22, 0.4, 0.4);
   if (a === 'halter') return feld(12.75 + i * 0.52, E.theke - 0.5, 0.3, 0.55);
   if (a === 'theke') return feld(12.95 + i * 0.6, E.theke + 0.75, 0.28, 0.28);
-  // Eine lange Reihe Kugeln vorn an der Theke (Muster): sieben Plätze, enger als 'theke', links vom gemalten Eis.
-  if (a === 'muster') return feld(12.75 + i * 0.5, E.theke + 0.75, 0.25, 0.27);
+  // Die Kette hängt mittig vorn am Kasten, ein Ring alle KETTE.schritt Felder; y gibt an, wie viele Ringe sie hat.
+  if (a === 'kette') return feld(E.kette.x + (i - (Number(y) - 1) / 2) * E.kette.schritt, E.kette.y, 0.33, 0.3);
+  if (a === 'haken') return feld(E.kette.x + (i ? 1 : -1) * ((Number(y) - 1) / 2 * E.kette.schritt + 0.45), E.kette.y - 0.12, 0.15, 0.15);
+  if (a === 'lose') return feld(12.85 + i * 0.66, E.theke - 0.22, 0.33, 0.3);
   if (a === 'tafel') return feld(12.0, 4.35, 0.5, 0.45);
   if (a === 'rolle') return feld(12.35, 5.9, 0.35, 0.4);
   if (a === 'bank') return feld(E.bank[i], 3.75, 0.5, 0.3);
