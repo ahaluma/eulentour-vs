@@ -9,6 +9,10 @@ Was sich für Kinder, Eltern und Mitarbeitende geändert hat, neueste zuerst. Da
 - Figuren bewegen sich, Pausen sind kürzer und alle Stimmen sprechen etwa 20 % schneller. Ohne Ton bleiben die Sätze entsprechend kürzer stehen.
 - Die Zeit, die das Kind zum Antworten oder Handeln hat, bleibt gleich, ebenso wann die Ringe heller werden, die Zeigehand kommt oder der Weiter-Knopf ruft.
 
+### Beim Backen fehlen nur noch die Eier
+
+- Am Anfang von „Kuchen backen“ sagt der Spieler: „Ich habe schon angefangen, aber ich bin nicht fertig geworden. Mehl, Zucker, Butter und Salz sind schon in der Schüssel.“ und „Jetzt fehlen nur noch die Eier.“ In der Schüssel liegen dazu Mehl und ein Stück Butter. So stimmt das Rezept, auch wenn nur Eier dazukommen. In Deutsch, Englisch und Nepali.
+
 ### Schätzen, Reihenfolge und eine strengere Steuerung
 
 - Neu: **ungefähr schätzen** (Z22). Am Teich landet eine Schar Enten, beim Picknick liegt viel Essen auf dem Tablett: „Wie viele sind das ungefähr: fünf, zehn oder zwanzig?“ Danach zählt die Eule nach. Am Teich auch: „Gleich kommen noch einmal so viele. Wie viele sind es dann ungefähr?“ Und manchmal schätzt der Gast, und das Kind prüft.

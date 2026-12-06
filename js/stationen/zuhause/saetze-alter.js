@@ -17,6 +17,8 @@ export const KLEIN = {
   'k.zaehlen': ['Wir zählen die Karten.'],
   'k.ichMehr': ['Ich habe mehr. Ich habe gewonnen.'],
   'k.naechstes': ['Vielleicht gewinnst du nächstes Mal.'],
+  'b.angefangen': ['Mehl und Zucker sind schon drin.'],
+  'b.nurEier': ['Nur die Eier fehlen noch.'],
   'b.rezept': ['Im Rezept stehen die Eier.'],
   'b.zuViel': ['Zu viele. Ich lege welche zurück.'],
   'b.reiheUnd': ['Eine Reihe und {rest}. Das sind {zahl}.'],
