@@ -220,10 +220,19 @@ export const FLUSS = {
   zuegig: { pausen: 0.8, warten: 0.7 },
 };
 
+const jeZug = (ms, antwortart, zuege) => ms / (antwortart === 'ziehenBisWeiter' ? Math.max(1, zuege ?? 1) : (ZEIT_FAKTOR[antwortart] ?? 1));
+
+// Ein Fehler, schneller als das halbe Tempo des Kindes: eher getippt als gedacht. Erst ab fünf eigenen Zeiten,
+// vorher kennt die Eule das Tempo nicht. Dieselbe Grenze wie beim Spielfluss.
+export function vorschnell(stand, { richtig, ms, antwortart, zuege }) {
+  const t = stand?.schaetzung?.tempo;
+  if (richtig || !Number.isFinite(ms) || (t?.proben?.length ?? 0) < 5) return false;
+  return jeZug(ms, antwortart, zuege) < t.ms / 2;
+}
+
 function merkeLetzte(stand, { richtig, ms, antwortart, zuege }) {
-  const faktor = antwortart === 'ziehenBisWeiter' ? Math.max(1, zuege ?? 1) : (ZEIT_FAKTOR[antwortart] ?? 1);
   const liste = (stand.schaetzung.letzte ??= []);
-  liste.push({ r: richtig ? 1 : 0, ms: Number.isFinite(ms) ? Math.round(ms / faktor) : null });
+  liste.push({ r: richtig ? 1 : 0, ms: Number.isFinite(ms) ? Math.round(jeZug(ms, antwortart, zuege)) : null });
   if (liste.length > LETZTE) liste.splice(0, liste.length - LETZTE);
 }
 

@@ -5,7 +5,7 @@ import { merkeVorhaben } from '../tageszustand.js';
 import { werte } from '../lernstand.js';
 import { merkeImStand } from '../steuerung.js';
 import { modell } from '../../inhalt/modell/index.js';
-import { rechneEin, rechneBegriff, erwartungFuer, hatSchaetzung, LANGSAM } from '../schaetzung.js';
+import { rechneEin, rechneBegriff, erwartungFuer, hatSchaetzung, vorschnell, LANGSAM } from '../schaetzung.js';
 import { anrede } from '../sprache.js';
 import { ALLGEMEIN, satz, anDich, fuelle } from './saetze.js';
 import { sprache, inSprache } from '../sprachen.js';
@@ -316,14 +316,21 @@ export class Besuch {
       const p = erwartungFuer(inhalt, stand, rolle.key);
       rechneBegriff(stand, { text: this.uhr.text, p, richtig, antwortart: zeit.antwortart, jetzt });
     }
-    // Dieselbe Antwort für die Steuerung, auf den Fragen des neuen Datenmodells (docs/steuerung.md).
-    if (rolle.key) merkeImStand(modell, stand, { frage: rolle.modellFrage, key: rolle.key, perspektive, richtig, text: this.uhr?.text ?? '', tag: tag.datum });
-    this.uhr = null;
+    // Vorschnell misst am Tempo vor dieser Antwort, darum vor rechneEin.
+    const schnell = vorschnell(stand, { richtig, ...zeit });
     const s = rechneEin(inhalt, stand, { key: rolle.key, richtig, art, ...zeit, jetzt });
+    const langsam = Boolean(richtig && s && s.w <= LANGSAM);
+    // Dieselbe Antwort für die Steuerung, auf den Fragen des neuen Datenmodells (docs/steuerung.md).
+    if (rolle.key) {
+      merkeImStand(modell, stand, {
+        frage: rolle.modellFrage, key: rolle.key, perspektive, richtig, text: this.uhr?.text ?? '', tag: tag.datum,
+        langsam, art, vorschnell: schnell,
+      });
+    }
+    this.uhr = null;
     werte(inhalt, stand, {
       key: rolle.key, perspektive, richtig, sitzung: tag.datum, jetzt,
-      probe: rolle.art === 'probe', gewand: vorhaben.gewand, art, gebaut: this.gebaut,
-      langsam: Boolean(richtig && s && s.w <= LANGSAM),
+      probe: rolle.art === 'probe', gewand: vorhaben.gewand, art, gebaut: this.gebaut, langsam,
     });
     this.ergebnisse.push({ schritt: rolle.id, key: rolle.key, perspektive, r: richtig ? 1 : 0, art, folge });
     this.sichere();

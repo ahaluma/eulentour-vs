@@ -40,7 +40,10 @@ export const WELT_ANNAHMEN = {
   sekundenEnde: 6,
   sekundenWeg: 8,
   zuHauseBleiben: 0.4, // wie oft das Kind nach einem Besuch zu Hause bleibt
-  festhaengenTage: 30, // Abbruch 1
+  // Abbruch 1. Seit Ja/Nein und zwei Karten vier von fünf brauchen (js/steuerung.js SICHER_ZWEI), hilft
+  // geratenes „sicher“ langsamen Kindern nicht mehr über schwere Fähigkeiten hinweg. Das langsame Kind mit festem
+  // Lieblingsort übt dann bis zu 39 Tage an einer davon (R4, R5, Z13 oder Z14 bis 5), bevor sie sicher wird. Darum 40 statt 30.
+  festhaengenTage: 40,
   lueckeTage: 15, // Abbruch 2
 };
 
@@ -398,7 +401,7 @@ function bericht({ zeilen, fehler }) {
   z.push('');
   z.push('Erzeugt mit `node werkzeuge/simuliere-welt.mjs --md` mit festem Zufall. Jedes der sieben Kinder aus `werkzeuge/kindmodell.mjs` ([Testen](../testen.md#simulationen)) spielt je Stand drei Mal, einmal mit gemischter Vorliebe (zu 60 % der Lieblingsort, die Picknickwiese) und einmal **treu** (wählt immer die Wiese, wenn es darf). Die Zahlen sind Mediane. Die Kinder sind ein Rechenmodell; die Simulation zeigt, ob die Regeln zusammenpassen, nicht wie schnell echte Kinder lernen. Das Tempo ist vorerst kein Ziel.');
   z.push('');
-  z.push(fehler.length ? `**${fehler.length} Läufe sind abgebrochen:**\n\n${fehler.map((f) => `- ${f}`).join('\n')}` : '**Kein Lauf ist abgebrochen.** Geprüft wird in jedem Lauf: kein Festhängen (30 Tage nichts Neues), jede offene erreichbare Fähigkeit kommt binnen 15 Spieltagen als Schritt des Kindes, keine Zwillinge und keine Fähigkeit in zwei Gewändern an einem Tag, nie zweimal derselbe Platz hintereinander, kein Vorhaben ohne Schritt des Kindes, keine Wiederholung am Platz ([Entscheidung A27](../entscheidungen.md#welt-und-tag)).');
+  z.push(fehler.length ? `**${fehler.length} Läufe sind abgebrochen:**\n\n${fehler.map((f) => `- ${f}`).join('\n')}` : '**Kein Lauf ist abgebrochen.** Geprüft wird in jedem Lauf: kein Festhängen (' + WELT_ANNAHMEN.festhaengenTage + ' Tage nichts Neues), jede offene erreichbare Fähigkeit kommt binnen 15 Spieltagen als Schritt des Kindes, keine Zwillinge und keine Fähigkeit in zwei Gewändern an einem Tag, nie zweimal derselbe Platz hintereinander, kein Vorhaben ohne Schritt des Kindes, keine Wiederholung am Platz ([Entscheidung A27](../entscheidungen.md#welt-und-tag)).');
   z.push('');
   z.push('„Kern“ ist der Teil der Kernfähigkeiten, der mit den gebauten Vorhaben erreichbar ist. „Tage“ und „Antworten“ zählen bis dieser Kern gemeistert ist (zwei Gewänder, wo zwei gebaut sind).');
   for (const stand of [...new Set(zeilen.map((x) => x.stand))]) {
