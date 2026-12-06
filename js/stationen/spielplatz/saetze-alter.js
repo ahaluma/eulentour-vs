@@ -56,7 +56,6 @@ export const KLEIN = {
   'w.soNicht': ['So wippt es nicht.'],
   'w.reicht': ['Der Kopf ist am Strich.'],
   'w.reichtNicht': ['Bis zum Strich fehlt was.'],
-  'w.nichtEssen': ['Sandkuchen essen wir nicht.'],
   'w.weiter.B2Z': ['Zurück zur Brücke.'],
 };
 
@@ -96,8 +95,6 @@ export const GROSS = {
   'w.soNicht': ['So geht es nicht auf und ab. Eine Seite ist zu schwer.'],
   'w.backen': ['Wir backen einen Sandkuchen, aber nur zum Anschauen.'],
   'w.voll': ['Die Form muss voll werden, sonst fällt der Kuchen zusammen.'],
-  'w.schoen': ['Das ist schön geworden. Fast wie beim Bäcker.'],
-  'w.nichtEssen': ['Die essen wir aber nur zum Spaß. Sand knirscht zwischen den Zähnen.'],
   'w.weiter.A1': ['Ich habe Sand in den Schuhen, obwohl ich gar keine Schuhe trage.'],
 };
 
@@ -139,7 +136,5 @@ export const SCHULE = {
   'w.soNicht': ['So geht es nicht auf und ab. Eine Seite ist zu schwer, die Wippe ist nicht im Gleichgewicht.'],
   'w.backen': ['Wir backen einen Sandkuchen. Nur zum Anschauen, Sand ist kein Mehl.'],
   'w.voll': ['Die Form muss ganz voll werden. Mit nassem Sand hält der Kuchen besser.'],
-  'w.schoen': ['Das ist schön geworden. Ein Bäcker wäre neidisch.'],
-  'w.nichtEssen': ['Die essen wir aber nur zum Spaß. Sand knirscht nämlich zwischen den Zähnen.'],
   'w.weiter.A1': ['Ich habe Sand in den Schuhen, obwohl ich gar keine Schuhe trage. Rätselhaft.'],
 };

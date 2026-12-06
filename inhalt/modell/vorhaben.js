@@ -204,7 +204,6 @@ export default [
     anlass: ["Wippen geht nur, wenn es passt.","Im Sandkasten backen wir einen Kuchen für alle."],
     reihenfolgen: [["S4.wippe","S4.eimer","S4.messlatte","S4.kuchen"],["S4.eimer","S4.kuchen","S4.messlatte","S4.wippe"]],
     eltern: {"satz":"Auf der Wippe spürt Ihr Kind, was schwerer ist.","vorschlag":"Fragen Sie beim Einkaufen: „Was ist schwerer, die Milch oder das Brot?“"},
-    offen: [{"id":"S4.bauen","satz":"Was möchtest du im Sand bauen?"}],
     ende: "wippen",
     ereignisse: [
       {"id":"S4.wippe","was":"Wer ist schwerer? Welche Seite geht runter?","fragen":["G3·Er","G3·Vo","G3·Pr"],"baustein":"nebeneinander"},

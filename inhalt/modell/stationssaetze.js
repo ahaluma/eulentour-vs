@@ -35,7 +35,7 @@ export default {
   'S2.stapel': ['spielplatz:e.naechste'],
   'S2.waffel': ['spielplatz:e.reichen'],
   'S2.wievielte': ['spielplatz:e.letzter', 'spielplatz:stimmt'],
-  'S4.eimer': ['spielplatz:w.eimer', 'spielplatz:w.wieOft'],
+  'S4.eimer': ['spielplatz:w.eimer', 'spielplatz:w.passt', 'spielplatz:w.wieOft'],
   'S4.kuchen': ['spielplatz:stimmt'],
   'S4.messlatte': ['spielplatz:w.strich'],
   'T1.auseinander': ['teich:kueken.dann', 'teich:kueken.stimmt'],

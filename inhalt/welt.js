@@ -396,13 +396,12 @@ export default {
       },
       schritte: [
         { id: 'S4.wippe', was: 'Wer ist schwerer? Welche Seite geht runter?', fragen: ['G3·Er', 'G3·Vo', 'G3·Pr'], baustein: 'nebeneinander' },
-        { id: 'S4.eimer', was: 'Mit welchem Eimer wird die Form schneller voll?', fragen: ['G4·An'], baustein: 'nebeneinander' },
+        { id: 'S4.eimer', was: 'Eimer und Form: Welcher Eimer ist schneller? Wie oft muss der kleine noch? Wie oft passt er in den großen?', fragen: ['G4·An'], baustein: 'nebeneinander' },
         { id: 'S4.messlatte', was: 'Bist du groß genug für die Rutsche? Die Messlatte zeigt es.', fragen: ['G1·An'], baustein: 'nebeneinander' },
         { id: 'S4.kuchen', was: 'Der Sandkuchen wird verteilt, die Eule ist unsicher.', fragen: ['Z12·Pr'], baustein: 'verteilen' },
         { id: 'S4.turm', was: 'Ein Turm aus Klötzen: Was bleibt oben, was rollt herunter?', fragen: ['E8·Er', 'E8·Vo', 'E8·Pr'], baustein: 'nebeneinander' },
         { id: 'S4.kaefer', was: 'Ein Käfer krabbelt über Trittsteine: geradeaus, links, rechts.', fragen: ['E9·Ma', 'E9·Vo', 'E9·Pr'], baustein: 'bahn' },
       ],
-      offen: [{ id: 'S4.bauen', satz: 'Was möchtest du im Sand bauen?' }],
       ende: 'wippen',
     },
 

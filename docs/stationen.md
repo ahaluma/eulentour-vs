@@ -73,8 +73,15 @@ Code: `js/stationen/spielplatz/`. Je Besuch zwei bis drei Vorhaben nacheinander;
 ### S4 „Wippe und Sandkasten“
 
 - Braucht einen Gast; kommt der Spieler ohne, lädt der Besuch einen dazu.
-- Wippen: wer ist schwerer, welche Seite geht runter (G3); die Wippe kippt nach der festen Gewichtsreihe, die Eule setzt sich auf die leichte Seite. Messlatte: groß genug für die Rutsche (G1). Sandkasten: mit welchem Eimer wird die Form schneller voll (G4), Sandkuchen verteilen (Z12). Erste Klasse: Turm aus Klötzen (E8), Käfer auf Trittsteinen (E9).
-- Ende: Wippe waagrecht, Werkzeug an seinem Platz, die Sandkuchen bleiben stehen.
+- Wippen: wer ist schwerer, welche Seite geht runter (G3); die Wippe kippt nach der festen Gewichtsreihe, die Eule setzt sich auf die leichte Seite, dann wippt es kurz. Messlatte: groß genug für die Rutsche (G1); die Eule sitzt oben auf der Latte.
+- Sandkasten: Die Ansicht fährt nah heran, die Eule sitzt auf ihrem Pfosten links vom Sandkasten. Eimer und Form sind durchsichtig, man sieht, wie hoch der Sand steht; die Form hat einen Strich für jedes Teil. Der kleine Eimer füllt ein Teil, der große zwei (Form mit vier Teilen). Je Besuch eine von drei Fragen zum Inhalt (G4):
+  - **Welcher Eimer ist schneller?** Der Gast füllt die Form mit dem Eimer, den das Kind zeigt; die Eule zählt mit.
+  - **Wie oft noch?** Der kleine Eimer schüttet einmal, ein Teil ist voll. Wie oft muss er noch schütten (drei)?
+  - **Wie oft passt der kleine in den großen?** Der Gast schüttet den kleinen Eimer einmal in den großen; der große fasst zwei, drei oder vier kleine. Danach füllt der große die Form, die ebenso viele Teile hat, auf einmal.
+- Aus der vollen Form werden vier oder sechs Sandkuchen, die der Gast verteilt (Z12). Wird das Kind weder zu den Eimern noch zu den Kuchen gefragt, geht niemand in den Sand. Ohne Eimerfrage füllt der Gast die Form still.
+- Keine Frage ohne Folge: Die freie Frage „Was möchtest du im Sand bauen?“ ist weggefallen.
+- Erste Klasse: Turm aus Klötzen (E8), Käfer auf Trittsteinen (E9).
+- Ende: Wippe waagrecht, Eimer und Form leer an ihrem Platz, die Sandkuchen bleiben stehen.
 
 ## Teich
 

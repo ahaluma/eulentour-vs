@@ -15,7 +15,7 @@ import { NAMEN, MUSTER as NAMENS_MUSTER, planeName, merkeName, froschname, phase
 import { FRAGEN, ENDE, STUFEN as STUFEN_F, ORDNUNG, BEREICH, stufeFuer as stufeFrosch } from '../js/stationen/spielplatz/S3.js';
 import { STUFEN, LANG, TIERE_MIN, TIERE_MAX, stufeFuer, BESTELLEN, MEHR, MUSTER, verkaeufer } from '../js/stationen/spielplatz/S2.js';
 import { SORTEN } from '../js/quer/spielplatzdinge.js';
-import { BAUTEN, SCHUETTEN, grossGenug } from '../js/stationen/spielplatz/S4.js';
+import { SANDFRAGEN, SCHUETTEN, grossGenug } from '../js/stationen/spielplatz/S4.js';
 import { schwerer, GROESSE } from '../js/besetzung.js';
 import { figurName, gross } from '../js/sprache.js';
 import { zurueck } from '../js/stationen/bach/W1.js';
@@ -501,7 +501,7 @@ test('S2 und S4: Die Orte liegen im Bild, der Verkäufer steht hinter der Theke,
   const w = { L: spielplatzstelle('hase', { form: 'wippe' }).LAYOUT };
   for (const s of [0, 1]) for (const o of [`ws:${s}:unten`, `ws:${s}:oben`, `ws:${s}:mitte`, `wd:${s}:oben`, `wt:${s}`, `sand:${s}`, `eimer:${s}`, `teil:${s}:3`]) drin(w, o);
   for (let i = 0; i < 6; i += 1) drin(w, `rand:${i}`);
-  for (const o of ['latte', 'strich', 'an:latte', 'an:sand', 'form', 'ueber:form', 'haufen', 'bau', 'schaufel', 'wahl:0', 'wahl:2']) drin(w, o);
+  for (const o of ['latte', 'strich', 'an:latte', 'an:sand', 'form', 'ueber:form', 'ueber:eimer:1', 'haufen']) drin(w, o);
   assert.ok(ort('ws:0:unten', w).y > ort('ws:0:mitte', w).y && ort('ws:0:mitte', w).y > ort('ws:0:oben', w).y);
   assert.deepEqual(GROESSE.filter(grossGenug), ['baer', 'dino', 'fuchs', 'hase', 'katze']);
   for (const form of ['eis', 'wippe']) { const k = spielplatzstelle(null, { form }); assert.ok(k.male(k.LAYOUT).welt.length > 1500); }
@@ -661,8 +661,8 @@ test('S4 läuft mit jedem Paar durch: Die Wippe folgt dem Gewicht, die Messlatte
   for (const ich of WAHL) for (const gast of WAHL.filter((x) => x !== ich)) {
     besetze(ich);
     n += 1;
-    const wippenFrage = ['Er', 'Vo', 'Pr'][n % 3], sandFrage = ['eimer', 'wieOft', 'ohne'][n % 3];
-    const { r, b, t, txt } = await besuch('S4', { saat: n, kind: n % 4 ? 'alle' : [], gast, antwort: n % 5 === 1 ? stumm : zufaellig(n), lage: { wippenFrage, sandFrage, folgt: n % 2 === 0 } });
+    const wippenFrage = ['Er', 'Vo', 'Pr'][n % 3], sandFrage = [...SANDFRAGEN, 'ohne'][n % 4], gross = 2 + (n % 3);
+    const { r, b, t, txt } = await besuch('S4', { saat: n, kind: n % 5 ? 'alle' : [], gast, antwort: n % 5 === 1 ? stumm : zufaellig(n), lage: { wippenFrage, sandFrage, gross, folgt: n % 2 === 0 } });
     const hier = `${ich} mit ${gast}`;
     assert.equal(r.ende, 'fertig', hier);
     // Unten sitzt, wer schwerer ist: der Gast links (1), der Spieler rechts (2).
@@ -670,18 +670,21 @@ test('S4 läuft mit jedem Paar durch: Die Wippe folgt dem Gewicht, die Messlatte
     assert.equal(kippt[0], 1, 'der Gast setzt sich zuerst, seine Seite geht hinunter');
     assert.equal(kippt[1], schwerer(S, gast) ? 2 : 1, hier);
     assert.equal(kippt.at(-1), 0, 'am Ende steht die Wippe waagrecht');
-    assert.ok(kippt.length >= 7, 'es wippt ein paar Mal auf und ab');
+    assert.ok(kippt.length >= 5, 'es wippt auf und ab');
     // Die Eule setzt sich auf die leichte Seite.
     assert.ok(b.rufe('fliegeZu').some((a) => a[1] === `wd:${schwerer(S, gast) ? 0 : 1}:oben`), hier);
     if (wippenFrage === 'Pr') assert.ok(txt.includes('Ich bin schwerer als du.') && txt.includes('Mia, stimmt das?'));
-    if (n % 4 && txt.includes('Mia, reicht der Kopf bis an den Strich?')) assert.ok(!txt.includes(grossGenug(gast) ? 'Bis zum Strich fehlt noch ein Stück.' : 'Der Kopf reicht bis an den Strich.'), hier);
-    // Im Sand: Der kleine Eimer schüttet viermal, der große zweimal. Am Ende hat jeder gleich viele Kuchen.
-    if (sandFrage === 'wieOft') assert.ok(txt.includes('Zwei Eimer. Die Form ist voll.') && txt.includes('Vier Eimer. Die Form ist voll.'), hier);
+    if (n % 5 && txt.includes('Mia, reicht der Kopf bis an den Strich?')) assert.ok(!txt.includes(grossGenug(gast) ? 'Bis zum Strich fehlt noch ein Stück.' : 'Der Kopf reicht bis an den Strich.'), hier);
+    // Im Sand: Der kleine Eimer füllt ein Teil der Form, der große zwei. Am Ende hat jeder gleich viele Kuchen.
+    if (sandFrage === 'wieOft') assert.ok(txt.includes('Ein Eimer. Ein Teil ist voll.') && txt.includes('Mia, wie oft muss der kleine Eimer noch schütten?') && txt.includes('Noch drei Eimer. Die Form ist voll.'), hier);
+    if (sandFrage === 'umfuellen') assert.ok(txt.includes('Mia, wie oft passt der kleine Eimer in den großen?') && txt.includes(`${['Zwei', 'Drei', 'Vier'][gross - 2]} kleine Eimer. Der große ist voll.`), hier);
+    if (sandFrage === 'ohne' && n % 5 === 0) assert.equal(t.imSand, false, hier);
+    assert.ok(!txt.some((x) => /bauen|schön geworden|zum Spaß/u.test(x)), 'keine Frage und kein Satz ohne Folge');
+    if (t.imSand) assert.equal(b.ansichtName, 'weit', 'nach dem Sand fährt die Ansicht wieder weit');
     assert.equal(b.dinge.filter((d) => d.art === 'sandkuchen' && String(d.ort).startsWith('teil:')).length, t.n);
-    assert.deepEqual(t.verteilt, [t.n / 2, t.n / 2]);
-    for (const [art, o] of [['form', 'form'], ['schaufel', 'schaufel']]) assert.equal(b.dinge.find((d) => d.art === art).ort, o);
+    if (t.n) assert.deepEqual(t.verteilt, [t.n / 2, t.n / 2]);
+    assert.equal(b.dinge.find((d) => d.art === 'form').ort, 'form');
     assert.deepEqual(b.dinge.filter((d) => d.art === 'eimer').map((d) => d.ort), ['eimer:0', 'eimer:1']);
-    assert.equal(b.dinge.filter((d) => BAUTEN.includes(d.art) && d.ort === 'bau').length, 1);
     assert.ok(t.gefragt <= FRAGEN_MAX + 1, `${hier}: ${t.gefragt}`);
     for (const g of b.gesprochen.filter((x) => x.figur === S && !x.antwort)) assert.doesNotMatch(g.text, ZAHLWORT, g.text);
     for (const s of txt.filter((x) => x.includes('Mia'))) assert.match(s, /^Mia, .*\?$/u);
