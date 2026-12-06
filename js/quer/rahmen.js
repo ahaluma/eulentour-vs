@@ -32,15 +32,18 @@ import { KINDER_MAX } from '../kinder.js';
 import { ALTER, MINUTEN, GESCHLECHT, GESCHLECHT_ELTERN, ZAEHLT_BIS, sauberName, zeigeAuswahl, zeigeAnlegen, zeigeElternStart } from './startseite.js';
 import { zeigeEltern, zeichen, nachAenderung } from './elternblick.js';
 import { zeigeSperre } from './elternsperre.js';
+import { setzeSprache, spracheVon, spracheAusBrowser, SPRACHEN, WAEHLBAR } from '../sprachen.js';
+import { text } from '../oberflaeche.js';
+import { beobachteZiffern } from './ziffern.js';
 
 // Die Werte des Anlegens stehen bei der Startseite (js/quer/startseite.js); Tests und Stationen lesen sie hier.
 export { ALTER, MINUTEN, NAME_LAENGE, GESCHLECHT, GESCHLECHT_ELTERN, sauberName } from './startseite.js';
 
 const SEITE = `<div id="buehne"></div>
-<button class="papier" id="ton" aria-pressed="true" aria-label="Ton an oder aus">${zeichen('<path d="M4 9v6h4l5 4V5L8 9z" fill="#5a3a22"/><path class="an" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12"/><path class="aus" d="M17 9l5 6M22 9l-5 6"/>')}</button>
-<button class="papier" id="vollbild" aria-label="Vollbild">${zeichen('<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>', 2.6)}</button>
-<button class="papier" id="heim" aria-label="Zur Startseite">${zeichen('<path d="M3.5 11.5L12 4l8.5 7.5"/><path d="M6 10v9.5h4.5V15h3v4.5H18V10"/>')}</button>
-<button class="papier" id="elternKnopf" aria-label="Eltern-Blick">${zeichen('<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/>')}</button>
+<button class="papier" id="ton" aria-pressed="true" aria-label="">${zeichen('<path d="M4 9v6h4l5 4V5L8 9z" fill="#5a3a22"/><path class="an" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12"/><path class="aus" d="M17 9l5 6M22 9l-5 6"/>')}</button>
+<button class="papier" id="vollbild" aria-label="">${zeichen('<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>', 2.6)}</button>
+<button class="papier" id="heim" aria-label="">${zeichen('<path d="M3.5 11.5L12 4l8.5 7.5"/><path d="M6 10v9.5h4.5V15h3v4.5H18V10"/>')}</button>
+<button class="papier" id="elternKnopf" aria-label="">${zeichen('<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/>')}</button>
 <div id="start" hidden></div>
 <aside id="eltern" hidden aria-label="Eltern-Blick"></aside>`;
 
@@ -60,6 +63,23 @@ export class Rahmen {
     this.buehne = new Buehne(this.$('#buehne'), { sprecher: this.sprecher, geduld: this.s.geduld });
     this.verdrahte();
     this.beobachteLage(dokument);
+    beobachteZiffern(this.$('#buehne'));
+    this.richteSprache(this.geraetesprache);
+  }
+
+  // Die Sprache des Geräts: für die Startseite und als Vorschlag für ein neues Kind. Gewählt wird sie beim
+  // Anlegen eines Kindes; vorher gilt die Sprache des Browsers (js/sprachen.js).
+  get geraetesprache() {
+    const s = this.daten.einstellungen.sprache;
+    return WAEHLBAR.includes(s) ? s : spracheAusBrowser(globalThis.navigator?.languages ?? []);
+  }
+
+  // Setzt die Sprache für Sprachausgabe, Sätze und Texte (js/sprachen.js) und schreibt die Knöpfe neu.
+  richteSprache(code) {
+    setzeSprache(code);
+    this.wurzel.ownerDocument.documentElement.lang = SPRACHEN[code].bcp.split('-')[0];
+    for (const [id, schluessel] of [['#ton', 'ton'], ['#vollbild', 'vollbild'], ['#heim', 'zurStartseite'], ['#elternKnopf', 'elternBlick']]) this.$(id).setAttribute('aria-label', text(schluessel));
+    this.$('#szene')?.setAttribute('aria-label', text('szene'));
   }
 
   // Elternseiten stehen im Hochformat (Klasse hochkant am Rahmen, css/quer.css);
@@ -128,7 +148,7 @@ export class Rahmen {
         this.halteLage();
       }
     } catch {
-      this.hinweis('Vollbild ist hier gesperrt. Öffne das Spiel in einem eigenen Browser-Tab, dann geht es.');
+      this.hinweis(text('vollbildGesperrt'));
     }
   }
 
@@ -196,6 +216,7 @@ export class Rahmen {
 
   // Die Startseite: nur die Kinder und „Eltern“. neu: gleich das Formular zum Anlegen.
   zeigeStart(neu = false) {
+    this.richteSprache(this.geraetesprache);
     this.$('#start').hidden = false;
     if (neu) return zeigeAnlegen(this);
     zeigeAuswahl(this);
@@ -211,21 +232,25 @@ export class Rahmen {
 
   // Ein neues Kind: leerer Lernstand der Version 3, eingestuft nach dem Alter. Es kommt zu den anderen Kindern
   // dazu und ist gleich gewählt.
-  legeAn(name, alter, minuten, tier = 'dino', geschlecht = null, heute = new Date(), zaehltBis = 0) {
-    const stand = this.neuerStand(name, alter, tier, geschlecht, heute);
+  // spielsprache: in welcher Sprache die Eule mit dem Kind spricht (js/sprachen.js); sie gilt danach auch als
+  // Sprache des Geräts für die Startseite.
+  legeAn(name, alter, minuten, tier = 'dino', geschlecht = null, heute = new Date(), zaehltBis = 0, spielsprache = this.geraetesprache) {
+    const stand = this.neuerStand(name, alter, tier, geschlecht, heute, spielsprache);
     if (ZAEHLT_BIS.includes(zaehltBis) && zaehltBis) stand.profil.zaehltBis = zaehltBis;
     const kind = { stand, minuten };
     if (this.daten.profile.length >= KINDER_MAX) throw new Error(`Mehr als ${KINDER_MAX} Kinder passen nicht auf ein Gerät.`);
     this.daten.profile.push(kind);
     this.daten.einstellungen.minuten = minuten; // Vorschlag für das nächste Kind
+    if (WAEHLBAR.includes(spielsprache)) this.daten.einstellungen.sprache = spielsprache;
     this.gewaehlt = kind;
     this.sichere();
     return stand;
   }
 
-  neuerStand(name, alter, tier, geschlecht, heute = new Date()) {
+  neuerStand(name, alter, tier, geschlecht, heute = new Date(), spielsprache = 'de') {
     const stand = leererStand(name, { alter, tier, angelegt: heute.toISOString().slice(0, 10) });
     if (GESCHLECHT[geschlecht]) stand.profil.geschlecht = geschlecht;
+    if (spielsprache !== 'de' && WAEHLBAR.includes(spielsprache)) stand.profil.spielsprache = spielsprache;
     nachAlter(inhalt, stand, alter);
     starteSchaetzung(stand, alter, heute.getTime());
     return stand;
@@ -239,9 +264,10 @@ export class Rahmen {
 
   // Ein eigener Stand für die Eltern, getrennt vom Kind (daten.eltern). alter stuft nur die Aufgaben ein;
   // die Sprache ist immer die ab sechs Jahren. Das Geschlecht wirkt wie beim Kind auf Stimme und Kinderzimmer.
-  legeElternAn(name, alter = 6, tier = 'dino', geschlecht = null, heute = new Date()) {
+  legeElternAn(name, alter = 6, tier = 'dino', geschlecht = null, heute = new Date(), spielsprache = this.geraetesprache) {
     const stand = leererStand(name, { alter, tier, angelegt: heute.toISOString().slice(0, 10) });
     if (GESCHLECHT_ELTERN[geschlecht]) stand.profil.geschlecht = geschlecht;
+    if (spielsprache !== 'de' && WAEHLBAR.includes(spielsprache)) stand.profil.spielsprache = spielsprache;
     stand.profil.sprache = 'schule';
     stand.profil.eltern = true;
     nachAlter(inhalt, stand, alter);
@@ -262,6 +288,7 @@ export class Rahmen {
   }
 
   beginne() {
+    this.richteSprache(spracheVon(this.aktiv.stand));
     this.$('#start').hidden = true;
     besetze(this.aktiv.stand.profil.figur);
     this.richteZimmer();
@@ -300,8 +327,8 @@ export class Rahmen {
     this.wachhalter.frei();
     const start = this.$('#start');
     start.hidden = false;
-    start.innerHTML = `<div class="tafel"><h1>Runde zu Ende</h1><p>Du kannst gleich weiterspielen, so lange du willst.</p>
-      <button class="gross" id="nochmal">Noch eine Runde</button><button class="klein" id="zurueck">Zurück zum Start</button></div>`;
+    start.innerHTML = `<div class="tafel"><h1>${text('rundeZuEnde')}</h1><p>${text('weiterspielen')}</p>
+      <button class="gross" id="nochmal">${text('nochEineRunde')}</button><button class="klein" id="zurueck">${text('zurueckZumStart')}</button></div>`;
     start.querySelector('#nochmal').onclick = () => this.spieleAlsEltern();
     start.querySelector('#zurueck').onclick = () => {
       this.elternSpielen = false;
@@ -315,8 +342,8 @@ export class Rahmen {
     this.wachhalter.frei();
     const start = this.$('#start');
     start.hidden = false;
-    start.innerHTML = `<div class="tafel"><h1>Bis morgen</h1><p>Die Eule schläft jetzt. Morgen geht der Ausflug weiter.</p>
-      <button class="gross" id="startseite">Zur Startseite</button><button class="klein" id="nochmal">Für Eltern: heute noch einmal spielen</button></div>`;
+    start.innerHTML = `<div class="tafel"><h1>${text('bisMorgen')}</h1><p>${text('euleSchlaeft')}</p>
+      <button class="gross" id="startseite">${text('zurStartseite')}</button><button class="klein" id="nochmal">${text('nochmalEltern')}</button></div>`;
     start.querySelector('#startseite').onclick = () => this.zeigeStart();
     start.querySelector('#nochmal').onclick = () => {
       this.profil.stand.tag = null;
@@ -435,13 +462,17 @@ export class Rahmen {
   // Das Profil eines Kindes ändern (Eltern-Blick, „Profil bearbeiten“). Nur was sich ändert, wird angefasst.
   // Das Alter rückt Sprache und Startwerte nach (js/profil.js); was das Kind selbst gezeigt hat, bleibt.
   // Der Starthinweis (zaehltBis, 0 nimmt ihn weg) gilt nur, solange die Eule noch nicht nachgeprüft hat (A59).
-  aendereProfil(kind, { name, alter, minuten, geschlecht, tier, zaehltBis } = {}) {
+  aendereProfil(kind, { name, alter, minuten, geschlecht, tier, zaehltBis, spielsprache } = {}) {
     if (!this.daten.profile.includes(kind)) return null;
     const sauber = sauberName(name ?? ''), p = kind.stand.profil;
     if (MINUTEN.includes(minuten)) kind.minuten = minuten;
     if (sauber) p.name = sauber;
     if (ALTER.includes(alter) && alter !== p.alter) aendereAlter(inhalt, kind.stand, alter);
     if (GESCHLECHT[geschlecht]) p.geschlecht = geschlecht;
+    if (WAEHLBAR.includes(spielsprache)) {
+      if (spielsprache === 'de') delete p.spielsprache;
+      else p.spielsprache = spielsprache;
+    }
     if (tier) this.waehleTier(kind, tier);
     if (ZAEHLT_BIS.includes(zaehltBis)) {
       if (zaehltBis) p.zaehltBis = zaehltBis;
@@ -460,7 +491,7 @@ export class Rahmen {
   setzeZurueck(kind, heute = new Date()) {
     if (!this.daten.profile.includes(kind)) return null;
     const p = kind.stand.profil;
-    kind.stand = this.neuerStand(p.name, p.alter, p.figur, p.geschlecht, heute);
+    kind.stand = this.neuerStand(p.name, p.alter, p.figur, p.geschlecht, heute, spracheVon(kind.stand));
     this.sichere();
     nachAenderung(this);
     return kind.stand;

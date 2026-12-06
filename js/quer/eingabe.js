@@ -2,6 +2,7 @@
 // Jede Eingabe liefert die Wahl, null nach der Wartezeit, { figur: id }, wenn der Spieler eine Figur antippt,
 // oder { daneben: true }, wenn er daneben tippt oder ein Ding neben dem Ziel loslässt.
 import { svg, setze, ortVon, fliege, takt, dauer } from './werkzeug.js';
+import { text } from '../oberflaeche.js';
 import { punkteBild, daumenKnopf, weiterKnopf } from './dinge.js';
 
 export const WARTEZEIT = 15000; // Karten, Daumen, Weiter, Tippen
@@ -121,13 +122,13 @@ export class Eingabe {
   // Passt (links, wahr) oder passt nicht (rechts, falsch).
   daumen({ ms = WARTEZEIT } = {}) {
     this.raeume();
-    return this.wahl([[this.knopf('kreis', daumenKnopf(true), 'Ja'), true], [this.knopf('kreis', daumenKnopf(false), 'Nein'), false]], ms);
+    return this.wahl([[this.knopf('kreis', daumenKnopf(true), text('ja')), true], [this.knopf('kreis', daumenKnopf(false), text('nein')), false]], ms);
   }
 
   // Weiter steht am Platz der Daumen. ruft: Nach so vielen Millisekunden leuchtet der Kreis dahinter auf.
   async weiter({ ms = WARTEZEIT, ruft = null } = {}) {
     this.raeume();
-    const b = this.knopf('kreis', weiterKnopf(), 'Weiter');
+    const b = this.knopf('kreis', weiterKnopf(), text('weiter'));
     const uhr = ruft == null ? null : setTimeout(() => b.classList.add('ruft'), dauer(ruft));
     const wert = await this.wahl([[b, true]], ms);
     clearTimeout(uhr);
@@ -157,7 +158,7 @@ export class Eingabe {
   // leise: Statt der Ringe pulsieren die Bilder und Karten selbst leicht (Gleiches Bild finden).
   async tippe(ziele, { ms = WARTEZEIT, weiter = false, leise = false } = {}) {
     this.raeume();
-    if (weiter) this.knopf('kreis', weiterKnopf(), 'Weiter').addEventListener('click', (e) => { e.stopPropagation(); this.warter?.({ weiter: true }); }, { once: true });
+    if (weiter) this.knopf('kreis', weiterKnopf(), text('weiter')).addEventListener('click', (e) => { e.stopPropagation(); this.warter?.({ weiter: true }); }, { once: true });
     const knoepfe = ziele.map((z) => {
       this.ring(z, leise);
       return [this.flaeche(z), z.wert];
@@ -196,7 +197,7 @@ export class Eingabe {
   async ziehe(dinge, ziele, { ms = WARTEZEIT_ZIEHEN, weiter = false } = {}) {
     this.raeume();
     if (weiter) {
-      this.knopf('kreis', weiterKnopf(), 'Weiter').addEventListener('click', (e) => {
+      this.knopf('kreis', weiterKnopf(), text('weiter')).addEventListener('click', (e) => {
         e.stopPropagation();
         this.warter?.({ weiter: true });
       }, { once: true });

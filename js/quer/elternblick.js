@@ -8,7 +8,8 @@ import { inhalt } from '../../inhalt/index.js';
 import { lernstandHtml, kurzSatz, alltagsTipp } from '../uebersicht.js';
 import { berichtHtml, berichtKurz } from '../bericht.js';
 import { nameVon, alterVon, geschlechtVon, figurVon, KINDER_MAX } from '../kinder.js';
-import { ALTER, MINUTEN, GESCHLECHT, NAME_LAENGE, ZAEHLT_BIS, ZAEHLT_HINWEIS, zaehltBisText, sauberName, tierwahl, wahlKnoepfe, verdrahteWahl, figurSvg, zeigeAuswahl, zeigeAnlegen, zeigeElternStart } from './startseite.js';
+import { ALTER, MINUTEN, GESCHLECHT, NAME_LAENGE, ZAEHLT_BIS, ZAEHLT_HINWEIS, SPRACHE_HINWEIS, zaehltBisText, sauberName, tierwahl, wahlKnoepfe, sprachKnoepfe, verdrahteWahl, figurSvg, zeigeAuswahl, zeigeAnlegen, zeigeElternStart } from './startseite.js';
+import { SPRACHEN, spracheVon } from '../sprachen.js';
 import { sicherungHtml, kontoHtml, kindDatenHtml, verdrahteDaten } from './elterndaten.js';
 import { hilfeHtml } from './elternhilfe.js';
 import { modell } from '../../inhalt/modell/index.js';
@@ -70,7 +71,7 @@ export function zeigeEltern(r, kind, bearbeiten = false, reiter = null) {
   if (bearbeiten) return zeigeProfilForm(r, e, kopf, kind);
   const name = esc(nameVon(kind));
   const zurueck = r.daten.profile.length > 1 || !r.laeuft ? '<button class="klein" id="alleKinder">Alle Kinder</button>' : '';
-  const profil = `<tr><th>Name</th><td>${name}</td></tr><tr><th>Alter</th><td>${kind.stand.profil.alter} Jahre</td></tr><tr><th>Tier</th><td>${tiername(kind.stand.profil.figur)}</td></tr><tr><th>Geschlecht</th><td>${GESCHLECHT[geschlechtVon(kind)] ?? 'nicht gewählt'}</td></tr><tr><th>Spielzeit</th><td>${minutenVon(r, kind)} Minuten</td></tr>${zaehltZeile(kind.stand)}`;
+  const profil = `<tr><th>Name</th><td>${name}</td></tr><tr><th>Alter</th><td>${kind.stand.profil.alter} Jahre</td></tr><tr><th>Tier</th><td>${tiername(kind.stand.profil.figur)}</td></tr><tr><th>Geschlecht</th><td>${GESCHLECHT[geschlechtVon(kind)] ?? 'nicht gewählt'}</td></tr><tr><th>Spielzeit</th><td>${minutenVon(r, kind)} Minuten</td></tr><tr><th>Sprache</th><td>${SPRACHEN[spracheVon(kind.stand)].name}</td></tr>${zaehltZeile(kind.stand)}`;
   const lernstand = `${tippHtml(kind.stand)}${berichtKurz(inhalt, kind.stand)}<button class="klein" id="bericht">Bericht mit Verlauf ansehen</button>
       <h3>Was ${name} gerade lernt</h3>${lernstandHtml(inhalt, kind.stand, nameVon(kind))}`;
   const teile = {
@@ -148,7 +149,7 @@ function zaehltZeile(stand) {
 // „Profil bearbeiten“: dieselben Felder wie beim Anlegen. Gespeichert wird erst mit Speichern.
 function zeigeProfilForm(r, e, kopf, kind) {
   const alt = alterVon(kind);
-  const wahl = { alter: alt, minuten: minutenVon(r, kind), tier: kind.stand.profil.figur, geschlecht: geschlechtVon(kind), zaehltBis: kind.stand.profil.zaehltBis ?? 0 };
+  const wahl = { alter: alt, minuten: minutenVon(r, kind), tier: kind.stand.profil.figur, geschlecht: geschlechtVon(kind), zaehltBis: kind.stand.profil.zaehltBis ?? 0, sprache: spracheVon(kind.stand) };
   const geprueft = zaehlenGeprueft(modell, kind.stand.anker);
   const knoepfe = (art, werte, text) => wahlKnoepfe(wahl, art, werte, text);
   e.innerHTML = `${kopf}<form class="profil" autocomplete="off"><h3>Profil bearbeiten</h3>
@@ -157,6 +158,7 @@ function zeigeProfilForm(r, e, kopf, kind) {
       <p class="leise" id="alterHinweis" hidden>Die Eule spricht dann passend zum Alter. Was das Kind schon gezeigt hat, bleibt; nur wo es noch kaum gespielt hat, beginnen die Aufgaben auf der neuen Stufe.</p>
       <span class="frage">Spielzeit in Minuten</span>${knoepfe('minuten', MINUTEN, (w) => w)}
       ${geprueft ? '' : `<span class="frage">Zählt sicher bis</span>${knoepfe('zaehltBis', ZAEHLT_BIS, zaehltBisText)}<p class="leise">${ZAEHLT_HINWEIS}</p>`}
+      <span class="frage">Sprache des Spiels</span>${sprachKnoepfe(wahl)}<p class="leise">${SPRACHE_HINWEIS} Eine neue Sprache gilt ab dem nächsten Spielstart.</p>
       <span class="frage">Das Kind ist ein</span>${knoepfe('geschlecht', Object.keys(GESCHLECHT), (w) => GESCHLECHT[w])}
       <p class="leise">Das Geschlecht ändert die Stimme des Kindes und die Bilder und Farben im Kinderzimmer.</p>
       <span class="frage">Welche Figur ist das Kind?</span>${tierwahl(wahl.tier)}<p class="leise">Die neue Figur gilt ab dem nächsten Besuch einer Station.</p>
@@ -172,7 +174,7 @@ function zeigeProfilForm(r, e, kopf, kind) {
   e.querySelector('form').onsubmit = (ev) => {
     ev.preventDefault();
     if (!sauberName(feld.value)) return;
-    r.aendereProfil(kind, { name: feld.value, ...wahl });
+    r.aendereProfil(kind, { name: feld.value, ...wahl, spielsprache: wahl.sprache });
     zeigeEltern(r, kind);
   };
 }
