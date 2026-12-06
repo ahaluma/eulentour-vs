@@ -10,6 +10,7 @@ Was sich für Kinder, Eltern und Mitarbeitende geändert hat, neueste zuerst. Da
 - Auf Nepali stehen Ziffern in Devanagari (१ २ ३). Hat das Gerät keine nepalische Stimme, liest eine Hindi-Stimme.
 - Startseite, „Bis morgen“ und die Knöpfe im Spiel folgen der Sprache. Der Elternbereich ist noch deutsch.
 - Namen in Devanagari bleiben beim Anlegen ganz.
+- Auf Nepali beginnt jede Frage mit dem Fragewort („के यो मिल्छ?“, „कति वटा हाँस छन् अब?“), damit sie auch aus der Sprachausgabe als Frage klingt. `pruefeSatz` prüft das.
 - Für Mitarbeitende: `node werkzeuge/sprachprobe.mjs en|ne` findet, was noch deutsch ist; neue Sätze brauchen eine Zeile in `saetze.en.js` und `saetze.ne.js` ([Sprache](docs/sprache.md#mehrere-sprachen), A66).
 
 ### Trennung von der Schule

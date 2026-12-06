@@ -211,6 +211,8 @@ export function satz(schluessel, stand, zufall, saetze, werte = {}) {
 // ---------- Prüfen eines Satzes (Regeln 2 bis 5)
 
 export const woerter = (text) => (String(text).replace(FORM, '$1').replace(/\{du\}/gu, '').replace(/\{\p{L}+\}/gu, 'x').match(/[\p{L}\p{M}\p{N}]+/gu) ?? []).length;
+// Die Fragen eines Textes, jede mit ihrem Fragezeichen.
+const fragen = (text) => (String(text).match(/[^.!?…।]+\?/g) ?? []).map((f) => f.trim());
 // Nepali schließt einen Satz mit „।“.
 export const teilsaetze = (text) => String(text).split(/[.!?…।]+/).map((t) => t.trim()).filter(Boolean);
 
@@ -231,9 +233,11 @@ const REGEL = {
   },
   ne: {
     lob: /(सही|गलत|स्याबास|शाबास|धेरै राम्रो|राम्रो गर्‍यौ|राम्रो गर्यौ|अफसोस|दुर्भाग्य)/u,
-    erkennen: /^त्यो \S+ (होइन|हैन) र\?$|^त्यो \{\p{L}+\} (होइन|हैन) र\?$/u,
+    erkennen: /^के त्यो \S+ (होइन|हैन) र\?$|^के त्यो \{\p{L}+\} (होइन|हैन) र\?$/u,
     verneint: /(?<![\p{L}\p{M}])(छैन|छैनन्|होइन|हैन|नभ|नगर|नहु|नआ|नजा|नदे|नहे|नसक)[^।.!?]*\?/u,
     oder: /,\s*(हैन|होइन|है)\s*\?/u,
+    // Eine Frage beginnt mit dem Fragewort (के, कति, कहाँ …), nach der Anrede ({du}, „{ruf}, “).
+    fragewort: /^(\{du\}|\{\p{L}+\},\s*)*(के|कति|कतिऔँ|कहाँ|कता|कुन|कुनमा|कुनपट्टि|को|कसले|कसको|कसलाई|कसरी|किन|कस्तो|कहिले)(?![\p{L}\p{M}])/u,
   },
 };
 
@@ -250,6 +254,7 @@ export function pruefeSatz(text, code = sprache()) {
   if (r.lob.test(text)) maengel.push('Lob als Urteil');
   if (r.verneint.test(text) && !r.erkennen.test(text)) maengel.push('verneinte Frage');
   if (r.oder.test(text)) maengel.push('„oder?“ am Ende');
+  if (r.fragewort && fragen(text).some((f) => !r.fragewort.test(f))) maengel.push('Frage ohne Fragewort am Anfang');
   return maengel;
 }
 
