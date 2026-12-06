@@ -13,6 +13,7 @@ import saetze from './saetze.js';
 import { zweiSeiten } from '../erstklasse.js';
 import { falter } from '../erstklasse-raum.js';
 import { striche } from '../erstklasse-alltag.js';
+import { schaetzen } from '../vorschule.js';
 import { S, Z, aus, neueLage, sagt, nickt, gastOder, alleSchauen, schautAuf, zaehle, zaehltFuer, frage, fragtSpieler, prueft, pruefAn, gleichzeitig, alleGehen, teil } from './szene.js';
 import { reihe, brote, legeBrot, fuettere, hungrig } from './enten.js';
 import { zuschauen, waehleEreignisse } from './ereignisse.js';
@@ -225,6 +226,13 @@ const SCHAR = {
 };
 const schar = (k) => zweiSeiten(k, SCHAR);
 
+// Schätzen (Z22): Eine Schar Enten landet in beiden Buchten. Wie viele sind das ungefähr?
+const SCHAETZEN = {
+  z22: 'T1.schaetzen', art: 'ente', s: 0.45, vor: 'vs.teich.vor', nach: 'vs.teich.nach',
+  flaeche: [{ x: 5.0 * 60, y: 5.3 * 60, rx: 3.4 * 60, ry: 0.9 * 60 }, { x: 14.0 * 60, y: 5.3 * 60, rx: 3.4 * 60, ry: 0.9 * 60 }],
+  kommt: (i) => ({ x: (i % 2 ? 24 : -4) * 60, y: -1.5 * 60 }), geht: (i) => ({ x: (14 + (i % 10) * 0.4) * 60, y: -3 * 60 }),
+};
+
 // Erste Klasse (E7): Schmetterlinge setzen sich ins Gras am Ufer.
 const P = (x, y) => ({ x: x * 60, y: y * 60 });
 const FALTER = {
@@ -277,7 +285,7 @@ export default {
     await b.nimm('eule', t.korb, { sofort: true });
   },
 
-  teile: [teil('ankommen', ankommen), teil('erste', erste), teil('brot', brot), teil('fuettern', fuettern), teil('zuschauen', zuschauen), teil('striche', (k) => striche(k, { e12: 'T1.striche', ort: P(14.5, 3.6), farbe: 0, vor: 'ek.striche.enten', dazu: 'ek.striche.entenDazu' })), teil('weg', weg), teil('schar', schar), teil('falter', (k) => falter(k, FALTER)), teil('weiter', weiter)],
+  teile: [teil('ankommen', ankommen), teil('erste', erste), teil('brot', brot), teil('fuettern', fuettern), teil('zuschauen', zuschauen), teil('striche', (k) => striche(k, { e12: 'T1.striche', ort: P(14.5, 3.6), farbe: 0, vor: 'ek.striche.enten', dazu: 'ek.striche.entenDazu' })), teil('weg', weg), teil('schar', schar), teil('schaetzen', (k) => schaetzen(k, SCHAETZEN)), teil('falter', (k) => falter(k, FALTER)), teil('weiter', weiter)],
 
   // Der Teich ist wieder wie am Anfang.
   ende(lage) {

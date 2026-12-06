@@ -9,6 +9,7 @@ Gemeinsam für alle Stationen:
 - Wer ankommt und geht, grüßt mit seinem eigenen Wort ([Spielwelt](spielwelt.md#wechselnde-grüße-und-das-begrüßungs-rätsel)). Höchstens einmal am Tag fällt dabei jemandem ein geliehenes Wort auf, später ein Muster; erst danach kommt das Begrüßungs-Rätsel.
 - Das Kind wird je Besuch meist zwei- bis dreimal gefragt. Folgefragen zählen nicht mit.
 - Gehört ein Schritt nicht dem Kind, macht ihn die Eule oder er wird zum Gespräch zwischen Eule und Gast. Ist ein Gast da, übernimmt er Sätze der Eule, bis beide etwa gleich viel reden.
+- Schätzen (Z22) und was zuerst, was dann kommt (G6) spielt eine Station ebenso nur, wenn die Auswahl dem Kind den Schritt heute gibt. Erst vermutet das Kind, dann wird geprüft: Nach dem Schätzen zählt die Eule nach, nach der Reihenfolge zeigt sie die drei Schritte der Reihe nach. Code: `js/stationen/vorschule.js`.
 - Szenen zum Stoff der ersten Klasse (Zahlen bis 20, Symmetrie, Körper, Wege, Geld, Uhr, Strichliste, Zufall, Gruppen) spielt eine Station nur, wenn die Auswahl dem Kind den Schritt heute gibt. Sonst läuft die Station wie immer. Code: `js/stationen/erstklasse*.js`.
 
 ## Kreuzung: K1 „Wer kommt mit?“
@@ -27,6 +28,7 @@ Code: `js/stationen/picknick/verlauf.js`, `besuch.js`, `gespraech.js`, `teile/`.
 
 - **Anfang:** leere Wiese mit Baum und Mülleimer. Alle warten links außerhalb des Bildes, jeder mit Rucksack, die Eule mit dem Korb, einer mit der gerollten Decke. Höchstens ein Gast.
 - **Teile:** ankommen und Platz finden, Decke ausbreiten (weite Ansicht), auspacken, Saft einschenken, Tablett füllen und jedem ein Papiertuch (nahe Ansicht), **erste Frage** „Wie viele sind das?“ (10 bis 20 Stück, für Zehner bündeln 11 bis 19), **freies Verteilen** (das Kind zieht Stücke auf die Teller, es gibt keine falsche Verteilung), **Gespräch über die Verteilung**, einigen und essen, aufräumen, weitergehen.
+- **Schätzen** (Z22, statt der ersten Frage): Gehört dem Kind heute das Schätzen, liegen ungefähr zehn (9 bis 12) oder ungefähr zwanzig (17 bis 20) Stück auf dem Tablett. „Bevor wir zählen, schätzen wir.“ Das Kind wählt fünf, zehn oder zwanzig, oder der Gast schätzt und das Kind prüft. Danach zählt die Eule nach.
 - **Gespräche** (Teil 6) wählt das Spiel nach jedem Gespräch neu, passend zur Lage (gleich viele oder nicht, Rest oder nicht): wie viele auf einem Teller (`PK.teller`), wie viele noch auf dem Tablett (`PK.rest`), wer mehr hat (`PK.mehr`), einer bekommt etwas dazu (`PK.geben`), anders gelegt und doch gleich viele (`PK.gleich`), gerecht teilen und Rest (`PK.gerecht`). Fragen gehen an das Kind, an die ganze Runde (antwortet das Kind nicht, antwortet der Gast) oder die Figur des Spielers fragt den Gast. Kein Stück kommt dazu oder geht verloren.
 - **Essen:** Kekse oder Weintrauben. Wer isst, wischt sich mit dem Papiertuch ab.
 - **Ende:** Die Wiese ist leer wie am Anfang, die Tücher sind im Mülleimer. Geht der Gast danach heim, sind Eule und Spieler allein.
@@ -91,6 +93,7 @@ Code: `js/stationen/teich/`. Die Gruppe kommt von rechts; die Figuren stehen obe
 
 - **Teile:** ankommen, erste Frage (wie viele Enten, Z6, Z4), reicht das Brot (Z5, Z8, Z19; Folgefrage: wie viele Stücke fehlen), füttern, zuschauen, weggehen.
 - **Zuschauen:** Zwei- oder dreimal geschieht etwas auf dem Wasser, zuerst das, dessen Schritt dem Kind gehört: Enten tauchen auf und unter (Z2), landen oder fliegen weg (Z16, Z17), schwimmen hinter das Schilf (Z15), verteilen sich auf zwei Buchten (Z1, Z12, Z14), Küken schwimmen hinter der Mama (Z11) und auseinander (Z7), eine große Schar landet (Z21). Es bleiben immer mindestens zwei Enten, und es werden nie mehr, als der Zahlenraum erlaubt.
+- **Schätzen** (Z22): Eine Schar Enten landet in beiden Buchten, ungefähr fünf, zehn oder zwanzig. Wie viele sind das ungefähr (Er)? Ungefähr fünf oder zehn sind da, noch einmal so viele kommen: wie viele dann (Vo)? Jemand schätzt, stimmt das (Pr)? Die Eule zählt nach, dann fliegt die Schar weiter.
 - **Erste Klasse:** Strichliste (E12), Schmetterlinge (E7), Gruppen und Rest (E5, E6, E14 bis E16).
 - **Ende:** Die Enten schwimmen wieder draußen, Brotbrett und Tüte sind weg.
 
@@ -106,12 +109,14 @@ Code: `js/stationen/zuhause/`. Das Zuhause ist das Haus des Spielers („Komm, w
 
 ### H3 „Eier für den Kuchen“ (Kuchen backen)
 
+- **Was zuerst, was dann** (G6, gleich nach dem Händewaschen): Eierkarton, Schüssel und Ofen. Was machen wir zuerst (Er)? Die Eier holen wir zuerst, was kommt als Nächstes (Vo)? Jemand sagt die Reihenfolge, manchmal vertauscht (Pr). Danach zeigt die Eule: Zuerst holen wir die Eier, dann rühren wir den Teig, zum Schluss backt der Kuchen im Ofen.
 - Hereinkommen, Hände waschen, Eier nach dem Rezept holen (Z5, Z20), wie viele noch im Karton (Z6, Z13), zwei in die Schüssel (Z17), reichen die Eier (Z8; Folgefrage: wie viele fehlen), ein neuer Karton (Z16), Eier aus zwei Kartons (Z14, auch als Tauschaufgabe ohne Zeichen), alle zählen (Z21), was ist schwerer zu tragen (G3; die Schüssel ist dann schon an der Spüle, auf dem Tisch liegen nur Rezept und Eierkarton).
 - Erste Klasse: ein voller und ein halber Karton (E1), wie viele bis voll (E2), der Kuchen braucht eine Stunde (E11).
 - Der Kuchen kommt in den Ofen und wieder heraus. Folgt das Essen, bleiben alle da.
 
 ### H1 „Essen zu Hause“
 
+- **Was zuerst, was dann** (G6, vor dem Tischdecken): Spüle, Teller im Schrank und das Essen. Hände waschen, Tisch decken, essen; gefragt wie bei H3.
 - Hereinkommen, Hände waschen, Tisch decken: Teller aus dem Schrank (Z5, Z6), reichen die Stühle (Z8, Z19), Löffel rechts neben den Teller (R3), runde Teller, eckige Servietten (R4). Es klingelt, Besuch kommt (Z9; ein oder zwei Tiere als Nebenfiguren), ein Teil sitzt schon (Z15, Z16). Saft zum Essen: wo ist mehr, wie hoch steht er im breiten Glas, ist es nach dem Umschütten weniger (G4, Schwierigkeit nach der Schätzung im Bereich Größen). Kuchen gerecht teilen (Z12). Küchenuhr (E11).
 - Ende: Der Tisch ist abgeräumt, der Besuch gegangen.
 

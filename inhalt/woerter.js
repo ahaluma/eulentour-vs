@@ -122,5 +122,19 @@ export default [
       "leichter"
     ],
     "zuerstIn": "G3"
+  },
+  {
+    "woerter": [
+      "ungefähr"
+    ],
+    "zuerstIn": "Z22"
+  },
+  {
+    "woerter": [
+      "zuerst",
+      "dann",
+      "zum Schluss"
+    ],
+    "zuerstIn": "G6"
   }
 ];

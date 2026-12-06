@@ -502,6 +502,25 @@ export default [
     "alter": 6
   },
   {
+    "id": "Z22",
+    "name": "Ungefähr schätzen",
+    "bereich": "zahl",
+    "stufe": 4,
+    "vorstufen": [
+      "Z1",
+      "Z6@5"
+    ],
+    "perspektiven": [
+      "Er",
+      "Vo",
+      "Pr"
+    ],
+    "zahlenraeume": [],
+    "art": "konzept",
+    "kern": false,
+    "alter": 5
+  },
+  {
     "id": "M1",
     "name": "Sortieren",
     "bereich": "muster",
@@ -833,6 +852,22 @@ export default [
     "art": "konzept",
     "kern": true,
     "alter": 5.5
+  },
+  {
+    "id": "G6",
+    "name": "Was zuerst, was dann",
+    "bereich": "groessen",
+    "stufe": 2,
+    "vorstufen": [],
+    "perspektiven": [
+      "Er",
+      "Vo",
+      "Pr"
+    ],
+    "zahlenraeume": [],
+    "art": "konzept",
+    "kern": true,
+    "alter": 4
   },
   {
     "id": "E1",

@@ -8,9 +8,9 @@ Wie das [Modell](modell.md) als Daten aussieht. Alles liegt in `inhalt/modell/`,
 
 | Datei | Inhalt | Modell |
 | --- | --- | --- |
-| `faehigkeiten.js` | 89 Fähigkeiten | Punkt 7, 8 |
-| `familien.js` | 55 Familien | Punkt 7 |
-| `fragen.js` | 332 Fragen | Punkt 10 |
+| `faehigkeiten.js` | 91 Fähigkeiten | Punkt 7, 8 |
+| `familien.js` | 57 Familien | Punkt 7 |
+| `fragen.js` | 338 Fragen | Punkt 10 |
 | `formulierungen/` | Formulierungen je Frage und Altersgruppe | Punkt 10 |
 | `figuren.js` | wer eine Frage stellt, wer beim Prüfen behauptet | Punkt 10 |
 | `begriffe.js` | Begriffe, die ein Kind für eine Frage verstehen muss | Punkt 10 |

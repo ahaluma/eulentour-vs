@@ -4,6 +4,14 @@ Was sich für Kinder, Eltern und Mitarbeitende geändert hat, neueste zuerst. Da
 
 ## Unveröffentlicht
 
+### Schätzen, Reihenfolge und eine strengere Steuerung
+
+- Neu: **ungefähr schätzen** (Z22). Am Teich landet eine Schar Enten, beim Picknick liegen viele Kekse auf dem Tablett: „Wie viele sind das ungefähr: fünf, zehn oder zwanzig?“ Danach zählt die Eule nach. Am Teich auch: „Gleich kommen noch einmal so viele. Wie viele sind es dann ungefähr?“ Und manchmal schätzt der Gast, und das Kind prüft.
+- Neu: **was zuerst, was dann** (G6). Beim Backen (Eierkarton, Schüssel, Ofen) und vor dem Essen (Spüle, Teller, Essen) fragt die Eule: „Was machen wir zuerst?“ oder „Was kommt als Nächstes?“, oder jemand sagt die Reihenfolge, manchmal vertauscht. Danach zeigt die Eule die drei Schritte der Reihe nach.
+- Beide Szenen kommen nur, wenn das Kind sie heute dran hat; sonst läuft alles wie bisher. Sätze in Deutsch, Englisch und Nepali.
+- Die Steuerung ist strenger: Bei Ja/Nein und zwei Karten braucht eine Fähigkeit vier richtige von fünf, bevor sie als sicher gilt, langsame Antworten zählen dafür nicht mehr, und vorschnell getippte oder selbst verbesserte Fehler lassen nichts mehr wackeln (A67).
+- Im Eltern-Blick: „schätzt, ob es ungefähr fünf, zehn oder zwanzig sind“ und „weiß, was zuerst kommt und was danach“.
+
 ### Sandkasten: deutlicher und ohne Leerlauf
 
 - Im Sandkasten fährt die Ansicht nah heran. Eimer und Kuchenform sind durchsichtig: Man sieht, wie hoch der Sand steht. Die Form hat einen Strich für jedes Teil.

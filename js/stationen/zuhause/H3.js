@@ -10,6 +10,7 @@ import { hoere, werteAntwort } from '../picknick/teile/fragen.js';
 import saetze from './saetze.js';
 import { rolle, wertung, behauptung } from '../erstklasse.js';
 import { uhr } from '../erstklasse-alltag.js';
+import { reihenfolge } from '../vorschule.js';
 import { dreiKarten } from '../picknick/gespraech.js';
 import { zerlegen, zerlegenFuer } from './zerlegen.js';
 import { S, Z, z, sagt, nickt, ichSage, gastOder, alleSchauen, schautAuf, zaehle, zaehltFuer, frage, FRAGEN_MAX, teil, neueLage, karten, kommHerein, wasche, schluss, gleichzeitig, alleGehen } from './szene.js';
@@ -71,6 +72,13 @@ async function ankommen(k, lage) {
   await wasche(k, t.da, am(t));
   await schautAuf(k);
 }
+
+// Was zuerst, was dann (G6): Eier holen, im Karton; rühren, in der Schüssel; backen, im Ofen.
+const reiheBacken = (t) => ({
+  g6: 'H3.reihenfolge',
+  schritte: [{ ort: t.kartons[0].ding, satz: 'vs.h3.1' }, { ort: t.schuessel, satz: 'vs.h3.2' }, { ort: 'ofen', satz: 'vs.h3.3' }],
+  saetze: { vor: 'vs.h3.vor', erster: 'vs.h3.erster', richtig: 'vs.h3.richtig', falsch: 'vs.h3.falsch' },
+});
 
 // ---------- Teil 2: Eier holen
 
@@ -501,7 +509,7 @@ export default {
     t.schuessel = await b.hole('schuessel', 'schuessel');
   },
 
-  teile: [teil('ankommen', ankommen), teil('eier', eier), teil('aufschlagen', aufschlagen), teil('ofen', ofen), teil('abkuehlen', abkuehlen)],
+  teile: [teil('ankommen', ankommen), teil('reihenfolge', (k, lage) => reihenfolge(k, reiheBacken(lage.t))), teil('eier', eier), teil('aufschlagen', aufschlagen), teil('ofen', ofen), teil('abkuehlen', abkuehlen)],
 
   ende(lage) {
     const t = lage.t;

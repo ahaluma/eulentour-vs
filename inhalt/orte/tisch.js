@@ -113,6 +113,16 @@ export default {
       "fragen": [
         "R4·An"
       ]
+    },
+    {
+      "id": "tisch-12",
+      "handlung": "Teller, volle Teller und Kuchen liegen bereit.",
+      "lage": "Tisch decken, essen, Nachtisch.",
+      "fragen": [
+        "G6·Er",
+        "G6·Vo",
+        "G6·Pr"
+      ]
     }
   ]
 };

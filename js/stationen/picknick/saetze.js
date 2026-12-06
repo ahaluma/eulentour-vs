@@ -1,11 +1,13 @@
 // Alle Sätze der Picknickwiese (docs/stationen.md). Der erste Satz jeder Liste ist der einfachste.
 // Den Namen des Spielers vor einer Bitte setzt der Ablauf selbst an. Platzhalter: js/skript/saetze.js.
+import VORSCHULE from '../vorschule-saetze.js';
 import { gruppiere, uebersetze } from '../../skript/saetze.js';
 import EN from './saetze.en.js';
 import NE from './saetze.ne.js';
 import { KLEIN, GROSS, SCHULE } from './saetze-alter.js';
 
 export default uebersetze(gruppiere({
+  ...VORSCHULE,
   // ---------- Rahmen: Ankunft, Kekse, Aufräumen, Abschied
   'wiese.hallo': ['Hallo, {name}.', 'Schön, dass du da bist, {name}.'],
   'wiese.besuch': ['Wir bekommen Besuch.', 'Heute kommt Besuch.'],

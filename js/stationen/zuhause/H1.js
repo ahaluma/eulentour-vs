@@ -13,6 +13,7 @@ import { grussVon, gruessen } from '../../skript/gruss.js';
 import { regieVon, spielVon, raetselHier, gruessRaetsel } from '../raetsel.js';
 import { saft, saftFuer, saftStufe } from './saft.js';
 import { uhr } from '../erstklasse-alltag.js';
+import { reihenfolge } from '../vorschule.js';
 import { S, Z, z, aus, sagt, nickt, ichSage, alleSchauen, schautAuf, zaehltFuer, frage, FRAGEN_MAX, teil, neueLage, karten, geh, kommHerein, geheHinaus, wasche, schluss, kinderFuer, gleichzeitig, alleGehen } from './szene.js';
 
 export const VORHABEN = inhalt.vorhaben.H1;
@@ -73,6 +74,14 @@ async function ankommen(k, lage) {
   if (!t.nachBacken) { await sagt(k, 'eule', 'z.haende'); await wasche(k, t.da, hinter(t)); }
   await schautAuf(k);
 }
+
+// Was zuerst, was dann (G6): Hände waschen, an der Spüle; Tisch decken, mit den Tellern aus dem Schrank;
+// essen, was auf dem Herd oder in der Tischmitte steht.
+const reiheEssen = (t) => ({
+  g6: 'H1.reihenfolge',
+  schritte: [{ ort: 'spuele', satz: 'vs.h1.1' }, { ort: t.schrank.at(-1) ?? 'an:schrank', satz: 'vs.h1.2' }, { ort: t.kuchen ?? t.topf ?? 'herd', satz: 'vs.h1.3' }],
+  saetze: { vor: 'vs.h1.vor', erster: 'vs.h1.erster', richtig: 'vs.h1.richtig', falsch: 'vs.h1.falsch' },
+});
 
 // ---------- Teil 2: Tisch decken: Teller, Stühle, Löffel, Servietten
 
@@ -415,7 +424,7 @@ export default {
     else t.topf = await b.hole('topf', 'herd');
   },
 
-  teile: [teil('ankommen', ankommen), teil('decken', decken), teil('uhr', (k) => uhr(k, { e11: 'H1.uhr', ort: { x: 6.3 * 60, y: 1.3 * 60 }, dauer: 'ek.uhr.essen' })), teil('klingel', klingel), teil('essen', essen), teil('abraeumen', abraeumen)],
+  teile: [teil('ankommen', ankommen), teil('reihenfolge', (k, lage) => reihenfolge(k, reiheEssen(lage.t))), teil('decken', decken), teil('uhr', (k) => uhr(k, { e11: 'H1.uhr', ort: { x: 6.3 * 60, y: 1.3 * 60 }, dauer: 'ek.uhr.essen' })), teil('klingel', klingel), teil('essen', essen), teil('abraeumen', abraeumen)],
 
   ende(lage) {
     const t = lage.t;

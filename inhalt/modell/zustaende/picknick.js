@@ -75,6 +75,9 @@ export default {
   ereignisse: [
     { id: 'PK.menge', teil: 'anfang', art: 'frage', zahl: (z) => z.start,
       wenn: (z) => !(z.start >= 11 && z.start <= 19), dann: (z) => neu(z, { teil: 'verteilen' }) },
+    // Schätzen (Z22) statt der ersten Frage: Dann liegen ungefähr zehn oder ungefähr zwanzig auf dem Tablett.
+    { id: 'PK.schaetzen', teil: 'anfang', art: 'frage', zahl: () => null,
+      wenn: (z) => (z.start >= 9 && z.start <= 12) || z.start >= 17, dann: (z) => neu(z, { teil: 'verteilen' }) },
     { id: 'PK.zehner', teil: 'anfang', art: 'frage', zahl: (z) => z.start,
       wenn: (z) => z.start >= 11 && z.start <= 19, dann: (z) => neu(z, { teil: 'verteilen' }) },
     { id: 'PK.verteilen', teil: 'verteilen', art: 'handlung', wenn: () => true, dann: verteilungen },

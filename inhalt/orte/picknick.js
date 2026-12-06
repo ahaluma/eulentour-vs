@@ -144,6 +144,15 @@ export default {
       "fragen": [
         "G3·An"
       ]
+    },
+    {
+      "id": "picknick-13",
+      "handlung": "Auf dem Tablett liegen viele Kekse.",
+      "lage": "Ungefähr zehn oder ungefähr zwanzig.",
+      "fragen": [
+        "Z22·Er",
+        "Z22·Pr"
+      ]
     }
   ]
 };

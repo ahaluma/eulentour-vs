@@ -21,9 +21,9 @@ Einzelne Tests: `node --test test/teich.test.mjs`, oder mit Namensfilter `node -
 `werkzeuge/pruefe-inhalt.mjs` prüft die Daten in `inhalt/`, ohne zu spielen: eindeutige IDs, Bereiche, Arten, Stufen und Perspektiven; Vorstufen, die es gibt, im passenden Zahlenraum und ohne Kreis; zu jeder Perspektive eine Frage, Ja/Nein genau bei Prüfen, Machen immer als Handlung; jede Variante eines Schritts im Fragenkatalog; Plätze, Querwege, Gäste, Anlässe mit erlaubten Platzhaltern, Sätze für Eltern, mindestens zwei Schritte, die von selbst kommen. Ausgabe bei Erfolg:
 
 ```
-55 Fähigkeiten, 79 Lernschritte, 196 Fragen, 7 Orte, 68 Handlungen.
-Welt: 7 Plätze, 24 Vorhaben, 184 Schritte.
-Datenmodell: 89 Fähigkeiten in 55 Familien, 332 Fragen, 7 Stationen, 18 Vorhaben.
+57 Fähigkeiten, 81 Lernschritte, 202 Fragen, 7 Orte, 71 Handlungen.
+Welt: 7 Plätze, 24 Vorhaben, 188 Schritte.
+Datenmodell: 91 Fähigkeiten in 57 Familien, 338 Fragen, 7 Stationen, 18 Vorhaben.
 Zustandsmodelle: K1, PK, P3, P5, P6, S1, S2, S3, S4, T1, T2, W1, H1, H2, H3, U1, B1, B2.
 ✓ Inhalte stimmen.
 ```
@@ -38,7 +38,7 @@ Zustandsmodelle: K1, PK, P3, P5, P6, S1, S2, S3, S4, T1, T2, W1, H1, H2, H3, U1,
 | Rechenkern | `lernstand`, `lernstand-v2`, `einstufung`, `schaetzung`, `profil`, `verlauf`, `uebersicht` |
 | Auswahl und Tag | `auswahl`, `weltwahl`, `steuerung`, `tageszustand`, `tag`, `kreuzung` |
 | Besuch und Skripte | `skript-regeln`, `skript-ablauf`, `redeanteil`, `stationen`, `kekse` |
-| Stationen | `picknick-verlauf`, `teich`, `bach`, `spielplatz`, `zuhause`, `kinderzimmer`, `bildspiel`, `bildkarte`, `baumhaus`, `baumhaus-quer`, `erstklasse` |
+| Stationen | `picknick-verlauf`, `teich`, `bach`, `spielplatz`, `zuhause`, `kinderzimmer`, `bildspiel`, `bildkarte`, `baumhaus`, `baumhaus-quer`, `erstklasse`, `vorschule` |
 | Muster und Grüße | `gruss`, `gruss-raetsel`, `geschichte` |
 | Figuren, Stimmen, Sprache | `tiere`, `neubau-q0`, `stimme-kind`, `sprachgruppen`, `gruendlich` |
 | Bühne und Gerät | `quer-buehne`, `ohne-netz`, `wachbleiben` |

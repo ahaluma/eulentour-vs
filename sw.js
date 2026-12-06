@@ -5,7 +5,7 @@
 // Vorschule und Schule liegen auf derselben Domain (ahaluma.github.io) und teilen sich darum den Speicher der
 // Vorräte. Jede räumt nur Vorräte mit ihrem eigenen Vorsatz weg.
 const VORSATZ = 'eulentour-vs-';
-const VORRAT = `${VORSATZ}2`;
+const VORRAT = `${VORSATZ}3`;
 const GEDULD = 3000; // so lange wartet das Spiel auf das Netz
 const DATEIEN = [
   './',
@@ -130,7 +130,8 @@ const DATEIEN = [
   // Mehrere Sprachen (docs/sprache.md)
   'js/sprachen.js', 'js/wortschatz.js', 'js/oberflaeche.js', 'js/quer/ziffern.js',
   'js/skript/saetze.en.js', 'js/skript/saetze.ne.js', 'js/skript/raetsel-saetze.en.js', 'js/skript/raetsel-saetze.ne.js',
-  'js/stationen/erstklasse-saetze.en.js', 'js/stationen/erstklasse-saetze.ne.js', 'js/stationen/picknick/saetze.en.js', 'js/stationen/picknick/saetze.ne.js',
+  'js/stationen/erstklasse-saetze.en.js', 'js/stationen/erstklasse-saetze.ne.js',
+  'js/stationen/vorschule.js', 'js/stationen/vorschule-saetze.js', 'js/stationen/vorschule-saetze.en.js', 'js/stationen/vorschule-saetze.ne.js', 'js/stationen/picknick/saetze.en.js', 'js/stationen/picknick/saetze.ne.js',
   'js/stationen/kreuzung/saetze.en.js', 'js/stationen/kreuzung/saetze.ne.js', 'js/stationen/teich/saetze.en.js', 'js/stationen/teich/saetze.ne.js',
   'js/stationen/bach/saetze.en.js', 'js/stationen/bach/saetze.ne.js', 'js/stationen/spielplatz/saetze.en.js', 'js/stationen/spielplatz/saetze.ne.js',
   'js/stationen/zuhause/saetze.en.js', 'js/stationen/zuhause/saetze.ne.js', 'js/stationen/baumhaus/saetze.en.js', 'js/stationen/baumhaus/saetze.ne.js',

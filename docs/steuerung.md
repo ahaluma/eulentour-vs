@@ -21,7 +21,7 @@ Das Kind ist ein kleines Objekt `{ alter, anker, wissen }`, dazu kommt das Gedä
 | Alter | Profil, von den Eltern | erste Annahme, was das Kind kann; Altersgruppe der Formulierungen; Start der Ankerprobe |
 | Starthinweis | Profil (`zaehltBis`), freiwillig von den Eltern | nur der Start der Ankerprobe, statt des Alters |
 | Ankerprobe | `{ zaehlen: { unten, oben }, zahlwortreihe: … }` | korrigiert die Annahme aus dem Alter, in beide Richtungen |
-| Wissensstand | `{ 'Z6-5': [{ r: 1, p: 'Er', tag: '2026-12-04' }, …] }`, die letzten acht Antworten je Fähigkeit | was das Kind sicher kann, was es übt, was wackelt; welche Perspektive als Nächstes dran ist |
+| Wissensstand | `{ 'Z6-5': [{ r: 1, p: 'Er', tag: '2026-12-04' }, …] }`, die letzten acht Antworten je Fähigkeit, wo es zutrifft mit Merkzeichen: `z` nur zwei Möglichkeiten, `l` langsam, `k` selbst verbessert, `v` vorschnell | was das Kind sicher kann, was es übt, was wackelt; welche Perspektive als Nächstes dran ist |
 | Gedächtnis | `{ heute, zuletzt, besuche, stellschrauben }` | Abwechslung und glaubwürdige Stellschrauben |
 
 Der Wissensstand ist bewusst einfach. Je Fähigkeit gibt es vier Zustände (`wieSteht`):
@@ -29,8 +29,8 @@ Der Wissensstand ist bewusst einfach. Je Fähigkeit gibt es vier Zustände (`wie
 | Zustand | Wann |
 | --- | --- |
 | neu | noch keine Antwort |
-| sicher | von den letzten vier Antworten mindestens drei richtig, an mindestens zwei Tagen (`SICHER`). Anders als im alten Lernstand ([A11](entscheidungen.md#lernmodell)) gilt das auch bei Ja/Nein und zwei Karten, und langsame Antworten zählen mit. |
-| wackelt | die letzten zwei Antworten falsch |
+| sicher | von den letzten vier Antworten mindestens drei richtig, an mindestens zwei Tagen (`SICHER`). War mindestens die Hälfte davon Ja/Nein oder zwei Karten, braucht es vier von fünf (`SICHER_ZWEI`), denn Raten gelingt dort zur Hälfte. Langsame richtige Antworten zählen nicht mit. Wie [A11](entscheidungen.md#lernmodell) und [A67](entscheidungen.md#lernmodell). |
+| wackelt | die letzten zwei echten Fehler hintereinander: Vorschnell getippte Fehler (schneller als das halbe Tempo des Kindes) zählen nicht mit, und wer sich selbst verbessert hat, hat keinen echten Fehler gemacht ([A67](entscheidungen.md#lernmodell)) |
 | übt | alles andere |
 
 `merkeWissen` trägt eine Antwort ein, auch die auf Ankerfragen.
