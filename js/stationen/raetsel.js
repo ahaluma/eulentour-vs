@@ -18,7 +18,7 @@ import { tier } from '../besetzung.js';
 import { figurName } from '../sprache.js';
 import { stempel } from '../quer/figuren.js';
 import { ALLGEMEIN, liste } from '../skript/saetze.js';
-import { grussVon } from '../skript/gruss.js';
+import { grussVon, winktUnd } from '../skript/gruss.js';
 import { planeRaetsel, wortarten, raetselAn, merkeSelbst, knacke, naechstesWort, zuletzt, stufeHeute, merkeAufgefallen, MUSTER, VORHER_RUNDEN } from '../grussmuster.js';
 
 const S = SPIELER;
@@ -62,8 +62,7 @@ export function werteRaetsel(spiel, faehigkeit, richtig, zeit) {
 async function ahnung(r, { wer, ziel, selbst, spiel }) {
   const { b, sagt } = r, t = tier(wer), heute = naechstesWort(spiel.stand.gruesse, t);
   await b.schaue(wer, ziel);
-  await b.geste(wer, 'winken');
-  await sagt(wer, grussVon(wer), {});
+  await winktUnd(b, wer, () => sagt(wer, grussVon(wer), {}));
   if (heute === t) return false;
   // Wem es auffällt: wen er grüßt, beim Gast mal die Eule.
   const merkt = selbst ? ziel : spiel.zufall() < 0.5 ? S : 'eule';
@@ -82,8 +81,7 @@ async function ahnung(r, { wer, ziel, selbst, spiel }) {
 async function verdacht(r, { wer, ziel, selbst, spiel }) {
   const { b, sagt } = r, t = tier(wer), g = spiel.stand.gruesse;
   await b.schaue(wer, ziel);
-  await b.geste(wer, 'winken');
-  await sagt(wer, grussVon(wer), {});
+  await winktUnd(b, wer, () => sagt(wer, grussVon(wer), {}));
   const verlauf = zuletzt(g, t, VORHER_RUNDEN * MUSTER[g.tiere[t].muster].folge.length);
   const w = { gast: wer, er: figurName(wer, 'er') };
   const vermutet = selbst ? ziel : S;
@@ -176,8 +174,7 @@ export async function gruessRaetsel(r, { wer, gegenueber = null, spiel }) {
   const ziel = selbst ? gegenueber : S;
   await b.schaue('eule', wer);
   await b.schaue(wer, ziel);
-  await b.geste(wer, 'winken');
-  await sagt(wer, grussVon(wer), w());
+  await winktUnd(b, wer, () => sagt(wer, grussVon(wer), w()));
   await b.fuelleReihe(plan.heute);
   if (richtig) {
     await b.geste('eule', 'nicken');

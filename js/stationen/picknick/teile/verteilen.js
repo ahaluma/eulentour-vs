@@ -2,7 +2,7 @@
 // zieht Stücke einzeln vom Tablett auf die Teller. Es gibt keine falsche Verteilung.
 import { SPIELER as S } from '../../../lernstand.js';
 import { lernschritt } from '../../../steuerung.js';
-import { anzahl, stuecke, legeStueck } from '../besuch.js';
+import { anzahl, stuecke, legeStueck, GESCHLECHT } from '../besuch.js';
 import { dreiKarten, wertungZaehlen, wertung } from '../gespraech.js';
 import { behauptung } from '../../erstklasse.js';
 import { SCHAETZ_KARTEN, UM, ungefaehr, schaetzBehauptung } from '../../vorschule.js';
@@ -115,7 +115,7 @@ async function verteile(k, lage) {
     if (bedankt.has(wer) || wer === gibt) return;
     bedankt.add(wer);
     // „Der sieht lecker aus“ passt nur zum Keks.
-    const moeglich = DANK.filter((s) => pk.essen === 'keks' || s !== 'dank.C1');
+    const moeglich = DANK.filter((s) => GESCHLECHT[pk.essen] === 'm' || s !== 'dank.C1');
     await sagt(k, wer, moeglich[Math.floor(k.zufall() * moeglich.length)]);
   };
   let hilft = false;

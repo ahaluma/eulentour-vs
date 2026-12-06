@@ -6,7 +6,11 @@ import { anrede } from '../../sprache.js';
 import { zahlwort } from '../../skript/saetze.js';
 import { wort } from '../../wortschatz.js';
 
-export const ESSEN = { keks: 'Kekse', traube: 'Weintrauben' };
+// Was es zu essen gibt: das Wort für viele Stücke und das Geschlecht für „einen“, „eine“, „eins“.
+// Der Ablauf, die Fragen und Gespräche sind bei jeder Sorte gleich, nur das Essen wechselt.
+export const ESSEN = { keks: 'Kekse', traube: 'Weintrauben', erdbeere: 'Erdbeeren', kirsche: 'Kirschen', heidelbeere: 'Heidelbeeren', apfelstueck: 'Apfelstücke', mandarinenstueck: 'Mandarinenstücke' };
+export const GESCHLECHT = { keks: 'm', traube: 'f', erdbeere: 'f', kirsche: 'f', heidelbeere: 'f', apfelstueck: 'n', mandarinenstueck: 'n' };
+const EIN = { m: ['einen', 'einer'], f: ['eine', 'eine'], n: ['eins', 'eins'] };
 // Jeder Teil hat mehrere Fassungen. Dieselbe kommt nie in zwei Besuchen hintereinander.
 export const FASSUNGEN = {
   ankommen: 'ABCD', decke: 'ABC', auspacken: 'ABC', saft: 'ABC', tablett: 'ABCD', frage: 'ABCD', verteilen: 'ABC', einigen: 'ABCD', appetit: 'ABC', satt: 'ABCD',
@@ -32,11 +36,10 @@ export function gedaechtnis(stand) {
 }
 
 // Lost einen Besuch aus: was es gibt, wie viele, wer dabei ist und welche Fassung jeder Teil hat.
-// Kekse und Weintrauben wechseln, nie dreimal hintereinander dasselbe. Zehn bis zwanzig Stück.
+// Das Essen wechselt unter den sieben Sorten, nie dasselbe wie bei einem der zwei letzten Besuche. Zehn bis zwanzig Stück.
 export function losePicknick(stand, gaeste, zufall) {
   const merk = gedaechtnis(stand), gast = gaeste[0] ?? null;
-  const [a, b] = merk.essen.slice(-2);
-  const essen = a && a === b ? (a === 'keks' ? 'traube' : 'keks') : aus(['keks', 'traube'], zufall);
+  const essen = aus(Object.keys(ESSEN).filter((e) => !merk.essen.slice(-2).includes(e)), zufall);
   merk.essen = [...merk.essen.slice(-1), essen];
   const fassung = {};
   for (const [teil, alle] of Object.entries(FASSUNGEN)) {
@@ -65,9 +68,9 @@ export const farbe = (lage, wer) => lage.pk.da.indexOf(wer);
 // Die anderen am Platz, von wer aus gesehen: zuerst der Spieler, dann die Eule, dann der Gast.
 export const andere = (lage, wer) => [SPIELER, 'eule', lage.pk.gast].filter((x) => x && x !== wer);
 // Die Werte für die Platzhalter in den Sätzen.
-// {einen} und {einer} richten sich nach dem Essen: einen Keks, eine Weintraube.
+// {einen} und {einer} richten sich nach dem Essen: einen Keks, eine Weintraube, eins der Apfelstücke.
 export const werte = (lage, mehr = {}) => ({
-  Essen: wort('essen', ESSEN[lage.pk.essen]), einen: wort('ein', lage.pk.essen === 'keks' ? 'einen' : 'eine'), einer: wort('ein', lage.pk.essen === 'keks' ? 'einer' : 'eine'),
+  Essen: wort('essen', ESSEN[lage.pk.essen]), einen: wort('ein', EIN[GESCHLECHT[lage.pk.essen]][0]), einer: wort('ein', EIN[GESCHLECHT[lage.pk.essen]][1]),
   ...(lage.pk.gast ? { ruf: anrede(lage.pk.gast) } : {}), ...mehr,
 });
 

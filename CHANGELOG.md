@@ -6,11 +6,23 @@ Was sich für Kinder, Eltern und Mitarbeitende geändert hat, neueste zuerst. Da
 
 ### Schätzen, Reihenfolge und eine strengere Steuerung
 
-- Neu: **ungefähr schätzen** (Z22). Am Teich landet eine Schar Enten, beim Picknick liegen viele Kekse auf dem Tablett: „Wie viele sind das ungefähr: fünf, zehn oder zwanzig?“ Danach zählt die Eule nach. Am Teich auch: „Gleich kommen noch einmal so viele. Wie viele sind es dann ungefähr?“ Und manchmal schätzt der Gast, und das Kind prüft.
+- Neu: **ungefähr schätzen** (Z22). Am Teich landet eine Schar Enten, beim Picknick liegt viel Essen auf dem Tablett: „Wie viele sind das ungefähr: fünf, zehn oder zwanzig?“ Danach zählt die Eule nach. Am Teich auch: „Gleich kommen noch einmal so viele. Wie viele sind es dann ungefähr?“ Und manchmal schätzt der Gast, und das Kind prüft.
 - Neu: **was zuerst, was dann** (G6). Beim Backen (Eierkarton, Schüssel, Ofen) und vor dem Essen (Spüle, Teller, Essen) fragt die Eule: „Was machen wir zuerst?“ oder „Was kommt als Nächstes?“, oder jemand sagt die Reihenfolge, manchmal vertauscht. Danach zeigt die Eule die drei Schritte der Reihe nach.
 - Beide Szenen kommen nur, wenn das Kind sie heute dran hat; sonst läuft alles wie bisher. Sätze in Deutsch, Englisch und Nepali.
 - Die Steuerung ist strenger: Bei Ja/Nein und zwei Karten braucht eine Fähigkeit vier richtige von fünf, bevor sie als sicher gilt, langsame Antworten zählen dafür nicht mehr, und vorschnell getippte oder selbst verbesserte Fehler lassen nichts mehr wackeln (A67).
 - Im Eltern-Blick: „schätzt, ob es ungefähr fünf, zehn oder zwanzig sind“ und „weiß, was zuerst kommt und was danach“.
+
+### Weniger Warten bei Nebensachen
+
+- Schauen alle zu jemandem hin oder wieder nach vorn, drehen sie den Kopf fast gleichzeitig statt einer nach dem anderen.
+- Am Eiswagen geht ein Spielplatzkind schon los, während es „Danke schön“ sagt, und der Verkäufer ruft den Nächsten, während die Schlange noch vorrückt.
+- Wer winkt und dabei grüßt oder sich verabschiedet, tut beides zugleich, statt erst zu winken und dann zu sprechen. Die Grüße selbst bleiben einzeln hörbar, weil das Begrüßungs-Rätsel an ihnen hängt.
+- Über die Brücke am Bach gehen Gast und Spieler zusammen, der Spieler ein Stück dahinter.
+
+### Picknick und Kinderzimmer: wechselnde Dinge
+
+- Beim Picknick gibt es nicht mehr nur Kekse oder Weintrauben, sondern eine von sieben Sorten: dazu Erdbeeren, Kirschen, Heidelbeeren, Apfelstücke und Mandarinenstücke. Dieselbe Sorte kommt frühestens nach zwei anderen Besuchen wieder. Ablauf, Fragen und Gespräche bleiben gleich.
+- Im Kinderzimmer liegen je Besuch drei von sieben Sorten Spielsachen herum: Autos, Bälle, Kuscheltiere, Puppen, Dinos, Flugzeuge oder Kreisel, möglichst andere als beim letzten Mal. Die Kisten zeigen die Sorte, und wer falsch einräumt, hört, wohin es gehört.
 
 ### Sandkasten: deutlicher und ohne Leerlauf
 

@@ -4,7 +4,7 @@
 import { SPIELER } from '../../lernstand.js';
 import { waehleFassung as waehle } from '../picknick/besuch.js';
 import { hoere } from '../picknick/teile/fragen.js';
-import { grussVon } from '../../skript/gruss.js';
+import { grussVon, winktUnd } from '../../skript/gruss.js';
 import { dreiKarten } from '../picknick/gespraech.js';
 import { sagt, alleSchauen, schautAuf, gleichzeitig } from '../teich/szene.js';
 
@@ -95,11 +95,8 @@ export async function schluss(k) {
   }
   await sagt(k, 'eule', 'z.bleiben');
   if (t.gast) {
-    await b.geste(t.gast, 'winken');
-    await sagt(k, t.gast, 'z.heim');
-    await sagt(k, t.gast, grussVon(t.gast, 'tschuess'));
-    await b.geste(SPIELER, 'winken');
-    await sagt(k, SPIELER, grussVon(SPIELER, 'tschuess'));
+    await winktUnd(b, t.gast, async () => { await sagt(k, t.gast, 'z.heim'); await sagt(k, t.gast, grussVon(t.gast, 'tschuess')); });
+    await winktUnd(b, SPIELER, () => sagt(k, SPIELER, grussVon(SPIELER, 'tschuess')));
     await sagt(k, 'eule', 'z.bisMorgenGast');
     await geheHinaus(k, [t.gast]);
   }

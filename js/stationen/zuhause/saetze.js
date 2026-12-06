@@ -26,10 +26,13 @@ export default uebersetze(gruppiere({
   'a.zuerst': ['{du}Was räumen wir zuerst auf?'], 'a.damit': ['Damit fangen wir an.'],
   // Teil 2: In die Kisten
   'a.jedes': ['Jedes Ding hat seine Kiste.'], 'a.raeumst': ['{du}Räumst du die Spielsachen ein?'],
-  'a.falsch.0': ['Das hat Räder. Das kommt zu den Autos.', 'Das ist ein Auto. Das kommt zu den Autos.'], 'a.falsch.1': ['Der ist rund. Der kommt zu den Bällen.', 'Das ist ein Ball. Der kommt zu den Bällen.'], 'a.falsch.2': ['Das ist weich. Das kommt zu den Kuscheltieren.', 'Das ist ein Kuscheltier. Das kommt zu den Kuscheltieren.'],
+  // Die Spielsachen wechseln (H2: drei der sieben Sorten je Besuch). Je Sorte, wohin sie gehört.
+  'a.falsch.auto': ['Das hat Räder. Das kommt zu den Autos.', 'Das ist ein Auto. Das kommt zu den Autos.'], 'a.falsch.ball': ['Der ist rund. Der kommt zu den Bällen.', 'Das ist ein Ball. Der kommt zu den Bällen.'], 'a.falsch.tier': ['Das ist weich. Das kommt zu den Kuscheltieren.', 'Das ist ein Kuscheltier. Das kommt zu den Kuscheltieren.'], 'a.falsch.puppe': ['Die hat Haare und ein Kleid. Die kommt zu den Puppen.', 'Das ist eine Puppe. Die kommt zu den Puppen.'], 'a.falsch.dino': ['Der hat Zacken auf dem Rücken. Der kommt zu den Dinos.', 'Das ist ein Dino. Der kommt zu den Dinos.'], 'a.falsch.flugzeug': ['Das hat Flügel. Das kommt zu den Flugzeugen.', 'Das ist ein Flugzeug. Das kommt zu den Flugzeugen.'], 'a.falsch.kreisel': ['Den kann man tanzen lassen. Der kommt zu den Kreiseln.', 'Das ist ein Kreisel. Der kommt zu den Kreiseln.'],
   'a.wohin': ['Wohin kommt das?'], 'a.welcheKiste': ['{du}In welche Kiste gehört das?'],
-  'a.zu.0': ['Das Auto kommt zu den Autos.'], 'a.ichKiste': ['Das kommt in diese Kiste.'], 'a.ichKlotz': ['Dieser Klotz passt.'], 'a.ichBuch': ['Dieses kommt jetzt.'], 'a.zu.1': ['Der Ball kommt zu den Bällen.'], 'a.zu.2': ['Das Kuscheltier kommt zu den Kuscheltieren.'],
-  'a.ohne1': ['Die Autos zu den Autos.'], 'a.ohne2': ['Die Bälle zu den Bällen.'], 'a.rest': ['Den Rest räumen wir zusammen ein.'],
+  'a.ichKiste': ['Das kommt in diese Kiste.'], 'a.ichKlotz': ['Dieser Klotz passt.'], 'a.ichBuch': ['Dieses kommt jetzt.'], 
+  'a.zu.auto': ['Das Auto kommt zu den Autos.'], 'a.zu.ball': ['Der Ball kommt zu den Bällen.'], 'a.zu.tier': ['Das Kuscheltier kommt zu den Kuscheltieren.'], 'a.zu.puppe': ['Die Puppe kommt zu den Puppen.'], 'a.zu.dino': ['Der Dino kommt zu den Dinos.'], 'a.zu.flugzeug': ['Das Flugzeug kommt zu den Flugzeugen.'], 'a.zu.kreisel': ['Der Kreisel kommt zu den Kreiseln.'],
+  'a.rest': ['Den Rest räumen wir zusammen ein.'],
+  'a.ohne.auto': ['Die Autos zu den Autos.'], 'a.ohne.ball': ['Die Bälle zu den Bällen.'], 'a.ohne.tier': ['Die Kuscheltiere zu den Kuscheltieren.'], 'a.ohne.puppe': ['Die Puppen zu den Puppen.'], 'a.ohne.dino': ['Die Dinos zu den Dinos.'], 'a.ohne.flugzeug': ['Die Flugzeuge zu den Flugzeugen.'], 'a.ohne.kreisel': ['Die Kreisel zu den Kreiseln.'],
   // Teil 3: Formenbox, Bücher, Ball und Teddy
   'a.box': ['Die Klötze kommen in die Box.'], 'a.steckst': ['{du}Steckst du jeden Klotz in sein Loch?'], 'a.passtHier': ['Hier passt er nicht hinein.'],
   'a.passtNicht': ['Der passt nicht.'], 'a.drehen': ['{du}Passt der Klotz, wenn wir ihn drehen?'], 'a.jetztPasst': ['Gedreht passt er.'],

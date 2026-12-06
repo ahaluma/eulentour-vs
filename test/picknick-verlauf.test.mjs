@@ -163,7 +163,7 @@ test('Anordnung nah: Tablett in der Mitte, links die Teller von Eule und Gast, r
 });
 
 test('Die neuen Dinge haben ein Bild und ein Maß; Teller haben zehn Plätze, das Tablett zwanzig', () => {
-  for (const art of ['teller10', 'tablett20', 'traube', 'rucksack', 'korb', 'dose2', 'dose2auf', 'flasche', 'tuch', 'knuell', 'rolle', 'decke', 'deckeknick', 'bechervoll']) {
+  for (const art of ['teller10', 'tablett20', ...Object.keys(ESSEN).filter((e) => e !== 'keks'), 'rucksack', 'korb', 'dose2', 'dose2auf', 'flasche', 'tuch', 'knuell', 'rolle', 'decke', 'deckeknick', 'bechervoll']) {
     assert.ok(dingBild(art).length > 50 && !/undefined|NaN/.test(dingBild(art)), art);
     assert.equal(DING_MASS[art].length, 2, art);
   }
@@ -193,14 +193,14 @@ test('Jeder Satz des Picknicks hält die Regeln für Sätze und füllt alle Plat
 
 // ---------- Der Besuch
 
-test('Ohne Berührung läuft der Besuch von der leeren Wiese bis zur leeren Wiese: mit und ohne Gast, mit Keksen und mit Weintrauben', async () => {
-  const gesehen = { keks: 0, traube: 0, mit: 0, ohne: 0 };
+test('Ohne Berührung läuft der Besuch von der leeren Wiese bis zur leeren Wiese: mit und ohne Gast, mit jeder Sorte Essen', async () => {
+  const gesehen = { mit: 0, ohne: 0 }, sorten = {};
   for (let saat = 1; saat <= 60; saat += 1) {
     const gaeste = saat % 3 ? [['hase', 'baer', 'igel', 'fuchs'][saat % 4]] : [];
     const { r, b, lage } = await besuch({ gaeste, saat });
     const ort = `Saat ${saat}`;
     assert.deepEqual(r, { ende: 'fertig', ergebnisse: [] }, ort);
-    gesehen[lage.pk.essen] += 1;
+    sorten[lage.pk.essen] = (sorten[lage.pk.essen] ?? 0) + 1;
     gesehen[gaeste.length ? 'mit' : 'ohne'] += 1;
     assert.ok(lage.pk.menge >= 10 && lage.pk.menge <= 20, ort);
     // Am Anfang die weite Wiese, zum Sitzen nah, zum Wegbringen der Tücher wieder weit.
@@ -221,14 +221,14 @@ test('Ohne Berührung läuft der Besuch von der leeren Wiese bis zur leeren Wies
     // Die Figur des Spielers spricht mit, mit der Stimme des Dinos.
     assert.ok(b.gesprochen.filter((g) => g.figur === S).length >= 4, ort);
     assert.equal(gaeste.length ? b.gesprochen.some((g) => g.figur === gaeste[0]) : b.gesprochen.every((g) => g.figur === 'eule' || g.figur === S), true, ort);
-    // Kekse heißen Kekse, Weintrauben Weintrauben.
-    const anderes = lage.pk.essen === 'keks' ? 'Weintrauben' : 'Kekse';
-    assert.ok(b.gesprochen.every((g) => !g.text.includes(anderes)), ort);
+    // Jedes Essen heißt, wie es ist: Wer Erdbeeren isst, spricht nicht von Keksen.
+    for (const [e, anderes] of Object.entries(ESSEN)) if (e !== lage.pk.essen) assert.ok(b.gesprochen.every((g) => !g.text.includes(anderes)), `${ort}: ${anderes}`);
   }
   assert.ok(Object.values(gesehen).every((n) => n > 5), JSON.stringify(gesehen));
+  assert.deepEqual(Object.keys(sorten).sort(), Object.keys(ESSEN).sort(), JSON.stringify(sorten));
 });
 
-test('Zwei Besuche hintereinander zeigen nie dieselbe Fassung eines Teils; Kekse und Weintrauben nie dreimal hintereinander', async () => {
+test('Zwei Besuche hintereinander zeigen nie dieselbe Fassung eines Teils; das Essen ist nie dasselbe wie bei einem der zwei Besuche davor', async () => {
   const stand = mittel(L.leererStand('Mia', { alter: 5 }));
   let davor = null;
   const essen = [];
@@ -247,7 +247,7 @@ test('Zwei Besuche hintereinander zeigen nie dieselbe Fassung eines Teils; Kekse
     davor = f;
     essen.push(lage.pk.essen);
   }
-  for (let i = 2; i < essen.length; i += 1) assert.ok(!(essen[i] === essen[i - 1] && essen[i] === essen[i - 2]), `dreimal ${essen[i]}`);
+  for (let i = 2; i < essen.length; i += 1) assert.ok(essen[i] !== essen[i - 1] && essen[i] !== essen[i - 2], `${essen[i]} wieder in Besuch ${i + 1}`);
   // Jede Fassung kommt vor. Von „Einigen“ hängt es an der Verteilung: Ohne Berührung hilft die Eule und
   // legt reihum, darum gibt es hier A (alle gleich viele) und D (ein Rest).
   for (const t of TEILE) assert.deepEqual([...gezeigt[t]].sort(), t === 'einigen' ? ['A', 'D'] : [...FASSUNGEN[t]], t);

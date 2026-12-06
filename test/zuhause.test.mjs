@@ -12,13 +12,13 @@ import { besetze } from '../js/besetzung.js';
 import saetze from '../js/stationen/zuhause/saetze.js';
 import { HOLEN, NOCH } from '../js/stationen/zuhause/H3.js';
 import { TELLER, LOEFFEL, KUCHEN, ESSEN } from '../js/stationen/zuhause/H1.js';
-import { KISTEN, BOX, BUCH, LAGE, SUCHEN, versuche } from '../js/stationen/zuhause/H2.js';
+import { KISTEN, BOX, BUCH, LAGE, SUCHEN, versuche, waehleSpielsachen } from '../js/stationen/zuhause/H2.js';
 import { gemeinsam, STAPEL, OHNE_TIPP_MAX } from '../js/stationen/zuhause/bildspiel.js';
 import { FRAGEN_MAX } from '../js/stationen/zuhause/szene.js';
 import { ZUHAUSE, GEBAUT_TAG, JE_BESUCH, ZULETZT, spieleTagQuer } from '../js/quer/tageslauf.js';
 import { kuechenstelle, zimmerstelle, ort, TISCH, KUECHE, PLAETZE, ZIMMER, VERSTECKE } from '../js/quer/kulissen/zuhause.js';
 import { feldSeite, Q, BREITE, HOEHE, LEISTE } from '../js/quer/kulissen/kreuzung.js';
-import { MASS, BUECHER, GLAS, SAEFTE, glasNr, menge, standFuer } from '../js/quer/hausdinge.js';
+import { MASS, BUECHER, SORTEN, SPIELSACHEN, GLAS, SAEFTE, glasNr, menge, standFuer } from '../js/quer/hausdinge.js';
 import { dingBild } from '../js/quer/dinge.js';
 import { ALLGEMEIN } from '../js/skript/saetze.js';
 import { grussVon, merkeGruesse } from '../js/skript/gruss.js';
@@ -554,6 +554,32 @@ test('Gleiches Bild: Ist ein Gast da, verabschiedet er sich vor dem Spiel und ge
     assert.ok(!sprichtNach.some((g) => g.figur === 'igel'), hier);
     assert.equal(t.bildspiel.reihe.ich.length + t.bildspiel.reihe.eule.length > 0, true, hier);
     if (!folgt) assert.ok(!txt.includes('Dann gehe ich jetzt nach Hause.'), hier);
+  }
+});
+
+test('H2: Je Besuch liegen drei der sieben Sorten Spielsachen herum, möglichst andere als beim letzten Mal', async () => {
+  assert.equal(SORTEN.length, 7);
+  assert.equal(SPIELSACHEN.length, SORTEN.length);
+  for (let saat = 1; saat <= 30; saat += 1) {
+    const zufall = zufallMit(saat), letzte = waehleSpielsachen(null, zufall), neu = waehleSpielsachen(letzte, zufall);
+    for (const s of [letzte, neu]) assert.equal(new Set(s).size, 3, String(s));
+    assert.ok(neu.every((i) => !letzte.includes(i)), `${letzte} ${neu}`);
+  }
+  // Jede Sorte hat ein Bild, eine Kiste und ihre Sätze; wer falsch einräumt, hört, wohin es gehört.
+  for (let i = 0; i < SORTEN.length; i += 1) {
+    for (const art of ['spielzeug', 'spielkiste']) assert.ok(dingBild(art, i).length > 50 && !/undefined|NaN/.test(dingBild(art, i)), `${art} ${i}`);
+    for (const k of ['falsch', 'zu', 'ohne']) assert.ok(saetze[`a.${k}.${SPIELSACHEN[i]}`], `${k} ${SPIELSACHEN[i]}`);
+  }
+  const erste = (m, a) => (m === 'ziehe' ? { ding: a[0][0], ziel: a[1][0], ort: null } : null);
+  for (const sorten of [[3, 4, 5], [6, 0, 3]]) {
+    const x = await besuch('H2', { saat: 3, kind: ['kisten'], frage: { kisten: 'M1·Ma' }, antwort: erste, lage: { sorten, boxWie: 'ohne', buchWie: 'ohne', lageWie: 'ohne', suchen: 'ohne', zuerstFrage: false, folgt: true } });
+    assert.equal(x.r.ende, 'fertig');
+    assert.deepEqual(x.b.rufe('hole').filter((a) => a[0] === 'spielkiste').map((a) => a[2].i), sorten);
+    const gesagt = x.txt.filter((s) => /\. (Die|Das|Der) kommt zu den \p{L}+\.$/u.test(s));
+    assert.equal(gesagt.length, 6);
+    // Was in die zweite und dritte Kiste gehört, wird genannt, die erste Sorte nicht (dort lag es ja richtig).
+    const plural = { 3: 'Puppen', 4: 'Dinos', 5: 'Flugzeugen', 6: 'Kreiseln', 0: 'Autos' };
+    for (const j of [1, 2]) assert.ok(gesagt.some((s) => s.endsWith(`zu den ${plural[sorten[j]]}.`)), `${sorten}: ${gesagt}`);
   }
 });
 
