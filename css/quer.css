@@ -246,15 +246,22 @@ body{background:var(--himmel);color:var(--tinte);font:17px/1.45 Nunito,ui-rounde
 .tipp{cursor:pointer}
 .zieh{cursor:grab;touch-action:none}
 .fig{cursor:pointer}
-/* Eine Regel für alles, was der Spieler bewegen oder antippen soll: nur leicht hervorheben, wie bei den Keksen.
-   Ein Ding, das schon daliegt, pulsiert selbst sanft (.lockt). Wo kein Ding ist (ein Platz, ein Vorrat), zeigt ein
-   Ring die Stelle. Kein Blinken, keine kräftigen gelben Ringe. Gewählt: etwas größer, ohne Puls.
-   Der Puls ist deutlich genug, dass ein Kind ihn ohne Suchen sieht (Ding 7 %, Ring dicker und heller). */
-.ring{fill:none;stroke:#fff8dc;stroke-width:3.5;stroke-opacity:.7;animation:ruhig 2s ease-in-out infinite;pointer-events:none}
-.ring.gewaehlt{stroke:var(--ring);stroke-opacity:.9;stroke-width:4;animation:none}
-@keyframes ruhig{50%{stroke-opacity:1;stroke-width:6}}
-.ding.lockt>g{animation:sanft 2s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
-.ding.lockt.gewaehlt>g{animation:none;transform:scale(1.1)}
+/* Eine Regel für alles, was der Spieler bewegen oder antippen soll, so deutlich wie die Knöpfe unten.
+   Ein Ding, das schon daliegt, pulsiert selbst und hat einen goldenen Schein (.lockt). Wo kein Ding ist (ein
+   Platz, ein Vorrat), zeigt ein goldener Ring mit dunklem Saum die Stelle; der Saum hält ihn auf hellem Holz,
+   weißen Schildern und Wasser sichtbar. Die Breite zählt in Bildschirmpixeln (non-scaling-stroke), sonst wird
+   der Ring auf dem Handy hauchdünn. Gewählt: gefüllt und ohne Puls. Kein Blinken.
+   Tut das Kind nichts, wird beides kräftiger (#szene.mehr, js/quer/eingabe.js), danach zeigt eine Hand die Bewegung. */
+.ring{fill:none;stroke:var(--ring);stroke-width:4px;vector-effect:non-scaling-stroke;filter:drop-shadow(0 0 1.5px #5a3a10cc);animation:ruhig 2s ease-in-out infinite;pointer-events:none}
+.ring.gewaehlt{fill:#ffd23f40;stroke-width:6px;animation:none}
+@keyframes ruhig{50%{stroke-width:7px}}
+#szene.mehr .ring:not(.gewaehlt,.leise){animation:drang 1s ease-in-out infinite}
+@keyframes drang{50%{stroke-width:10px}}
+.ding.lockt>g{animation:lock 2s ease-in-out infinite;transform-box:fill-box;transform-origin:center;filter:drop-shadow(0 0 5px #ffd23f) drop-shadow(0 0 2px #ffd23f)}
+#szene.mehr .ding.lockt:not(.gewaehlt)>g{animation-duration:1s}
+@keyframes lock{50%{transform:scale(1.12)}}
+.ding.lockt.gewaehlt>g{animation:none;transform:scale(1.12)}
+.hand{filter:drop-shadow(0 3px 0 #0003)}
 /* Gleiches Bild finden: Dort stehen gar keine Ringe, die Bilder und Karten pulsieren selbst. */
 .ring.leise{stroke:none;animation:none}
 #szene.leise .ding[data-art=bildchen]>g,#szene.leise .ding[data-art=bildkarte]>g{animation:sanft 2s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
@@ -294,7 +301,7 @@ body{background:var(--himmel);color:var(--tinte);font:17px/1.45 Nunito,ui-rounde
 .punkt{animation:huepf 1s infinite;transform-box:fill-box}
 .punkt:nth-child(2){animation-delay:.15s}.punkt:nth-child(3){animation-delay:.3s}
 @keyframes huepf{50%{transform:translateY(-6px)}}
-@media (prefers-reduced-motion:reduce){.falter,.atmen,.lid,.ring,#szene.leise .ding>g,.ding.lockt>g,.punkt,#antworten .kreis,#antworten .karte{animation:none}}
+@media (prefers-reduced-motion:reduce){.falter,.atmen,.lid,.ring,#szene.mehr .ring:not(.gewaehlt,.leise),#szene.leise .ding>g,.ding.lockt>g,.punkt,#antworten .kreis,#antworten .karte{animation:none}}
 
 /* Schaukasten (?quer=buehne) */
 #schauKnopf{left:calc(var(--rand-l) + 68px);width:auto;min-width:92px;padding:0 12px;font:600 15px/1 Fredoka,ui-rounded,system-ui,sans-serif;color:var(--tinte)}

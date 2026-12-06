@@ -4,6 +4,13 @@ Was sich für Kinder, Eltern und Mitarbeitende geändert hat, neueste zuerst. Da
 
 ## Unveröffentlicht
 
+### Deutlicher, wo das Kind tippen soll
+
+- Ringe in der Szene sind jetzt goldgelb mit dunklem Saum und auf dem Handy mehrere Pixel breit statt hauchdünn und cremeweiß; man sieht sie auf Holz, weißen Schildern und Wasser.
+- Dinge zum Anfassen haben einen goldenen Schein und pulsieren stärker (12 statt 7 %).
+- Tut das Kind nichts, pulsiert nach einem Drittel der Wartezeit alles kräftiger, danach zeigt eine Hand die Bewegung, ohne die Antwort vorzusagen.
+- Beim ersten Tippen und ersten Ziehen zeigt die Hand die Bewegung sofort.
+
 ### Englisch und Nepali
 
 - Die Eule spricht jetzt auch Englisch und Nepali. Eltern wählen die Sprache je Kind beim Anlegen und im Profil, für sich selbst bei „Eltern spielen“. Alle Stationen, Grüße, Rätsel und Zahlwörter sind übersetzt; die Figuren haben Namen in jeder Sprache.

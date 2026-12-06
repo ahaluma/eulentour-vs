@@ -52,13 +52,17 @@ Alle Eingaben laufen über `js/quer/eingabe.js`. Vorher reagiert das Spiel nicht
 - **Ziehen und Tippen sind gleichwertig.** Bei nur einem Ding genügt ein Tipp aufs Ziel, bei nur einem Ziel ein Tipp aufs Ding, sonst erst Ding, dann Ziel.
 - **Tippflächen** sind mindestens 60 Pixel groß, auch wenn das Bild kleiner ist, aber nie so groß, dass Nachbarn sich überdecken. Antwortknöpfe haben `clamp(96px, 26vh, 144px)`.
 - **Daneben ist kein Fehler.** Ein Ding, das neben dem Ziel losgelassen wird, rutscht zurück. Tippt das Kind eine Figur oder daneben, schaut die Figur es an, und die Eule wiederholt die Bitte in anderen Worten.
-- **Erst zeigen.** Bevor das Kind eine Bewegung (tippen, ziehen, Karten, Daumen, Weiter) zum ersten Mal machen soll, zeigt eine Figur sie vor (`zeigeTipp`). Das Profil merkt sich, welche Bewegungen schon gezeigt sind.
-- **Wartezeiten.** Karten, Daumen, Weiter und Tippen warten 15 Sekunden, Ziehen 12 Sekunden, dann hilft die Eule oder macht es selbst. Der Spielfluss des Kindes streckt oder kürzt diese Zeiten (siehe unten).
+- **Erst zeigen.** Soll das Kind zum ersten Mal in der Szene tippen oder ziehen, zeigt sofort eine Hand die Bewegung (`zeigeHand` in `js/quer/eingabe.js`). Das Profil merkt sich, welche Bewegungen schon gezeigt sind (`merkeBewegung`).
+- **Wartezeiten.** Karten, Daumen, Weiter und Tippen warten 15 Sekunden, Ziehen 12 Sekunden, dann hilft die Eule oder macht es selbst. Vorher hilft die Szene in Stufen (siehe Hervorhebung). Der Spielfluss des Kindes streckt oder kürzt diese Zeiten (siehe unten).
 - Nach der Wahl bleibt der gewählte Knopf stehen, der andere wird blass. Es gibt keinen Ton und keine Farbe für „falsch“.
 
 ## Hervorhebung
 
-Einheitlich und gut sichtbar: Dinge, die das Kind anfassen kann, pulsieren selbst (bis 7 % größer, alle 2 Sekunden); Plätze, auf die etwas soll, haben einen hellen Ring, der langsam dicker und heller wird. Knöpfe und Karten pulsieren ebenso etwas kräftiger. Kein Ring, keine Wirkung. Hält das Kind nach einer Handlung inne, leuchtet hinter Weiter ein gelber Kreis auf. Bei `prefers-reduced-motion` entfallen Atmen, Blinzeln, Puls und Falter.
+Einheitlich und so deutlich wie die Knöpfe: Dinge, die das Kind anfassen kann, haben einen goldenen Schein und pulsieren selbst (bis 12 % größer, alle 2 Sekunden); Plätze, auf die etwas soll, haben einen goldgelben Ring mit dunklem Saum, 4 bis 7 Bildschirmpixel breit, damit er auf Holz, weißen Schildern und Wasser gleich gut zu sehen ist. Knöpfe und Karten pulsieren mit gelbem Schein. Kein Ring, keine Wirkung. Hält das Kind nach einer Handlung inne, leuchtet hinter Weiter ein gelber Kreis auf.
+
+Tut das Kind nichts, hilft die Szene in Stufen, bevor die Eule übernimmt: Nach einem Drittel der Wartezeit pulsieren Ringe und Dinge doppelt so schnell und kräftiger (`#szene.mehr`), nach 60 % zeigt eine Hand die Bewegung. Die Hand sagt keine Antwort vor: Bei einem Ziel tippt sie darauf, bei mehreren fährt sie über alle; ein Ding zieht sie nur, wenn es genau ein Ziel gibt, sonst hebt sie es bloß an. Sie kommt nur beim ersten Zug einer Antwort, denn wer danach innehält, ist dort fertig.
+
+Bei `prefers-reduced-motion` entfallen Atmen, Blinzeln, Puls und Falter; Ringe, Schein und Hand stehen still.
 
 ## Tabletts und Eierkartons
 
