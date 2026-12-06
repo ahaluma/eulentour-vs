@@ -4,6 +4,11 @@ Was sich für Kinder, Eltern und Mitarbeitende geändert hat, neueste zuerst. Da
 
 ## Unveröffentlicht
 
+### Schnelleres Spiel- und Sprechtempo
+
+- Figuren bewegen sich, Pausen sind kürzer und alle Stimmen sprechen etwa 20 % schneller. Ohne Ton bleiben die Sätze entsprechend kürzer stehen.
+- Die Zeit, die das Kind zum Antworten oder Handeln hat, bleibt gleich, ebenso wann die Ringe heller werden, die Zeigehand kommt oder der Weiter-Knopf ruft.
+
 ### Schätzen, Reihenfolge und eine strengere Steuerung
 
 - Neu: **ungefähr schätzen** (Z22). Am Teich landet eine Schar Enten, beim Picknick liegt viel Essen auf dem Tablett: „Wie viele sind das ungefähr: fünf, zehn oder zwanzig?“ Danach zählt die Eule nach. Am Teich auch: „Gleich kommen noch einmal so viele. Wie viele sind es dann ungefähr?“ Und manchmal schätzt der Gast, und das Kind prüft.

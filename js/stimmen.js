@@ -3,6 +3,10 @@
 import { mitSpieler } from './besetzung.js';
 import { SPRACHEN } from './sprachen.js';
 
+// Alle Figuren sprechen so viel schneller als in der Tabelle unten (1,2 = 20 % schneller). Die Abstände
+// zwischen den Stimmen bleiben dabei gleich.
+export const SPRECHTEMPO = 1.2;
+
 export const STIMMEN = mitSpieler({
   baer: { pitch: 0.5, rate: 0.7 },
   frosch: { pitch: 0.6, rate: 1.25 },

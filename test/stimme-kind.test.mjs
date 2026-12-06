@@ -2,7 +2,7 @@
 // Und eine Sprechblase gibt es nur für die Antwort auf eine Rechenfrage (js/quer/blasen.js).
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { STIMMEN, TONHOEHE_SPIELER, TONHOEHE_EIGENE, ABSTAND_TONHOEHE, waehleSpielerstimme, klingtAndersAlsKind } from '../js/stimmen.js';
+import { STIMMEN, SPRECHTEMPO, TONHOEHE_SPIELER, TONHOEHE_EIGENE, ABSTAND_TONHOEHE, waehleSpielerstimme, klingtAndersAlsKind } from '../js/stimmen.js';
 import { Sprecher } from '../js/quer/sprechen.js';
 import { SPIELER, WAHL, besetze } from '../js/besetzung.js';
 import { gaesteNeubau } from '../js/tageszustand.js';
@@ -36,7 +36,7 @@ test('Die Figur des Spielers spricht mit einer Stimme nach Geschlecht, die Eule 
   besetze('hase');
   const geraet = [stimme('Anna'), stimme('Markus')];
   let [ich, eule] = await sprichAls('junge', geraet);
-  assert.deepEqual([ich.voice.name, ich.pitch, ich.rate], ['Markus', TONHOEHE_EIGENE.junge, STIMMEN.hase.rate]);
+  assert.deepEqual([ich.voice.name, ich.pitch, ich.rate], ['Markus', TONHOEHE_EIGENE.junge, Math.round(STIMMEN.hase.rate * SPRECHTEMPO * 100) / 100]);
   assert.deepEqual([eule.voice.name, eule.pitch], ['Anna', STIMMEN.eule.pitch]);
   // Nur eine Stimme auf dem Gerät: Die Tonhöhe macht den Unterschied.
   [ich] = await sprichAls('junge', [stimme('Anna')]);

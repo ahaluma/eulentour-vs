@@ -14,7 +14,8 @@ import { schalter, zufallMit, ortVon } from '../js/quer/werkzeug.js';
 import { BLASE_B } from '../js/quer/blasen.js';
 import { sauberName, ALTER, MINUTEN } from '../js/quer/rahmen.js';
 import { probesatz, ALLE } from '../js/quer/schaukasten.js';
-import { STIMMEN } from '../js/stimmen.js';
+import { STIMMEN, SPRECHTEMPO } from '../js/stimmen.js';
+const schnell = (rate) => Math.round(rate * SPRECHTEMPO * 100) / 100;
 import { FIGUREN_NEUBAU } from '../js/tageszustand.js';
 import { findeLaute } from '../js/sprache.js';
 import { attrappeQuer } from './hilfen.mjs';
@@ -223,7 +224,7 @@ test('Jede Figur spricht mit ihren Werten aus STIMMEN und alle mit derselben Sti
   for (const f of FIGUREN) await s.sprich(f, `Ich bin ${f}.`);
   assert.equal(gesagt.length, FIGUREN.length);
   for (const [i, f] of FIGUREN.entries()) {
-    assert.deepEqual([gesagt[i].pitch, gesagt[i].rate, gesagt[i].lang, gesagt[i].voice.name], [STIMMEN[f].pitch, STIMMEN[f].rate, 'de-DE', 'de'], f);
+    assert.deepEqual([gesagt[i].pitch, gesagt[i].rate, gesagt[i].lang, gesagt[i].voice.name], [STIMMEN[f].pitch, schnell(STIMMEN[f].rate), 'de-DE', 'de'], f);
   }
   assert.deepEqual(s.protokoll.map((p) => p.figur), FIGUREN);
   assert.throws(() => s.sprich(undefined, 'Hallo.'), /Keine Stimme/);
@@ -237,7 +238,7 @@ test('?stumm, Ton aus und der schnelle Lauf sprechen nicht, schreiben aber mit',
   for (const s of [new Sprecher({ synth, Aeusserung, stumm: true, tempo: 0.001 }), new Sprecher({ synth, Aeusserung, tempo: 0.001 })]) {
     assert.equal(s.hoerbar, false);
     await s.sprich('hase', 'Ich habe keinen Becher.');
-    assert.deepEqual(s.protokoll, [{ figur: 'hase', text: 'Ich habe keinen Becher.', pitch: 1.8, rate: 1.15 }]);
+    assert.deepEqual(s.protokoll, [{ figur: 'hase', text: 'Ich habe keinen Becher.', pitch: 1.8, rate: schnell(1.15) }]);
   }
   const aus = new Sprecher({ synth, Aeusserung });
   assert.equal(aus.hoerbar, true);

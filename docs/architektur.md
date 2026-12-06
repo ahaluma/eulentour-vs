@@ -118,7 +118,7 @@ Die Schnittstelle (`SCHNITTSTELLE`):
 | Eingabe | `karten`, `daumen`, `weiter`, `tippe`, `ziehe` |
 | Begrüßungs-Rätsel | `gesichter`, `zeigeReihe`, `fuelleReihe`, `raeumeReihe` |
 
-Die Bühne meldet einen Abbruch über `buehne.raus` (`'weg'` oder `'pause'`); der Besuch hört vor dem nächsten Aufruf auf. Zeit läuft über `takt` (`js/quer/werkzeug.js`): `tempo` (1 echt, 0,03 mit `?schnell`), `pausen` und `warten` aus dem Spielfluss.
+Die Bühne meldet einen Abbruch über `buehne.raus` (`'weg'` oder `'pause'`); der Besuch hört vor dem nächsten Aufruf auf. Zeit läuft über `takt` (`js/quer/werkzeug.js`): `tempo` (1 echt, 0,03 mit `?schnell`), `pausen` und `warten` aus dem Spielfluss. `dauer()` teilt Bewegungen und Pausen zusätzlich durch `SPIELTEMPO` (1,2); Hinweise, die auf das Kind warten, nehmen `bedenkzeit()` ohne diesen Faktor.
 
 ## Daten und Speicher
 

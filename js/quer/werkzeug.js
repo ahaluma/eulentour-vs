@@ -33,8 +33,12 @@ export function zufallMit(saat) {
 // Der Takt der Bühne. tempo 1 ist echte Zeit, 0.03 der schnelle Lauf. pausen und warten kommen aus dem
 // Spielfluss des Kindes (js/schaetzung.js): pausen streckt oder kürzt Bewegungen und Pausen, warten die Zeit,
 // bis die Eule nachhakt. Die Sprache bleibt davon unberührt.
+// SPIELTEMPO: Alle Bewegungen und Pausen laufen so viel schneller (1,2 = 20 % schneller). Die Zeit, die das Kind
+// für eine Aktion hat (Wartezeiten, Hinweise wie Leuchten und Zeigehand), bleibt gleich: bedenkzeit().
+export const SPIELTEMPO = 1.2;
 export const takt = { tempo: 1, pausen: 1, warten: 1 };
-export const dauer = (ms) => ms * takt.tempo * takt.pausen;
+export const dauer = (ms) => (ms * takt.tempo * takt.pausen) / SPIELTEMPO;
+export const bedenkzeit = (ms) => ms * takt.tempo * takt.pausen;
 export const warte = (ms) => new Promise((r) => setTimeout(r, dauer(ms)));
 
 // Ein Element steht an x, y mit Größe s. Die Werte bleiben am Element, damit jede Bewegung dort beginnt.

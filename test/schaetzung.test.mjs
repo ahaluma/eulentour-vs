@@ -154,10 +154,11 @@ test('Vorschnell: ein Fehler schneller als das halbe eigene Tempo, erst wenn das
 });
 
 test('Spielfluss: Pausen und Warten je Stufe, die Sprache bleibt gleich', async () => {
-  const { takt, dauer } = await import('../js/quer/werkzeug.js');
+  const { takt, dauer, bedenkzeit, SPIELTEMPO } = await import('../js/quer/werkzeug.js');
   const vorher = { ...takt };
   Object.assign(takt, { tempo: 1 }, S.FLUSS.zuegig);
-  assert.equal(dauer(1000), 800);
+  assert.equal(dauer(1000), 800 / SPIELTEMPO);
+  assert.equal(bedenkzeit(1000), 800);
   assert.equal(takt.warten, 0.7);
   Object.assign(takt, vorher);
 });
