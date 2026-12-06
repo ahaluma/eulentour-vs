@@ -43,6 +43,8 @@ export default {
   'a.ab.B1': ['It is much nicer to play when it is tidy.'], 'a.ab.B2': ['Come on, let us go to the kitchen.'],
   'b.an.A1': ['Today we are baking a cake.'], 'b.an.A2': ['I love baking.'],
   'b.an.B1': ['We are baking a cake.'], 'b.an.B2': ['What do we need for it?'], 'b.an.B3': ['It says in the recipe.'],
+  'b.angefangen': ['I already started, but I did not finish. Flour, sugar, butter and salt are already in the bowl.'],
+  'b.nurEier': ['Now we only need the eggs.'],
   'b.rezept': ['The recipe shows how many eggs we need.'], 'b.holst': ['{du}Can you take that many eggs out of the box?'],
   'b.welche': ['Which number is there?'], 'b.wieViele': ['{du}How many eggs do we need?'], 'b.brauchen': ['We need {zahl} eggs.'],
   'b.ichHole': ['I will get them.'], 'b.zuWenig': ['Some are still missing. I will get them.'], 'b.zuViel': ['That is too many. I will put some back.'],

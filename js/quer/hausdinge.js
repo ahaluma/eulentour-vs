@@ -20,9 +20,9 @@ const rezept = (i) => {
     <text x="0" y="${i < 20 ? -8 : 14}" text-anchor="middle" font-size="${i < 20 ? 44 : 60}" font-weight="800" fill="#2b1a10" style="font-family:inherit">${n}</text>${eier}`;
 };
 
-// Die Schüssel: 0 leer, 1 mit Eiern, 2 mit glattem Teig.
+// Die Schüssel: 0 leer, 1 mit Eiern, 2 mit glattem Teig, 3 mit Mehl und Zucker (der Teig ist angefangen).
 const schuessel = (i) => `<ellipse cx="0" cy="26" rx="44" ry="7" fill="#0002"/><path d="M-52 -14 H52 Q48 28 0 28 Q-48 28 -52 -14Z" fill="#7fb6e6" stroke="#3d7fb8" stroke-width="3" stroke-linejoin="round"/>
-  <ellipse cx="0" cy="-14" rx="52" ry="12" fill="${['#eaf4fb', '#fff3c4', '#f6dc8a'][i % 3]}" stroke="#3d7fb8" stroke-width="3"/>${i % 3 === 1 ? '<circle cx="-14" cy="-13" r="7" fill="#f2b23a"/><circle cx="10" cy="-15" r="7" fill="#f2b23a"/>' : ''}`;
+  <ellipse cx="0" cy="-14" rx="52" ry="12" fill="${['#eaf4fb', '#fff3c4', '#f6dc8a', '#f3ead8'][i % 4]}" stroke="#3d7fb8" stroke-width="3"/>${i % 4 === 1 ? '<circle cx="-14" cy="-13" r="7" fill="#f2b23a"/><circle cx="10" cy="-15" r="7" fill="#f2b23a"/>' : ''}${i % 4 === 3 ? '<path d="M-34 -12 Q-18 -32 -2 -14 Q12 -28 30 -12Z" fill="#fffdf7" stroke="#d8ccb2" stroke-width="2" stroke-linejoin="round"/><rect x="14" y="-16" width="14" height="8" rx="2" fill="#f7e08a" stroke="#d9b84a" stroke-width="1.5"/><circle cx="-20" cy="-18" r="1.6" fill="#fff"/><circle cx="-12" cy="-22" r="1.6" fill="#fff"/><circle cx="-6" cy="-17" r="1.6" fill="#fff"/>' : ''}`;
 
 // Die Kuchenform: 0 leer, 1 mit Teig, 2 gebacken (der Kuchen ist aufgegangen).
 const backform = (i) => `<ellipse cx="0" cy="20" rx="52" ry="7" fill="#0002"/>${i === 2 ? '<path d="M-48 -8 Q-40 -44 0 -44 Q40 -44 48 -8Z" fill="#c98a45" stroke="#8a5a2a" stroke-width="3"/><path d="M-26 -30 q10 -8 22 -4" fill="none" stroke="#e2b06a" stroke-width="4" stroke-linecap="round"/>' : ''}
